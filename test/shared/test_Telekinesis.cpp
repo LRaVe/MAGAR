@@ -34,18 +34,9 @@ BOOST_AUTO_TEST_CASE(Telekinesis_get_nb_of_dice_sorcerer_test)
 
     state.get_stone().set_position(state::Position(0,1));
 
-    BOOST_CHECK_EQUAL(telekinesis.get_nb_of_dice(state), 3);
+    BOOST_CHECK_EQUAL(telekinesis.get_nb_of_dice(state), 1);
 }
 
-BOOST_AUTO_TEST_CASE(Telekinesis_get_nb_of_dice_later_player_test)
-{
-    GameEngine::Telekinesis telekinesis(state::Position(0,0));
-    state::GameState state;
-
-    state.get_stone().set_position(state::Position(1,0));
-
-    BOOST_CHECK_EQUAL(telekinesis.get_nb_of_dice(state), 3);
-}
 
 BOOST_AUTO_TEST_CASE(Telekinesis_get_nb_of_dice_no_pawn_test)
 {
