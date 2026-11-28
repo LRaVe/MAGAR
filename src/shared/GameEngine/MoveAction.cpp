@@ -97,8 +97,4 @@ void MoveAction::execute(GameState& state)
     }
 }
 
-bool MoveAction::validate(GameEngine::RuleEngine& rules, GameState& state) {
-    return can_apply(state);
-}
-
 } // namespace GameEngine

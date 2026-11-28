@@ -71,17 +71,16 @@ bool AttackAction::is_target_adjacent() const
     return count;
 }
 
-bool AttackAction::can_apply() const
-{
+bool AttackAction::can_apply(GameState& state) const {
     return is_enemy_valid()
         && are_pawns_in_arena()
         && is_target_adjacent();
 }
 
-void AttackAction::execute(GameState&)
+void AttackAction::execute(GameState& state)
 {
     // Combat seulement si can_apply est valide
-    if (!can_apply()) {
+    if (!can_apply(state)) {
         std::cerr << "AttackAction Erreur : Attaque illégale !" << std::endl;
         return;
     }
@@ -120,10 +119,6 @@ void AttackAction::resolve_combat(int attacker_successes, int target_successes)
     {
         std::cout << "[Combat] Égalité ! (" << attacker_successes << "-" << target_successes << "). Rien ne se passe." << std::endl;
     }
-}
-
-bool AttackAction::validate(GameEngine::RuleEngine& rules, GameState& state) {
-    return can_apply();
 }
 
 }

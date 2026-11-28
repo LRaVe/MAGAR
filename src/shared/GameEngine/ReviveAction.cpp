@@ -34,20 +34,16 @@ namespace GameEngine
     }
 
 
-    bool ReviveAction::can_apply() const
+    bool ReviveAction::can_apply(GameState& state) const
     {
         return is_target_in_cemetery() && has_valid_dice_combination();
     }
 
     void ReviveAction::execute(GameState& state)
     {
-        if (can_apply())
+        if (can_apply(state))
         {
             target->set_place(Camp); // Le pion ressuscité retourne au Camp
         }
-    }
-
-    bool ReviveAction::validate(GameEngine::RuleEngine& rules, GameState& state) {
-        return false; // à implémenter plus tard
     }
 }

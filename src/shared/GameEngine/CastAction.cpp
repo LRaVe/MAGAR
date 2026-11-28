@@ -83,9 +83,9 @@ namespace GameEngine
         return true;
     }
 
-    bool CastAction::validate(GameEngine::RuleEngine& rules, GameState& state){
-    return false; // à implémenter plus tard, pour l'instant on ne valide pas les actions
-}
+    bool CastAction::can_apply(state::GameState& state) const {
+        return state.get_board().get_tile_from(caster->get_position())->is_star_tile();
+    }
 }
 
 

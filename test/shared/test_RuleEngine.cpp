@@ -16,7 +16,7 @@ BOOST_AUTO_TEST_CASE(RuleEngine_compilation_test)
 class DummyAction : public GameEngine::Action {
     public:
     void execute (state::GameState& state) override {}
-    bool validate (GameEngine::RuleEngine& rules,state::GameState& state) override {return true;}
+    bool can_apply(state::GameState& state) const override {return true;}
 };
 
 BOOST_AUTO_TEST_CASE(RuleEngine_is_valid_test)

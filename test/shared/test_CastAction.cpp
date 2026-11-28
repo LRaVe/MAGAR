@@ -121,16 +121,4 @@ BOOST_AUTO_TEST_CASE(CastAction_resolve_draw_test)
     GameEngine::CastAction cast_action_null(&sorcerer, nullptr);
     BOOST_CHECK(!cast_action_null.resolve_draw({true}, state));
 }
-
-
-BOOST_AUTO_TEST_CASE(CastAction_validate_test)
-{
-    state::PlayablePawn sorcerer(state::Color::Red,state::Position(0,0));
-    TestSpell spell;
-    GameEngine::CastAction cast_action(&sorcerer, &spell);
-    state::GameState state;
-    GameEngine::RuleEngine rules;
-
-    BOOST_CHECK(!cast_action.validate(rules, state));
-}
     

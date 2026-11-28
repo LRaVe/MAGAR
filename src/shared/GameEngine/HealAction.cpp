@@ -41,19 +41,15 @@ namespace GameEngine
     }
 
 
-    bool HealAction::can_apply() const {
+    bool HealAction::can_apply(GameState& state) const {
         return is_target_in_hospital() && has_valid_dice_combination();
     }
 
     void HealAction::execute(GameState& state)
     {
-        if (can_apply())
+        if (can_apply(state))
         {
             target->set_place(Camp);
         }
-    }
-
-    bool HealAction::validate(GameEngine::RuleEngine& rules, GameState& state){
-        return false; // à implémenter plus tard, pour l'instant on ne valide pas les actions
     }
 }

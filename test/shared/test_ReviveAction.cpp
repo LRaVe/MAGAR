@@ -22,54 +22,60 @@ BOOST_AUTO_TEST_CASE(ReviveAction_compilation_test)
 
 BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_null_target_test)
 {
+    state::GameState state;
     std::vector<state::Dice> draw={state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL};
     GameEngine::ReviveAction action(nullptr,draw);
-    BOOST_CHECK(!action.can_apply());
+    BOOST_CHECK(!action.can_apply(state));
 }
 
 BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_not_in_cimetery_test)
 {
+    state::GameState state;
     state::Warrior warrior(state::Color::Red,state::Position(0,0));
     warrior.set_place(state::Place::Camp);
     std::vector<state::Dice> draw={state::Dice::WARRIOR,state::Dice::WARRIOR,state::Dice::WARRIOR};
     GameEngine::ReviveAction action(&warrior,draw);
-    BOOST_CHECK(!action.can_apply());
+    BOOST_CHECK(!action.can_apply(state));
 }
 
 BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_warrior_2w_1t)
 {
+    state::GameState state;
     state::Warrior warrior(state::Color::Red,state::Position(0,0));
     warrior.set_place(state::Place::Cimetery);
     std::vector<state::Dice> draw={state::Dice::WARRIOR,state::Dice::WARRIOR,state::Dice::TRISKELL};
     GameEngine::ReviveAction action(&warrior,draw);
-    BOOST_CHECK(!action.can_apply());
+    BOOST_CHECK(!action.can_apply(state));
 }
 
 BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_sorcerer_3s)
 {
+    state::GameState state;
     state::Sorcerer sorcerer(state::Color::Red,state::Position(0,0));
     sorcerer.set_place(state::Place::Cimetery);
     std::vector<state::Dice> draw={state::Dice::SORCERER,state::Dice::SORCERER,state::Dice::SORCERER};
     GameEngine::ReviveAction action(&sorcerer,draw);
-    BOOST_CHECK(action.can_apply());
+    BOOST_CHECK(action.can_apply(state));
 }
 
 BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_sorcerer_invalid_draw_test)
 {
+    state::GameState state;
     state::Sorcerer sorcerer(state::Color::Red,state::Position(0,0));
     sorcerer.set_place(state::Place::Cimetery);
     std::vector<state::Dice> draw={state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL};
     GameEngine::ReviveAction action(&sorcerer,draw);
-    BOOST_CHECK(!action.can_apply());
+    BOOST_CHECK(!action.can_apply(state));
 }
 
 BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_other_pawn_type_test)
 {
+    state::GameState state;
     state::PlayablePawn pawn(state::Color::Red,state::Position(0,0));
     pawn.set_place(state::Place::Cimetery);
     std::vector<state::Dice> draw={state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL};
     GameEngine::ReviveAction action(&pawn,draw);
-    BOOST_CHECK(!action.can_apply());
+    BOOST_CHECK(!action.can_apply(state));
 }
 
 BOOST_AUTO_TEST_CASE(ReviveAction_execute_test)
@@ -96,10 +102,10 @@ BOOST_AUTO_TEST_CASE(ReviveAction_execute_not_applicable)
 
 BOOST_AUTO_TEST_CASE(ReviveAction_validate_test)
 {
+    state::GameState state;
     state::Warrior warrior(state::Color::Red,state::Position(0,0));
     std::vector<state::Dice> draw={state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL};
     GameEngine::ReviveAction action(&warrior,draw);
     GameEngine::RuleEngine rules;
-    state::GameState state;
-    BOOST_CHECK(!action.validate(rules,state));
+    BOOST_CHECK(!action.can_apply(state));
 }

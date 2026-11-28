@@ -24,7 +24,7 @@ RuleEngine::~RuleEngine() = default;
 
 bool RuleEngine::is_valid(state::GameState& game_state, Action& action) {
     // Identifier le type d'action puis appliquer la règle correspondante.
-    return action.validate(*this, game_state);
+    return action.can_apply(game_state);
 }
 
 std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameState& game_state) {
@@ -92,7 +92,7 @@ bool RuleEngine::can_attack(state::PlayablePawn& attacker,
                                 state::GameState& game_state)
 {
     AttackAction action(&attacker, &target);
-    return action.can_apply(); // Délégation complète et sans doublon !
+    return action.can_apply(game_state); // Délégation complète et sans doublon !
 }
 
 bool RuleEngine::can_cast(state::Sorcerer& caster,
@@ -110,12 +110,12 @@ bool RuleEngine::can_cast(state::Sorcerer& caster,
 bool RuleEngine::can_heal(state::PlayablePawn& pawn, state::GameState& game_state)
 {
     HealAction action(&pawn, game_state.get_draw_dice().get_draw());
-    return action.can_apply();
+    return action.can_apply(game_state);
 }
 
 bool RuleEngine::can_revive(state::PlayablePawn& pawn, state::GameState& game_state)
 {
     ReviveAction action(&pawn, game_state.get_draw_dice().get_draw());
-    return action.can_apply();
+    return action.can_apply(game_state);
 }
 }

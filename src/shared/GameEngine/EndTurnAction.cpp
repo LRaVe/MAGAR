@@ -11,11 +11,9 @@ namespace GameEngine {
 
     EndTurnAction::~EndTurnAction() = default;
 
-    void EndTurnAction::execute(GameState& state) {
+    void EndTurnAction::execute(GameState& state) {}
+
+    bool EndTurnAction::can_apply(GameState& state) const {
+        return true;
     }
-
-    bool EndTurnAction::validate(GameEngine::RuleEngine& rules, GameState& state) {
-        return true; // Always valid
-    }   
-
 }
