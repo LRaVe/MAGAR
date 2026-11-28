@@ -65,7 +65,7 @@
     <dia:attribute name="display">
       <dia:composite type="display">
         <dia:attribute name="antialiased">
-          <dia:boolean val="false"/>
+          <dia:boolean val="true"/>
         </dia:attribute>
         <dia:attribute name="snap-to-grid">
           <dia:boolean val="false"/>
@@ -88,13 +88,14 @@
       </dia:composite>
     </dia:attribute>
   </dia:diagramdata>
+  <dia:layer name="Background" visible="true" connectable="true"/>
   <dia:layer name="Arrière-plan" visible="true" connectable="true" active="true">
     <dia:object type="UML - LargePackage" version="0" id="O0">
       <dia:attribute name="obj_pos">
         <dia:point val="1.35,1.3"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="1.3,0.25;33.75,22.7375"/>
+        <dia:rectangle val="1.3,0.25;62.2653,35.0287"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -103,10 +104,10 @@
         <dia:point val="1.35,1.3"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
-        <dia:real val="32.350000000000001"/>
+        <dia:real val="60.865252066446153"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
-        <dia:real val="21.387499999999999"/>
+        <dia:real val="33.678710392607854"/>
       </dia:attribute>
       <dia:attribute name="name">
         <dia:string>#client#</dia:string>
@@ -135,16 +136,16 @@
     </dia:object>
     <dia:object type="UML - LargePackage" version="0" id="O1">
       <dia:attribute name="obj_pos">
-        <dia:point val="39.85,6.85"/>
+        <dia:point val="64.7044,2.50939"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="39.8,5.8;56.05,13.25"/>
+        <dia:rectangle val="64.6544,1.45939;80.9044,8.90939"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
-        <dia:point val="39.85,6.85"/>
+        <dia:point val="64.7044,2.50939"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
         <dia:real val="16.150000000000006"/>
@@ -179,16 +180,16 @@
     </dia:object>
     <dia:object type="UML - Class" version="0" id="O2">
       <dia:attribute name="obj_pos">
-        <dia:point val="43.85,9.35"/>
+        <dia:point val="71.2018,5.3067"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="43.8,9.3;47.0675,10.8"/>
+        <dia:rectangle val="71.1518,5.2567;74.4743,6.7567"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
-        <dia:point val="43.85,9.35"/>
+        <dia:point val="71.2018,5.3067"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
-        <dia:real val="3.1675"/>
+        <dia:real val="3.2225000000000001"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
         <dia:real val="1.3999999999999999"/>
@@ -293,16 +294,16 @@
     </dia:object>
     <dia:object type="UML - LargePackage" version="0" id="O3">
       <dia:attribute name="obj_pos">
-        <dia:point val="40,14.95"/>
+        <dia:point val="65.568,14.7122"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="39.95,13.9;56.1,21.95"/>
+        <dia:rectangle val="65.518,13.6622;81.668,21.7122"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
-        <dia:point val="40,14.95"/>
+        <dia:point val="65.568,14.7122"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
         <dia:real val="16.050000000000004"/>
@@ -337,16 +338,16 @@
     </dia:object>
     <dia:object type="UML - Class" version="0" id="O4">
       <dia:attribute name="obj_pos">
-        <dia:point val="43.8,17.15"/>
+        <dia:point val="69.368,16.9122"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="43.75,17.1;49.06,18.6"/>
+        <dia:rectangle val="69.318,16.8622;74.8755,18.3622"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
-        <dia:point val="43.8,17.15"/>
+        <dia:point val="69.368,16.9122"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
-        <dia:real val="5.21"/>
+        <dia:real val="5.4575000000000005"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
         <dia:real val="1.3999999999999999"/>
@@ -454,16 +455,16 @@
         <dia:point val="7.6,4.9"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="7.55,4.85;12.335,7.15"/>
+        <dia:rectangle val="7.55,4.85;43.955,31.55"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
         <dia:point val="7.6,4.9"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
-        <dia:real val="4.6850000000000005"/>
+        <dia:real val="36.305"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
-        <dia:real val="2.1999999999999997"/>
+        <dia:real val="26.600000000000009"/>
       </dia:attribute>
       <dia:attribute name="name">
         <dia:string>#ClientInput#</dia:string>
@@ -557,420 +558,1079 @@
       </dia:attribute>
       <dia:attribute name="attributes">
         <dia:composite type="umlattribute">
-          <dia:attribute name="name"><dia:string>#window#</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#sf::RenderWindow&amp;#</dia:string></dia:attribute>
-          <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#window#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#sf::RenderWindow&amp;#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umlattribute">
-          <dia:attribute name="name"><dia:string>#engine#</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#GameEngine::Engine&amp;#</dia:string></dia:attribute>
-          <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#engine#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#GameEngine::Engine&amp;#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umlattribute">
-          <dia:attribute name="name"><dia:string>#possible_actions#</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#std::vector&lt;std::shared_ptr&lt;GameEngine::Action&gt;&gt;#</dia:string></dia:attribute>
-          <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#possible_actions#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#std::vector&lt;std::shared_ptr&lt;GameEngine::Action&gt;&gt;#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umlattribute">
-          <dia:attribute name="name"><dia:string>#action_buttons#</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#std::array&lt;sf::FloatRect, 4&gt;#</dia:string></dia:attribute>
-          <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#action_buttons#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#std::array&lt;sf::FloatRect, 4&gt;#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umlattribute">
-          <dia:attribute name="name"><dia:string>#actor_buttons#</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#std::array&lt;sf::FloatRect, 3&gt;#</dia:string></dia:attribute>
-          <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#actor_buttons#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#std::array&lt;sf::FloatRect, 3&gt;#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umlattribute">
-          <dia:attribute name="name"><dia:string>#end_turn_bounds#</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#sf::FloatRect#</dia:string></dia:attribute>
-          <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#end_turn_bounds#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#sf::FloatRect#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umlattribute">
-          <dia:attribute name="name"><dia:string>#selected_type#</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#std::optional&lt;ActionType&gt;#</dia:string></dia:attribute>
-          <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#selected_type#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#std::optional&lt;ActionType&gt;#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umlattribute">
-          <dia:attribute name="name"><dia:string>#selected_pawn#</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#state::Pawn*#</dia:string></dia:attribute>
-          <dia:attribute name="value"><dia:string>#nullptr#</dia:string></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#selected_pawn#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#state::Pawn*#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>#nullptr#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umlattribute">
-          <dia:attribute name="name"><dia:string>#font#</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#sf::Font#</dia:string></dia:attribute>
-          <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#font#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#sf::Font#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umlattribute">
-          <dia:attribute name="name"><dia:string>#font_loaded#</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#bool#</dia:string></dia:attribute>
-          <dia:attribute name="value"><dia:string>#false#</dia:string></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#font_loaded#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#bool#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>#false#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umlattribute">
-          <dia:attribute name="name"><dia:string>#message#</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#std::string#</dia:string></dia:attribute>
-          <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#message#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#std::string#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
         </dia:composite>
       </dia:attribute>
       <dia:attribute name="operations">
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#ClientInput#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>####</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="0"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters">            <dia:composite type="umlparameter">
-              <dia:attribute name="name"><dia:string>#window#</dia:string></dia:attribute>
-              <dia:attribute name="type"><dia:string>#sf::RenderWindow&amp;#</dia:string></dia:attribute>
-              <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#ClientInput#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>####</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="0"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters">
+            <dia:composite type="umlparameter">
+              <dia:attribute name="name">
+                <dia:string>#window#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#sf::RenderWindow&amp;#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
             </dia:composite>
             <dia:composite type="umlparameter">
-              <dia:attribute name="name"><dia:string>#engine#</dia:string></dia:attribute>
-              <dia:attribute name="type"><dia:string>#GameEngine::Engine&amp;#</dia:string></dia:attribute>
-              <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
-            </dia:composite></dia:attribute>
+              <dia:attribute name="name">
+                <dia:string>#engine#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#GameEngine::Engine&amp;#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
+            </dia:composite>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#~ClientInput#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>####</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="0"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters"></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#~ClientInput#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>####</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="0"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters"/>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#handle_event#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#void#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="0"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters">            <dia:composite type="umlparameter">
-              <dia:attribute name="name"><dia:string>#event#</dia:string></dia:attribute>
-              <dia:attribute name="type"><dia:string>#const sf::Event&amp;#</dia:string></dia:attribute>
-              <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
-            </dia:composite></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#handle_event#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#void#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="0"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters">
+            <dia:composite type="umlparameter">
+              <dia:attribute name="name">
+                <dia:string>#event#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#const sf::Event&amp;#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
+            </dia:composite>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#render#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#void#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="0"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters"></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#render#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#void#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="0"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters"/>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#refresh_actions#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#void#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters"></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#refresh_actions#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#void#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters"/>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#has_actions#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#bool#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="true"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters">            <dia:composite type="umlparameter">
-              <dia:attribute name="name"><dia:string>#type#</dia:string></dia:attribute>
-              <dia:attribute name="type"><dia:string>#ActionType#</dia:string></dia:attribute>
-              <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
-            </dia:composite></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#has_actions#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#bool#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="true"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters">
+            <dia:composite type="umlparameter">
+              <dia:attribute name="name">
+                <dia:string>#type#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#ActionType#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
+            </dia:composite>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#type_for#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#std::optional&lt;ActionType&gt;#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="true"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters">            <dia:composite type="umlparameter">
-              <dia:attribute name="name"><dia:string>#action#</dia:string></dia:attribute>
-              <dia:attribute name="type"><dia:string>#const std::shared_ptr&lt;GameEngine::Action&gt;&amp;#</dia:string></dia:attribute>
-              <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
-            </dia:composite></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#type_for#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#std::optional&lt;ActionType&gt;#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="true"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters">
+            <dia:composite type="umlparameter">
+              <dia:attribute name="name">
+                <dia:string>#action#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#const std::shared_ptr&lt;GameEngine::Action&gt;&amp;#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
+            </dia:composite>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#actor_for#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#state::Pawn*#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="true"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters">            <dia:composite type="umlparameter">
-              <dia:attribute name="name"><dia:string>#action#</dia:string></dia:attribute>
-              <dia:attribute name="type"><dia:string>#const std::shared_ptr&lt;GameEngine::Action&gt;&amp;#</dia:string></dia:attribute>
-              <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
-            </dia:composite></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#actor_for#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#state::Pawn*#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="true"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters">
+            <dia:composite type="umlparameter">
+              <dia:attribute name="name">
+                <dia:string>#action#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#const std::shared_ptr&lt;GameEngine::Action&gt;&amp;#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
+            </dia:composite>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#selected_actions#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#std::vector&lt;std::shared_ptr&lt;GameEngine::Action&gt;&gt;#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="true"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters"></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#selected_actions#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#std::vector&lt;std::shared_ptr&lt;GameEngine::Action&gt;&gt;#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="true"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters"/>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#handle_click#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#void#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters">            <dia:composite type="umlparameter">
-              <dia:attribute name="name"><dia:string>#position#</dia:string></dia:attribute>
-              <dia:attribute name="type"><dia:string>#sf::Vector2f#</dia:string></dia:attribute>
-              <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
-            </dia:composite></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#handle_click#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#void#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters">
+            <dia:composite type="umlparameter">
+              <dia:attribute name="name">
+                <dia:string>#position#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#sf::Vector2f#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
+            </dia:composite>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#submit_action#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#void#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters">            <dia:composite type="umlparameter">
-              <dia:attribute name="name"><dia:string>#action#</dia:string></dia:attribute>
-              <dia:attribute name="type"><dia:string>#const std::shared_ptr&lt;GameEngine::Action&gt;&amp;#</dia:string></dia:attribute>
-              <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
-            </dia:composite></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#submit_action#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#void#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters">
+            <dia:composite type="umlparameter">
+              <dia:attribute name="name">
+                <dia:string>#action#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#const std::shared_ptr&lt;GameEngine::Action&gt;&amp;#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
+            </dia:composite>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#submit_end_turn#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#void#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters"></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#submit_end_turn#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#void#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters"/>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#pawn_at#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#state::Pawn*#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="true"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters">            <dia:composite type="umlparameter">
-              <dia:attribute name="name"><dia:string>#position#</dia:string></dia:attribute>
-              <dia:attribute name="type"><dia:string>#sf::Vector2f#</dia:string></dia:attribute>
-              <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
-            </dia:composite></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#pawn_at#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#state::Pawn*#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="true"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters">
+            <dia:composite type="umlparameter">
+              <dia:attribute name="name">
+                <dia:string>#position#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#sf::Vector2f#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
+            </dia:composite>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#board_position_at#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#std::optional&lt;state::Position&gt;#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="true"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters">            <dia:composite type="umlparameter">
-              <dia:attribute name="name"><dia:string>#position#</dia:string></dia:attribute>
-              <dia:attribute name="type"><dia:string>#sf::Vector2f#</dia:string></dia:attribute>
-              <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
-            </dia:composite></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#board_position_at#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#std::optional&lt;state::Position&gt;#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="true"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters">
+            <dia:composite type="umlparameter">
+              <dia:attribute name="name">
+                <dia:string>#position#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#sf::Vector2f#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
+            </dia:composite>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#is_action_target#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#bool#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="true"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters">            <dia:composite type="umlparameter">
-              <dia:attribute name="name"><dia:string>#action#</dia:string></dia:attribute>
-              <dia:attribute name="type"><dia:string>#const std::shared_ptr&lt;GameEngine::Action&gt;&amp;#</dia:string></dia:attribute>
-              <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#is_action_target#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#bool#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="true"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters">
+            <dia:composite type="umlparameter">
+              <dia:attribute name="name">
+                <dia:string>#action#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#const std::shared_ptr&lt;GameEngine::Action&gt;&amp;#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
             </dia:composite>
             <dia:composite type="umlparameter">
-              <dia:attribute name="name"><dia:string>#position#</dia:string></dia:attribute>
-              <dia:attribute name="type"><dia:string>#sf::Vector2f#</dia:string></dia:attribute>
-              <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-              <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
-            </dia:composite></dia:attribute>
+              <dia:attribute name="name">
+                <dia:string>#position#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#sf::Vector2f#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
+            </dia:composite>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#draw_buttons#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#void#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters"></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#draw_buttons#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#void#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters"/>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#draw_highlights#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#void#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters"></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#draw_highlights#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#void#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters"/>
         </dia:composite>
-
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#has_actor_actions#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#bool#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="true"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters"><dia:composite type="umlparameter">
-            <dia:attribute name="name"><dia:string>#actor#</dia:string></dia:attribute>
-            <dia:attribute name="type"><dia:string>#state::Pawn*#</dia:string></dia:attribute>
-            <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-            <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-            <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
-          </dia:composite></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#has_actor_actions#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#bool#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="true"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters">
+            <dia:composite type="umlparameter">
+              <dia:attribute name="name">
+                <dia:string>#actor#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#state::Pawn*#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
+            </dia:composite>
+          </dia:attribute>
         </dia:composite>
         <dia:composite type="umloperation">
-          <dia:attribute name="name"><dia:string>#actor_for_button#</dia:string></dia:attribute>
-          <dia:attribute name="stereotype"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="type"><dia:string>#state::Pawn*#</dia:string></dia:attribute>
-          <dia:attribute name="visibility"><dia:enum val="1"/></dia:attribute>
-          <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-          <dia:attribute name="abstract"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="inheritance_type"><dia:enum val="2"/></dia:attribute>
-          <dia:attribute name="query"><dia:boolean val="true"/></dia:attribute>
-          <dia:attribute name="class_scope"><dia:boolean val="false"/></dia:attribute>
-          <dia:attribute name="parameters"><dia:composite type="umlparameter">
-            <dia:attribute name="name"><dia:string>#slot#</dia:string></dia:attribute>
-            <dia:attribute name="type"><dia:string>#std::size_t#</dia:string></dia:attribute>
-            <dia:attribute name="value"><dia:string>##</dia:string></dia:attribute>
-            <dia:attribute name="comment"><dia:string>##</dia:string></dia:attribute>
-            <dia:attribute name="kind"><dia:enum val="0"/></dia:attribute>
-          </dia:composite></dia:attribute>
+          <dia:attribute name="name">
+            <dia:string>#actor_for_button#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#state::Pawn*#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="true"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters">
+            <dia:composite type="umlparameter">
+              <dia:attribute name="name">
+                <dia:string>#slot#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="type">
+                <dia:string>#std::size_t#</dia:string>
+              </dia:attribute>
+              <dia:attribute name="value">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="comment">
+                <dia:string>##</dia:string>
+              </dia:attribute>
+              <dia:attribute name="kind">
+                <dia:enum val="0"/>
+              </dia:attribute>
+            </dia:composite>
+          </dia:attribute>
         </dia:composite>
       </dia:attribute>
       <dia:attribute name="template">
@@ -981,13 +1641,13 @@
     </dia:object>
     <dia:object type="UML - Class" version="0" id="O6">
       <dia:attribute name="obj_pos">
-        <dia:point val="7.6488,8.8772"/>
+        <dia:point val="50.5197,8.8772"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="7.5988,8.8272;13.9738,14.9272"/>
+        <dia:rectangle val="50.4697,8.8272;56.8447,14.9272"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
-        <dia:point val="7.6488,8.8772"/>
+        <dia:point val="50.5197,8.8772"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
         <dia:real val="6.2750000000000004"/>
