@@ -29,7 +29,7 @@ void PawnLayer::render(sf::RenderWindow& window, state::GameState& state) {
         draw_playable(window, player.get_warrior(), 0);
         draw_playable(window, player.get_sorcerer(), 1);
     }
-    draw_stone(window, state.get_stone(), state.stone_is_on());
+    draw_stone(window, state.get_stone(), state.is_someone_at(state.get_stone().get_position()));
 }
 
 void PawnLayer::draw_dragon (sf::RenderWindow& window, state::Dragon& dragon){

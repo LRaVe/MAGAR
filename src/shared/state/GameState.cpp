@@ -65,27 +65,25 @@ void GameState::next_turn() {
     ++turn;
 }
 
-bool GameState::stone_is_on() {
-    Position stone_pos = stone.get_position();
-
-    bool stone_on_player = false;
+bool GameState::is_someone_at(const Position& pos) {
+    bool someone_on_tile = false;
 
     Position dragon_pos = dragon.get_position();
-    stone_on_player = ((dragon_pos.q == stone_pos.q && dragon_pos.r == stone_pos.r)) || stone_on_player;
+    someone_on_tile = ((dragon_pos.q == pos.q && dragon_pos.r == pos.r)) || someone_on_tile;
 
     for (auto& player : players) {
         Position w_pos = player.get_warrior().get_position();
         Position s_pos = player.get_sorcerer().get_position();
 
-        bool on_warrior  = player.get_warrior().get_place() == state::Arena && (w_pos.q == stone_pos.q && w_pos.r == stone_pos.r);
-        bool on_sorcerer = player.get_sorcerer().get_place() == state::Arena && (s_pos.q == stone_pos.q && s_pos.r == stone_pos.r);
+        bool on_warrior  = player.get_warrior().get_place() == state::Arena && (w_pos.q == pos.q && w_pos.r == pos.r);
+        bool on_sorcerer = player.get_sorcerer().get_place() == state::Arena && (s_pos.q == pos.q && s_pos.r == pos.r);
 
         if (on_warrior || on_sorcerer) {
-            stone_on_player = true;
+            someone_on_tile = true;
             break;
         }
     }
-    return stone_on_player;
+    return someone_on_tile;
 }
 
 void GameState::set_draw(const std::vector<Dice>& dice) {

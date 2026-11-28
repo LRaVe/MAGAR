@@ -77,8 +77,7 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
         }
     }
 
-    return actions;
-}
+    return actions; }
 
 bool RuleEngine::can_move(state::PlayablePawn& pawn,
                               const state::Position& destination,

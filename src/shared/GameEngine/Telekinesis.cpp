@@ -11,7 +11,7 @@ Telekinesis::Telekinesis(const Position& destination) : Spell(), destination(des
 Telekinesis::~Telekinesis() = default;
 
 int Telekinesis::get_nb_of_dice(GameState& state) {
-    return state.stone_is_on() ? 3 : 1;
+    return state.is_someone_at(state.get_stone().get_position()) ? 3 : 1;
 }
 
 std::vector<Position> Telekinesis::ListOfMoves(GameState& state) const {

@@ -65,6 +65,10 @@ bool MoveAction::is_destination_valid(GameState& state) const
         return false;
     }
 
+    if (state.is_someone_at(destination)) {
+        return false;
+    }
+
     return true;
 }
 
