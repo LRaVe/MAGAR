@@ -10,6 +10,14 @@ namespace state {
 
     DrawDice::~DrawDice() = default;
 
+    std::vector<Dice> DrawDice::get_draw() const { //getter
+        return draw;
+    }
+
+    void DrawDice::set_draw(const std::vector<Dice>& dice) {
+        draw=dice;
+    }
+
     void DrawDice::roll(int nb_of_dice) { //méthode de lancer de dé, qui prends en entrée le nombre de dés lancer et retourne
         draw.clear(); //reset du précédent
 
@@ -37,7 +45,7 @@ namespace state {
         return std::find(draw.begin(), draw.end(), face) != draw.end();
     }
 
-    // Pour consommer le dé
+    // Pour consommer un dé
     bool DrawDice::consume_dice(Dice face) {
         auto it = std::find(draw.begin(), draw.end(), face);
         if (it != draw.end()) {
@@ -47,12 +55,8 @@ namespace state {
         return false;
     }
 
-    std::vector<Dice> DrawDice::get_draw() const { //getter
-        return draw;
-    }
-
-    void DrawDice::set_draw(const std::vector<Dice>& dice) {
-        draw=dice;
+    void DrawDice::consume_all_dice() {
+        draw.clear();
     }
 
 }

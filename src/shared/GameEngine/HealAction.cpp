@@ -50,6 +50,7 @@ namespace GameEngine
         if (can_apply(state))
         {
             target->set_place(Camp);
+            state.get_draw_dice().consume_all_dice();
         }
     }
 }
