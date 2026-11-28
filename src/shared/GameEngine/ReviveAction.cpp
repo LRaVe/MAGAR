@@ -43,11 +43,12 @@ namespace GameEngine
     {
         if (can_apply())
         {
-            target->set_place(Camp); // Le pion ressuscité retourne au Camp
+            target->set_place(Camp);
+            state.get_draw_dice().consume_all_dice();
         }
     }
 
     bool ReviveAction::validate(GameEngine::RuleEngine& rules, GameState& state) {
-        return false; // à implémenter plus tard
+        return is_target_in_cemetery() && has_valid_dice_combination(); // à implémenter plus tard
     }
 }

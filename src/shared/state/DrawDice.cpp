@@ -47,6 +47,10 @@ namespace state {
         return false;
     }
 
+    void DrawDice::consume_all_dice() {
+        draw = {};
+    }
+
     std::vector<Dice> DrawDice::get_draw() const { //getter
         return draw;
     }

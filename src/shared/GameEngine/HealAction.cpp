@@ -50,10 +50,11 @@ namespace GameEngine
         if (can_apply())
         {
             target->set_place(Camp);
+            state.get_draw_dice().consume_all_dice();
         }
     }
 
     bool HealAction::validate(GameEngine::RuleEngine& rules, GameState& state){
-        return false; // à implémenter plus tard, pour l'instant on ne valide pas les actions
+        return is_target_in_hospital() && has_valid_dice_combination(); // à implémenter plus tard, pour l'instant on ne valide pas les actions
     }
 }
