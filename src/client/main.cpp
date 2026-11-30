@@ -2,6 +2,8 @@
 
 // The following lines are here to check that SFML is installed and working
 #include <SFML/Graphics.hpp>
+
+#include "client/Client.h"
 #include "GameEngine/MoveAction.h"
 // LCOV_EXCL_START
 void testSFML() {
@@ -19,7 +21,14 @@ using namespace render;
 const int WINDOW_WIDTH = 1400;
 const int WINDOW_HEIGHT = 800;
 
+int main() {
+    client::Client client;
+    client.run();
+    return 0;
+}
+
 // int argc,char* argv[]
+/*
 int main(){
 
     // Window
@@ -74,5 +83,5 @@ int main(){
     }
     return 0;
 }
-
+*/
 // LCOV_EXCL_END
