@@ -15,7 +15,8 @@ GameState::GameState() :
     dice_Draw(),
     stone(Stone(Position(0,0))),
     dragon(Dragon(Position(0,0))),
-    attacked_pawns_this_turn(){
+    attacked_pawns_this_turn(),
+    attack_dice_draws(){
     add_player(Color::Red, Position(0,0), Position(0,0));
     add_player(Color::Blue, Position(0,0), Position(0,0));
     add_player(Color::Yellow, Position(0,0), Position(0,0));
@@ -52,6 +53,38 @@ Dragon& GameState::get_dragon() {
     return dragon;
 }
 
+bool GameState::is_someone_at(const Position& position) {
+    const auto same_position = [&position](const Position& other) {
+        return other.q == position.q && other.r == position.r;
+    };
+
+    if (same_position(dragon.get_position())) {
+        return true;
+    }
+
+    for (Player& player : players) {
+        PlayablePawn& warrior = player.get_warrior();
+        PlayablePawn& sorcerer = player.get_sorcerer();
+        if ((warrior.get_place() == Place::Arena
+                && same_position(warrior.get_position()))
+            || (sorcerer.get_place() == Place::Arena
+                && same_position(sorcerer.get_position()))) {
+            return true;
+        }
+    }
+    return false;
+}
+
+const std::vector<std::vector<bool>>& GameState::get_attack_dice_draws() const {
+    return attack_dice_draws;
+}
+
+void GameState::set_attack_dice_draws(
+    const std::vector<std::vector<bool>>& draws)
+{
+    attack_dice_draws = draws;
+}
+
 bool GameState::has_attacked_this_turn(const PlayablePawn& pawn) const {
     return std::find(
         attacked_pawns_this_turn.begin(),
@@ -80,4 +113,5 @@ void GameState::next_turn() {
         (current_Player_index + 1) % players.size();
     ++turn;
     attacked_pawns_this_turn.clear();
+    attack_dice_draws.clear();
 }

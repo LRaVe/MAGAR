@@ -5,7 +5,6 @@
 #include "GameEngine/ReviveAction.h"
 #include "state/PlayablePawn.h"
 #include "state/GameState.h"
-#include "GameEngine/RuleEngine.h"
 #include <algorithm>
 
 namespace GameEngine
@@ -34,21 +33,18 @@ namespace GameEngine
     }
 
 
-    bool ReviveAction::can_apply() const
+    bool ReviveAction::can_apply(GameState&) const
     {
         return is_target_in_cemetery() && has_valid_dice_combination();
     }
 
     void ReviveAction::execute(GameState& state)
     {
-        if (can_apply())
+        if (can_apply(state))
         {
             target->set_place(Camp);
             state.get_draw_dice().consume_all_dice();
         }
     }
 
-    bool ReviveAction::validate(GameEngine::RuleEngine& rules, GameState& state) {
-        return is_target_in_cemetery() && has_valid_dice_combination(); // à implémenter plus tard
-    }
 }

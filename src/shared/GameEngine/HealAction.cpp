@@ -7,7 +7,6 @@
 #include "state/GameState.h"
 #include "state/Dice.h"
 #include "state/Place.h"
-#include "GameEngine/RuleEngine.h"
 #include <algorithm>
 
 namespace GameEngine
@@ -41,20 +40,17 @@ namespace GameEngine
     }
 
 
-    bool HealAction::can_apply() const {
+    bool HealAction::can_apply(GameState&) const {
         return is_target_in_hospital() && has_valid_dice_combination();
     }
 
     void HealAction::execute(GameState& state)
     {
-        if (can_apply())
+        if (can_apply(state))
         {
             target->set_place(Camp);
             state.get_draw_dice().consume_all_dice();
         }
     }
 
-    bool HealAction::validate(GameEngine::RuleEngine& rules, GameState& state){
-        return is_target_in_hospital() && has_valid_dice_combination(); // à implémenter plus tard, pour l'instant on ne valide pas les actions
-    }
 }

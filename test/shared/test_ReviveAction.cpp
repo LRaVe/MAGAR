@@ -6,6 +6,16 @@
 #include "../../src/shared/state/GameState.h"
 #include "../../src/shared/GameEngine/RuleEngine.h"
 
+namespace {
+
+bool can_apply_in_test(GameEngine::ReviveAction& action)
+{
+    state::GameState game_state;
+    return action.can_apply(game_state);
+}
+
+}
+
 BOOST_AUTO_TEST_CASE(TestStaticAssert)
 {
     BOOST_CHECK(1);
@@ -24,7 +34,7 @@ BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_null_target_test)
 {
     std::vector<state::Dice> draw={state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL};
     GameEngine::ReviveAction action(nullptr,draw);
-    BOOST_CHECK(!action.can_apply());
+    BOOST_CHECK(!can_apply_in_test(action));
 }
 
 BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_not_in_cimetery_test)
@@ -33,7 +43,7 @@ BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_not_in_cimetery_test)
     warrior.set_place(state::Place::Camp);
     std::vector<state::Dice> draw={state::Dice::WARRIOR,state::Dice::WARRIOR,state::Dice::WARRIOR};
     GameEngine::ReviveAction action(&warrior,draw);
-    BOOST_CHECK(!action.can_apply());
+    BOOST_CHECK(!can_apply_in_test(action));
 }
 
 BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_warrior_2w_1t)
@@ -42,7 +52,7 @@ BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_warrior_2w_1t)
     warrior.set_place(state::Place::Cimetery);
     std::vector<state::Dice> draw={state::Dice::WARRIOR,state::Dice::WARRIOR,state::Dice::TRISKELL};
     GameEngine::ReviveAction action(&warrior,draw);
-    BOOST_CHECK(!action.can_apply());
+    BOOST_CHECK(!can_apply_in_test(action));
 }
 
 BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_sorcerer_3s)
@@ -51,7 +61,7 @@ BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_sorcerer_3s)
     sorcerer.set_place(state::Place::Cimetery);
     std::vector<state::Dice> draw={state::Dice::SORCERER,state::Dice::SORCERER,state::Dice::SORCERER};
     GameEngine::ReviveAction action(&sorcerer,draw);
-    BOOST_CHECK(action.can_apply());
+    BOOST_CHECK(can_apply_in_test(action));
 }
 
 BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_sorcerer_invalid_draw_test)
@@ -60,7 +70,7 @@ BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_sorcerer_invalid_draw_test)
     sorcerer.set_place(state::Place::Cimetery);
     std::vector<state::Dice> draw={state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL};
     GameEngine::ReviveAction action(&sorcerer,draw);
-    BOOST_CHECK(!action.can_apply());
+    BOOST_CHECK(!can_apply_in_test(action));
 }
 
 BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_other_pawn_type_test)
@@ -69,7 +79,7 @@ BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_other_pawn_type_test)
     pawn.set_place(state::Place::Cimetery);
     std::vector<state::Dice> draw={state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL};
     GameEngine::ReviveAction action(&pawn,draw);
-    BOOST_CHECK(!action.can_apply());
+    BOOST_CHECK(!can_apply_in_test(action));
 }
 
 BOOST_AUTO_TEST_CASE(ReviveAction_execute_test)
@@ -94,12 +104,10 @@ BOOST_AUTO_TEST_CASE(ReviveAction_execute_not_applicable)
     BOOST_CHECK_EQUAL(warrior.get_place(),state::Place::Cimetery);
 }
 
-BOOST_AUTO_TEST_CASE(ReviveAction_validate_test)
+BOOST_AUTO_TEST_CASE(ReviveAction_can_apply_test)
 {
     state::Warrior warrior(state::Color::Red,state::Position(0,0));
     std::vector<state::Dice> draw={state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL};
     GameEngine::ReviveAction action(&warrior,draw);
-    GameEngine::RuleEngine rules;
-    state::GameState state;
-    BOOST_CHECK(!action.validate(rules,state));
+    BOOST_CHECK(!can_apply_in_test(action));
 }

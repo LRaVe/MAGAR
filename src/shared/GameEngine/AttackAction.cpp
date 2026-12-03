@@ -4,7 +4,6 @@
 #include "state/AttackDice.h"
 #include "state/Board.h"
 #include "state/Tile.h"
-#include "GameEngine/RuleEngine.h"
 #include <cmath>
 #include <iostream>
 
@@ -98,7 +97,7 @@ bool AttackAction::is_target_adjacent() const
     return count;
 }
 
-bool AttackAction::can_apply() const
+bool AttackAction::can_apply(GameState&) const
 {
     return is_enemy_valid()
         && are_pawns_in_arena()
@@ -108,7 +107,7 @@ bool AttackAction::can_apply() const
 void AttackAction::execute(GameState& game_state)
 {
     // Combat seulement si can_apply est valide
-    if (!can_apply() || game_state.has_attacked_this_turn(*attacker)) {
+    if (!can_apply(game_state) || game_state.has_attacked_this_turn(*attacker)) {
         std::cerr << "AttackAction Erreur : Attaque illégale !" << std::endl;
         return;
     }
@@ -118,11 +117,15 @@ void AttackAction::execute(GameState& game_state)
 
     int attackerAttackVal = dice_count_for(*attacker, game_state);
     dice.roll(attackerAttackVal);
-    int attackerSuccesses = countSuccesses(dice.get_draw());
+    const std::vector<bool> attacker_draw = dice.get_draw();
+    int attackerSuccesses = countSuccesses(attacker_draw);
 
     int targetAttackVal = dice_count_for(*target, game_state);
     dice.roll(targetAttackVal);
-    int targetSuccesses = countSuccesses(dice.get_draw());
+    const std::vector<bool> target_draw = dice.get_draw();
+    int targetSuccesses = countSuccesses(target_draw);
+
+    game_state.set_attack_dice_draws({attacker_draw, target_draw});
 
     std::cout << "[Combat] Attaquant (" << attackerAttackVal << " dés) -> " << attackerSuccesses << " succès." << std::endl;
     std::cout << "[Combat] Cible (" << targetAttackVal << " dés) -> " << targetSuccesses << " succès." << std::endl;
@@ -148,12 +151,6 @@ void AttackAction::resolve_combat(int attacker_successes, int target_successes)
     {
         std::cout << "[Combat] Égalité ! (" << attacker_successes << "-" << target_successes << "). Rien ne se passe." << std::endl;
     }
-}
-
-bool AttackAction::validate(GameEngine::RuleEngine& rules, GameState& state) {
-    return attacker
-        && target
-        && rules.can_attack(*attacker, *target, state);
 }
 
 }

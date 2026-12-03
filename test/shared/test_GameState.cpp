@@ -94,6 +94,24 @@ BOOST_AUTO_TEST_CASE(GameState_initial_pawn_positions)
     BOOST_CHECK_EQUAL(dragon_position.r, 0);
 }
 
+BOOST_AUTO_TEST_CASE(GameState_is_someone_at)
+{
+    state::GameState game_state;
+    const state::Position position(3, -1);
+    state::PlayablePawn& warrior =
+        game_state.get_players()[0].get_warrior();
+    warrior.set_position(position);
+
+    BOOST_CHECK(!game_state.is_someone_at(position));
+
+    warrior.set_place(state::Place::Arena);
+    BOOST_CHECK(game_state.is_someone_at(position));
+
+    warrior.set_place(state::Place::Camp);
+    game_state.get_dragon().set_position(position);
+    BOOST_CHECK(game_state.is_someone_at(position));
+}
+
 BOOST_AUTO_TEST_CASE(GameState_destruction)
 {
     BOOST_CHECK_NO_THROW({

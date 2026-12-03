@@ -10,6 +10,7 @@ using namespace render;
 
 PawnLayer::PawnLayer() {
     load_texture(dragon_texture, PAWN_ASSET_PATH + "dragon.png");
+    load_texture(stone_texture, PAWN_ASSET_PATH + "stone.png");
     load_texture(mage_red_texture, PAWN_ASSET_PATH + "mage_red.png");
     load_texture(warrior_red_texture, PAWN_ASSET_PATH + "warrior_red.png");
     load_texture(mage_blue_texture, PAWN_ASSET_PATH + "mage_blue.png");
@@ -28,6 +29,10 @@ void PawnLayer::render(sf::RenderWindow& window, state::GameState& state) {
         draw_playable(window, player.get_warrior(), 0);
         draw_playable(window, player.get_sorcerer(), 1);
     }
+    draw_stone(
+        window,
+        Transformator::hex_to_pixel(state.get_stone().get_position()),
+        state.is_someone_at(state.get_stone().get_position()));
 }
 
 void PawnLayer::draw_dragon (sf::RenderWindow& window, state::Dragon& dragon){
@@ -38,6 +43,22 @@ void PawnLayer::draw_dragon (sf::RenderWindow& window, state::Dragon& dragon){
     dragon_shape.setTexture(&dragon_texture);
 
     window.draw(dragon_shape);
+}
+
+void PawnLayer::draw_stone(
+    sf::RenderWindow& window,
+    sf::Vector2f position,
+    bool is_on)
+{
+    const float stone_size = is_on ? SIZE_PAWN / 1.5f : SIZE_PAWN;
+    sf::CircleShape stone_shape(stone_size);
+    if (is_on) {
+        position += sf::Vector2f(stone_size / 2.f, stone_size / 2.f);
+    }
+    stone_shape.setPosition(position);
+    stone_shape.setOrigin({stone_size, stone_size});
+    stone_shape.setTexture(&stone_texture);
+    window.draw(stone_shape);
 }
 
 sf::Texture& PawnLayer::get_mage_texture_from(state::Color pawn_color) {

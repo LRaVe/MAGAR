@@ -105,15 +105,14 @@ BOOST_AUTO_TEST_CASE(AttackAction_execute_combat_test)
 }
 
 
-BOOST_AUTO_TEST_CASE(AttackAction_validate_test)
+BOOST_AUTO_TEST_CASE(AttackAction_can_apply_test)
 {
     state::PlayablePawn attacker(state::Color::Red, state::Position(0,0));
     state::PlayablePawn target(state::Color::Blue, state::Position(1,0));
     GameEngine::AttackAction action(&attacker, &target);
     state::GameState state;
-    GameEngine::RuleEngine rules;
 
-    BOOST_CHECK(!action.validate(rules, state));
+    BOOST_CHECK(!action.can_apply(state));
 }
 
 BOOST_AUTO_TEST_CASE(AttackAction_class_dice_and_star_bonus_test)
@@ -154,10 +153,13 @@ BOOST_AUTO_TEST_CASE(AttackAction_only_once_per_turn_test)
     GameEngine::AttackAction sorcerer_attack(&sorcerer, &sorcerer_target);
     GameEngine::RuleEngine rules;
 
-    BOOST_CHECK(warrior_attack.validate(rules, game_state));
+    BOOST_CHECK(rules.can_attack(warrior, warrior_target, game_state));
     warrior_attack.execute(game_state);
     BOOST_CHECK(game_state.has_attacked_this_turn(warrior));
-    BOOST_CHECK(!warrior_attack.validate(rules, game_state));
+    BOOST_REQUIRE_EQUAL(game_state.get_attack_dice_draws().size(), 2);
+    BOOST_CHECK_EQUAL(game_state.get_attack_dice_draws()[0].size(), 1);
+    BOOST_CHECK_EQUAL(game_state.get_attack_dice_draws()[1].size(), 1);
+    BOOST_CHECK(!rules.can_attack(warrior, warrior_target, game_state));
     bool sorcerer_attack_is_available = false;
     for (const auto& action : rules.possible_actions(game_state)) {
         const auto attack =
@@ -167,11 +169,13 @@ BOOST_AUTO_TEST_CASE(AttackAction_only_once_per_turn_test)
         }
     }
     BOOST_CHECK(sorcerer_attack_is_available);
-    BOOST_CHECK(sorcerer_attack.validate(rules, game_state));
+    BOOST_CHECK(rules.can_attack(sorcerer, sorcerer_target, game_state));
     sorcerer_attack.execute(game_state);
     BOOST_CHECK(game_state.has_attacked_this_turn(sorcerer));
+    BOOST_REQUIRE_EQUAL(game_state.get_attack_dice_draws().size(), 2);
 
     game_state.next_turn();
     BOOST_CHECK(!game_state.has_attacked_this_turn(warrior));
     BOOST_CHECK(!game_state.has_attacked_this_turn(sorcerer));
+    BOOST_CHECK(game_state.get_attack_dice_draws().empty());
 }

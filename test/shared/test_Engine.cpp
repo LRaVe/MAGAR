@@ -19,13 +19,13 @@ BOOST_AUTO_TEST_CASE(GameEngine_compilation_test)
 class DummyAction : public GameEngine::Action {
     public:
     void execute(state::GameState& state) override {}
-    bool validate(GameEngine::RuleEngine& rules,state::GameState& state) override {return true;}
+    bool can_apply(state::GameState& state) const override { (void)state; return true; }
 };
 
 class InvalidAction : public GameEngine::Action {
     public:
     void execute(state::GameState& state) override {}
-    bool validate(GameEngine::RuleEngine& rules,state::GameState& state) override {return true;}
+    bool can_apply(state::GameState& state) const override { (void)state; return false; }
 };
 
 BOOST_AUTO_TEST_CASE(GameEngine_start_game_test)

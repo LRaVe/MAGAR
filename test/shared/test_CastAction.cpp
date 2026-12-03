@@ -105,6 +105,25 @@ BOOST_AUTO_TEST_CASE(CastAction_execute_test)
     
 }
 
+BOOST_AUTO_TEST_CASE(CastAction_one_cast_per_turn_test)
+{
+    state::GameState state;
+    state::Sorcerer& sorcerer =
+        state.get_current_player().get_sorcerer();
+    sorcerer.set_position(state::Position(2, -4));
+    sorcerer.set_place(state::Place::Arena);
+
+    TestSpell spell;
+    GameEngine::CastAction cast_action(&sorcerer, &spell);
+
+    BOOST_CHECK(cast_action.can_apply(state));
+    cast_action.execute(state);
+    BOOST_CHECK(!sorcerer.can_spell);
+    BOOST_CHECK(!cast_action.can_apply(state));
+    BOOST_REQUIRE_EQUAL(state.get_attack_dice_draws().size(), 1);
+    BOOST_CHECK_EQUAL(state.get_attack_dice_draws()[0].size(), 1);
+}
+
 BOOST_AUTO_TEST_CASE(CastAction_resolve_draw_test)
 {
     state::GameState state;
@@ -123,14 +142,13 @@ BOOST_AUTO_TEST_CASE(CastAction_resolve_draw_test)
 }
 
 
-BOOST_AUTO_TEST_CASE(CastAction_validate_test)
+BOOST_AUTO_TEST_CASE(CastAction_can_apply_test)
 {
     state::PlayablePawn sorcerer(state::Color::Red,state::Position(0,0));
     TestSpell spell;
     GameEngine::CastAction cast_action(&sorcerer, &spell);
     state::GameState state;
-    GameEngine::RuleEngine rules;
 
-    BOOST_CHECK(!cast_action.validate(rules, state));
+    BOOST_CHECK(!cast_action.can_apply(state));
 }
     

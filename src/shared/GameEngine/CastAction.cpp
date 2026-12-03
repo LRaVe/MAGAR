@@ -23,6 +23,16 @@ namespace GameEngine
 
     CastAction::~CastAction() = default;
 
+    PlayablePawn* CastAction::get_caster() const
+    {
+        return caster;
+    }
+
+    Spell* CastAction::get_spell() const
+    {
+        return spell;
+    }
+
     bool CastAction::isOnStarTile(GameState& state) const
     {
         if (!caster) return false;
@@ -50,10 +60,12 @@ namespace GameEngine
 
     void CastAction::execute(GameState& state)
     {
-        //Verifions si le caster est sur une StarTile et si un sort existe
-        if (!isOnStarTile(state) || spell==nullptr){
+        if (!can_apply(state)) {
             return; // conditions non remplies
         }
+
+        auto* sorcerer = dynamic_cast<Sorcerer*>(caster);
+        sorcerer->can_spell = false;
 
         //Déterminons le nombre de dés à lancer
         int nb_dice = spell->get_nb_of_dice(state);
@@ -62,6 +74,7 @@ namespace GameEngine
         AttackDice dice;
         dice.roll(nb_dice);
         std::vector<bool> result = dice.get_draw();
+        state.set_attack_dice_draws({result});
 
         //On ne souhaite obtenir que des succès
         resolve_draw(result, state);
@@ -83,9 +96,16 @@ namespace GameEngine
         return true;
     }
 
-    bool CastAction::validate(GameEngine::RuleEngine& rules, GameState& state){
-    return false; // à implémenter plus tard, pour l'instant on ne valide pas les actions
-}
+    bool CastAction::can_apply(GameState& state) const
+    {
+        auto* sorcerer = dynamic_cast<Sorcerer*>(caster);
+        if (!sorcerer || !spell) {
+            return false;
+        }
+
+        RuleEngine rules;
+        return rules.can_cast(*sorcerer, *spell, state);
+    }
 }
 
 

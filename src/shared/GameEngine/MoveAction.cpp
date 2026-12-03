@@ -21,6 +21,21 @@ bool same_position(const Position& lhs, const Position& rhs)
     return lhs.q == rhs.q && lhs.r == rhs.r;
 }
 
+bool stone_is_on_actor(Pawn* pawn, GameState& state)
+{
+    if (!pawn) {
+        return false;
+    }
+
+    auto* playable = pawn->as_playable();
+    const bool can_carry =
+        (playable && playable->get_place() == Place::Arena)
+        || pawn == &state.get_dragon();
+    return can_carry
+        && same_position(
+            pawn->get_position(), state.get_stone().get_position());
+}
+
 bool occupied_by_other_pawn(
     Pawn* moving_pawn,
     const Position& destination,
@@ -47,8 +62,8 @@ bool occupied_by_other_pawn(
 
 }
 
-MoveAction::MoveAction(Pawn* pawn, Position destination)
-    : pawn(pawn), destination(destination)
+MoveAction::MoveAction(Pawn* pawn, Position destination, bool move_stone)
+    : pawn(pawn), destination(destination), move_stone(move_stone)
 {
 }
 
@@ -62,6 +77,11 @@ Pawn* MoveAction::get_pawn() const
 Position MoveAction::get_destination() const
 {
     return destination;
+}
+
+bool MoveAction::moves_stone() const
+{
+    return move_stone;
 }
 
 // identifier le dé nécessaire
@@ -164,7 +184,8 @@ bool MoveAction::can_apply(GameState& state) const
 {
     return is_pawn_eligible(state)
         && is_destination_valid(state)
-        && has_required_die(state);
+        && has_required_die(state)
+        && (!move_stone || stone_is_on_actor(pawn, state));
 }
 
 void MoveAction::execute(GameState& state)
@@ -182,6 +203,9 @@ void MoveAction::execute(GameState& state)
             playable && playable->get_place() == Place::Camp;
         const bool dragon_move = pawn == &state.get_dragon();
         pawn->set_position(destination);
+        if (move_stone) {
+            state.get_stone().set_position(destination);
+        }
 
         if (entering_arena) {
             playable->set_place(Place::Arena);
@@ -206,11 +230,6 @@ void MoveAction::execute(GameState& state)
             }
         }
     }
-}
-
-bool MoveAction::validate(GameEngine::RuleEngine& rules, GameState& state) {
-    (void)rules;
-    return can_apply(state);
 }
 
 } // namespace GameEngine

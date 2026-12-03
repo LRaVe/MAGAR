@@ -4,11 +4,15 @@
 
 #include "GameEngine/Action.h"
 #include "GameEngine/AttackAction.h"
+#include "GameEngine/CastAction.h"
 #include "GameEngine/EndTurnAction.h"
 #include "GameEngine/Engine.h"
+#include "GameEngine/Heal.h"
 #include "GameEngine/HealAction.h"
 #include "GameEngine/MoveAction.h"
+#include "GameEngine/Resurrection.h"
 #include "GameEngine/ReviveAction.h"
+#include "GameEngine/Telekinesis.h"
 #include "render/Transformator.h"
 #include "render/constant.hpp"
 #include "state/Board.h"
@@ -28,6 +32,8 @@ constexpr float BUTTON_GAP = 8.f;
 constexpr float ACTION_BUTTON_X = 482.f;
 constexpr float ACTOR_BUTTON_X = 619.f;
 constexpr float ACTION_BUTTON_Y = -120.f;
+constexpr float SPELL_BUTTON_X = -580.f;
+constexpr float SPELL_BUTTON_Y = -120.f;
 constexpr float ACTOR_BUTTON_Y = -96.f;
 constexpr float END_TURN_Y = 320.f;
 constexpr float STATUS_Y = 220.f;
@@ -56,23 +62,38 @@ sf::Vector2f pawn_to_pixel(state::Pawn& pawn)
 namespace client {
 
 namespace {
-constexpr std::array<ActionType, 4> ACTION_TYPES = {
+constexpr std::array<ActionType, 8> ACTION_TYPES = {
     ActionType::Move,
+    ActionType::MoveWithStone,
     ActionType::Attack,
     ActionType::Heal,
-    ActionType::Revive
+    ActionType::Revive,
+    ActionType::CastHeal,
+    ActionType::CastResurrection,
+    ActionType::CastTelekinesis
 };
 constexpr const char* ACTION_LABELS[] = {
     "Deplacer",
+    "Avec pierre",
     "Attaquer",
     "Soigner",
-    "Ressusciter"
+    "Ressusciter",
+    "Sort: Soin",
+    "Sort: Resurrection",
+    "Sort: Telekinesie"
 };
 constexpr const char* ACTOR_LABELS[] = {
     "Warrior",
     "Sorcerer",
     "Dragon"
 };
+
+bool is_spell_action(ActionType type)
+{
+    return type == ActionType::CastHeal
+        || type == ActionType::CastResurrection
+        || type == ActionType::CastTelekinesis;
+}
 }
 
 ClientInput::ClientInput(sf::RenderWindow& window, GameEngine::Engine& engine)
@@ -85,10 +106,12 @@ ClientInput::ClientInput(sf::RenderWindow& window, GameEngine::Engine& engine)
       message("Choisissez un type d'action.")
 {
     for (std::size_t i = 0; i < action_buttons.size(); ++i) {
+        const bool spell_button = i >= 5;
+        const std::size_t row = spell_button ? i - 5 : i;
         action_buttons[i] = sf::FloatRect(
-          ACTION_BUTTON_X,
-          ACTION_BUTTON_Y
-              + static_cast<float>(i) * (BUTTON_HEIGHT + BUTTON_GAP),
+            spell_button ? SPELL_BUTTON_X : ACTION_BUTTON_X,
+            (spell_button ? SPELL_BUTTON_Y : ACTION_BUTTON_Y)
+                + static_cast<float>(row) * (BUTTON_HEIGHT + BUTTON_GAP),
             BUTTON_WIDTH,
             BUTTON_HEIGHT);
     }
@@ -143,8 +166,14 @@ void ClientInput::handle_event(const sf::Event& event)
             return;
         }
         selected_type = type;
-        selected_pawn = nullptr;
-        message = "Choisissez un pion dans la colonne de droite.";
+        if (is_spell_action(type)) {
+            selected_pawn =
+                &engine.state.get_current_player().get_sorcerer();
+            message = "Cliquez sur une cible surlignee.";
+        } else {
+            selected_pawn = nullptr;
+            message = "Choisissez un pion dans la colonne de droite.";
+        }
         return;
     }
 
@@ -226,8 +255,11 @@ state::Pawn* ClientInput::actor_for_button(std::size_t slot) const
 std::optional<ActionType> ClientInput::type_for(
     const std::shared_ptr<GameEngine::Action>& action) const
 {
-    if (std::dynamic_pointer_cast<GameEngine::MoveAction>(action)) {
-        return ActionType::Move;
+    if (const auto move =
+            std::dynamic_pointer_cast<GameEngine::MoveAction>(action)) {
+        return move->moves_stone()
+            ? ActionType::MoveWithStone
+            : ActionType::Move;
     }
     if (std::dynamic_pointer_cast<GameEngine::AttackAction>(action)) {
         return ActionType::Attack;
@@ -237,6 +269,18 @@ std::optional<ActionType> ClientInput::type_for(
     }
     if (std::dynamic_pointer_cast<GameEngine::ReviveAction>(action)) {
         return ActionType::Revive;
+    }
+    if (const auto cast =
+            std::dynamic_pointer_cast<GameEngine::CastAction>(action)) {
+        if (dynamic_cast<GameEngine::Heal*>(cast->get_spell())) {
+            return ActionType::CastHeal;
+        }
+        if (dynamic_cast<GameEngine::Resurrection*>(cast->get_spell())) {
+            return ActionType::CastResurrection;
+        }
+        if (dynamic_cast<GameEngine::Telekinesis*>(cast->get_spell())) {
+            return ActionType::CastTelekinesis;
+        }
     }
     return std::nullopt;
 }
@@ -259,6 +303,10 @@ state::Pawn* ClientInput::actor_for(
     if (const auto revive =
             std::dynamic_pointer_cast<GameEngine::ReviveAction>(action)) {
         return revive->target;
+    }
+    if (const auto cast =
+            std::dynamic_pointer_cast<GameEngine::CastAction>(action)) {
+        return cast->get_caster();
     }
     return nullptr;
 }
@@ -408,6 +456,25 @@ bool ClientInput::is_action_target(
         return pawn_at(position) == revive->target;
     }
 
+    if (const auto cast =
+            std::dynamic_pointer_cast<GameEngine::CastAction>(action)) {
+        if (const auto heal =
+                dynamic_cast<GameEngine::Heal*>(cast->get_spell())) {
+            return pawn_at(position) == heal->target;
+        }
+        if (const auto resurrection =
+                dynamic_cast<GameEngine::Resurrection*>(cast->get_spell())) {
+            return pawn_at(position) == resurrection->target;
+        }
+        if (const auto telekinesis =
+                dynamic_cast<GameEngine::Telekinesis*>(cast->get_spell())) {
+            const auto clicked_position = board_position_at(position);
+            return clicked_position
+                && same_position(*clicked_position,
+                                 telekinesis->destination);
+        }
+    }
+
     return false;
 }
 
@@ -483,6 +550,34 @@ void ClientInput::draw_buttons()
         status.setPosition(ACTION_BUTTON_X, STATUS_Y);
         window.draw(status);
     }
+
+    const auto& dice_draws = engine.state.get_attack_dice_draws();
+    for (std::size_t group = 0; group < dice_draws.size(); ++group) {
+        const float y = 52.f + static_cast<float>(group) * 58.f;
+        if (font_loaded) {
+            const char* label = dice_draws.size() == 1
+                ? "Sort"
+                : group == 0 ? "Attaque" : "Defense";
+            sf::Text dice_label(label, font);
+            dice_label.setCharacterSize(16);
+            dice_label.setFillColor(sf::Color::Black);
+            dice_label.setPosition(SPELL_BUTTON_X, y);
+            window.draw(dice_label);
+        }
+
+        for (std::size_t die = 0; die < dice_draws[group].size(); ++die) {
+            sf::CircleShape result(10.f);
+            result.setPosition(
+                SPELL_BUTTON_X + 92.f + static_cast<float>(die) * 26.f,
+                y + 20.f);
+            result.setFillColor(dice_draws[group][die]
+                ? sf::Color(45, 155, 75)
+                : sf::Color(190, 55, 55));
+            result.setOutlineThickness(1.f);
+            result.setOutlineColor(sf::Color::Black);
+            window.draw(result);
+        }
+    }
 }
 
 void ClientInput::draw_highlights()
@@ -538,6 +633,31 @@ void ClientInput::draw_highlights()
                        std::dynamic_pointer_cast<GameEngine::ReviveAction>(
                            action)) {
             draw_pawn_target(revive->target, sf::Color(135, 80, 190));
+        } else if (const auto cast =
+                       std::dynamic_pointer_cast<GameEngine::CastAction>(
+                           action)) {
+            if (const auto heal =
+                    dynamic_cast<GameEngine::Heal*>(cast->get_spell())) {
+                draw_pawn_target(heal->target, sf::Color(40, 170, 80));
+            } else if (const auto resurrection =
+                           dynamic_cast<GameEngine::Resurrection*>(
+                               cast->get_spell())) {
+                draw_pawn_target(
+                    resurrection->target, sf::Color(135, 80, 190));
+            } else if (const auto telekinesis =
+                           dynamic_cast<GameEngine::Telekinesis*>(
+                               cast->get_spell())) {
+                sf::CircleShape destination(render::SIZE_HEXA, 6);
+                destination.setOrigin(
+                    {render::SIZE_HEXA, render::SIZE_HEXA});
+                destination.setPosition(
+                    render::Transformator::hex_to_pixel(
+                        telekinesis->destination));
+                destination.setFillColor(sf::Color(50, 180, 190, 70));
+                destination.setOutlineThickness(4.f);
+                destination.setOutlineColor(sf::Color(30, 145, 160));
+                window.draw(destination);
+            }
         }
     }
 }

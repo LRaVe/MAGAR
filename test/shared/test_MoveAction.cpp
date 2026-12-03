@@ -214,6 +214,83 @@ BOOST_AUTO_TEST_CASE(MoveAction_dragon_cannot_land_on_star_test)
     BOOST_CHECK(!action.can_apply(game_state));
 }
 
+BOOST_AUTO_TEST_CASE(MoveAction_choose_whether_to_carry_stone_test)
+{
+    state::GameState game_state;
+    game_state.get_draw_dice().roll(256);
+    state::PlayablePawn& warrior = game_state.get_players()[0].get_warrior();
+    warrior.set_place(state::Place::Arena);
+    warrior.set_position(state::Position(0, 0));
+    game_state.get_dragon().set_position(state::Position(4, -4));
+    game_state.get_stone().set_position(warrior.get_position());
+
+    const state::Position destination(1, 0);
+    GameEngine::RuleEngine rules;
+    const auto actions = rules.possible_actions(game_state);
+    bool regular_move_available = false;
+    bool carrying_move_available = false;
+    for (const auto& candidate : actions) {
+        const auto move =
+            std::dynamic_pointer_cast<GameEngine::MoveAction>(candidate);
+        if (!move || move->get_pawn() != &warrior
+            || move->get_destination().q != destination.q
+            || move->get_destination().r != destination.r) {
+            continue;
+        }
+        regular_move_available |= !move->moves_stone();
+        carrying_move_available |= move->moves_stone();
+    }
+    BOOST_CHECK(regular_move_available);
+    BOOST_CHECK(carrying_move_available);
+
+    GameEngine::MoveAction move_with_stone(&warrior, destination, true);
+    BOOST_REQUIRE(move_with_stone.can_apply(game_state));
+    move_with_stone.execute(game_state);
+    BOOST_CHECK(move_with_stone.moves_stone());
+    BOOST_CHECK_EQUAL(game_state.get_stone().get_position().q, 1);
+    BOOST_CHECK_EQUAL(game_state.get_stone().get_position().r, 0);
+
+    state::GameState stay_state;
+    stay_state.get_draw_dice().roll(256);
+    state::PlayablePawn& stay_warrior =
+        stay_state.get_players()[0].get_warrior();
+    stay_warrior.set_place(state::Place::Arena);
+    stay_warrior.set_position(state::Position(0, 0));
+    stay_state.get_dragon().set_position(state::Position(4, -4));
+    stay_state.get_stone().set_position(stay_warrior.get_position());
+    GameEngine::MoveAction stay_stone(&stay_warrior, destination);
+    BOOST_REQUIRE(stay_stone.can_apply(stay_state));
+    stay_stone.execute(stay_state);
+    BOOST_CHECK_EQUAL(stay_state.get_stone().get_position().q, 0);
+    BOOST_CHECK_EQUAL(stay_state.get_stone().get_position().r, 0);
+
+    state::GameState dragon_state;
+    dragon_state.get_draw_dice().roll(256);
+    state::Dragon& dragon = dragon_state.get_dragon();
+    dragon.set_position(state::Position(0, 0));
+    dragon_state.get_stone().set_position(dragon.get_position());
+    GameEngine::MoveAction dragon_with_stone(&dragon, destination, true);
+    BOOST_REQUIRE(dragon_with_stone.can_apply(dragon_state));
+    dragon_with_stone.execute(dragon_state);
+    BOOST_CHECK(dragon_with_stone.moves_stone());
+    BOOST_CHECK_EQUAL(dragon_state.get_stone().get_position().q, 1);
+    BOOST_CHECK_EQUAL(dragon_state.get_stone().get_position().r, 0);
+    BOOST_CHECK_EQUAL(dragon.get_position().q, 1);
+    BOOST_CHECK_EQUAL(dragon.get_position().r, 0);
+
+    state::GameState invalid_state;
+    invalid_state.get_draw_dice().roll(256);
+    state::PlayablePawn& non_carrier =
+        invalid_state.get_players()[0].get_warrior();
+    non_carrier.set_place(state::Place::Arena);
+    non_carrier.set_position(state::Position(0, 0));
+    invalid_state.get_dragon().set_position(state::Position(4, -4));
+    invalid_state.get_stone().set_position(state::Position(2, -2));
+    GameEngine::MoveAction invalid_carry(
+        &non_carrier, destination, true);
+    BOOST_CHECK(!invalid_carry.can_apply(invalid_state));
+}
+
 BOOST_AUTO_TEST_CASE(MoveAction_only_dragon_uses_triskell_test)
 {
     state::GameState game_state;

@@ -6,17 +6,37 @@
 #include "state/Player.h"
 #include "state/Board.h"
 #include "state/Dragon.h"
+#include "state/Pawn.h"
 #include "GameEngine/Action.h"
 #include "GameEngine/AttackAction.h"
 #include "GameEngine/MoveAction.h"
 #include "GameEngine/HealAction.h"
 #include "GameEngine/ReviveAction.h"
+#include "GameEngine/Heal.h"
+#include "GameEngine/Resurrection.h"
+#include "GameEngine/Telekinesis.h"
 #include <memory>
 #include <array>
+#include <utility>
 
 #include "CastAction.h"
 
 namespace GameEngine {
+
+namespace {
+
+class OwnedCastAction : public CastAction {
+public:
+    OwnedCastAction(state::Sorcerer* caster, std::shared_ptr<Spell> spell)
+        : CastAction(caster, spell.get()), spell_(std::move(spell))
+    {
+    }
+
+private:
+    std::shared_ptr<Spell> spell_;
+};
+
+}
 
 RuleEngine::RuleEngine() = default;
 
@@ -59,8 +79,7 @@ std::optional<std::array<state::Position, 4>> RuleEngine::camp_entries_for(
 }
 
 bool RuleEngine::is_valid(state::GameState& game_state, Action& action) {
-    // Identifier le type d'action puis appliquer la règle correspondante.
-    return action.validate(*this, game_state);
+    return action.can_apply(game_state);
 }
 
 std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameState& game_state) {
@@ -73,6 +92,50 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
         &current_player.get_warrior(),
         &current_player.get_sorcerer()
     };
+
+    const auto add_move_actions = [&](state::Pawn* pawn,
+                                      const state::Position& destination) {
+        auto move = std::make_shared<MoveAction>(pawn, destination);
+        if (move->can_apply(game_state)) {
+            actions.push_back(std::move(move));
+        }
+        auto move_with_stone =
+            std::make_shared<MoveAction>(pawn, destination, true);
+        if (move_with_stone->can_apply(game_state)) {
+            actions.push_back(std::move(move_with_stone));
+        }
+    };
+
+    state::Sorcerer& sorcerer = current_player.get_sorcerer();
+    if (sorcerer.get_place() == state::Place::Arena && sorcerer.can_spell) {
+        const auto add_cast_action = [&](std::shared_ptr<Spell> spell) {
+            if (can_cast(sorcerer, *spell, game_state)) {
+                actions.push_back(std::make_shared<OwnedCastAction>(
+                    &sorcerer, std::move(spell)));
+            }
+        };
+
+        for (state::Player& player : game_state.get_players()) {
+            state::PlayablePawn* targets[] = {
+                &player.get_warrior(),
+                &player.get_sorcerer()
+            };
+            for (state::PlayablePawn* target : targets) {
+                if (target->get_place() == state::Place::Hospital) {
+                    add_cast_action(std::make_shared<Heal>(target));
+                }
+                if (target->get_place() == state::Place::Cimetery) {
+                    add_cast_action(std::make_shared<Resurrection>(target));
+                }
+            }
+        }
+
+        Telekinesis telekinesis(state::Position(0, 0));
+        for (const state::Position& destination :
+             telekinesis.ListOfMoves(game_state)) {
+            add_cast_action(std::make_shared<Telekinesis>(destination));
+        }
+    }
 
     for (state::PlayablePawn* pawn : pawns) {
         // verification soin (Hospital -> Camp)
@@ -87,10 +150,7 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
             const auto entries = camp_entries_for(pawn->get_color());
             if (entries) {
                 for (const state::Position& entry : *entries) {
-                    if (can_move(*pawn, entry, game_state)) {
-                        actions.push_back(
-                            std::make_shared<MoveAction>(pawn, entry));
-                    }
+                    add_move_actions(pawn, entry);
                 }
             }
             continue;
@@ -102,9 +162,7 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
 
         const state::Position origin = pawn->get_position();
         for (const state::Position& destination : origin.neighbors()) {
-            if (can_move(*pawn, destination, game_state)) {
-                actions.push_back(std::make_shared<MoveAction>(pawn, destination));
-            }
+            add_move_actions(pawn, destination);
         }
         // attaques possibles
         if (game_state.has_attacked_this_turn(*pawn)) {
@@ -132,10 +190,7 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
     if (game_state.get_draw_dice().has_dice(state::TRISKELL)) {
         state::Dragon& dragon = game_state.get_dragon();
         for (const state::Position& destination : dragon.get_position().neighbors()) {
-            auto action = std::make_shared<MoveAction>(&dragon, destination);
-            if (action->can_apply(game_state)) {
-                actions.push_back(action);
-            }
+            add_move_actions(&dragon, destination);
         }
     }
 
@@ -157,14 +212,14 @@ bool RuleEngine::can_attack(state::PlayablePawn& attacker,
         return false;
     }
     AttackAction action(&attacker, &target);
-    return action.can_apply(); // Délégation complète et sans doublon !
+    return action.can_apply(game_state);
 }
 
 bool RuleEngine::can_cast(state::Sorcerer& caster,
                           Spell& spell,
                           state::GameState& game_state) {
     // le sorcier doit être vivant sur le plateau
-    if (caster.get_place() != state::Place::Arena) {
+    if (caster.get_place() != state::Place::Arena || !caster.can_spell) {
         return false;
     }
 
@@ -175,12 +230,12 @@ bool RuleEngine::can_cast(state::Sorcerer& caster,
 bool RuleEngine::can_heal(state::PlayablePawn& pawn, state::GameState& game_state)
 {
     HealAction action(&pawn, game_state.get_draw_dice().get_draw());
-    return action.can_apply();
+    return action.can_apply(game_state);
 }
 
 bool RuleEngine::can_revive(state::PlayablePawn& pawn, state::GameState& game_state)
 {
     ReviveAction action(&pawn, game_state.get_draw_dice().get_draw());
-    return action.can_apply();
+    return action.can_apply(game_state);
 }
 }

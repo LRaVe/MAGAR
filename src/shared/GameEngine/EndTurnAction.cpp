@@ -14,8 +14,8 @@ namespace GameEngine {
 
     }
 
-    bool EndTurnAction::validate(GameEngine::RuleEngine& rules, GameState& state) {
-        return true; // Always valid
-    }   
+    bool EndTurnAction::can_apply(GameState&) const {
+        return true;
+    }
 
 }
