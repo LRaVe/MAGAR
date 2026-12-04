@@ -86,6 +86,10 @@ namespace GameEngine
     bool CastAction::can_apply(state::GameState& state) const {
         return state.get_board().get_tile_from(caster->get_position())->is_star_tile();
     }
+
+    Spell* CastAction::get_spell() {
+        return spell;
+    }
 }
 
 

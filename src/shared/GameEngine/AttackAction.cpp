@@ -121,4 +121,7 @@ void AttackAction::resolve_combat(int attacker_successes, int target_successes)
     }
 }
 
+state::PlayablePawn* AttackAction::get_target() {
+    return target;
+}
 }

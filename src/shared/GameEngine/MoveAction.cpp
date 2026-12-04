@@ -158,4 +158,15 @@ void MoveAction::execute(GameState& state)
     }
 }
 
+state::Place MoveAction::get_place() {
+    return place;
+}
+
+void MoveAction::set_place(state::Place place) {
+        this->place = place;
+}
+
+Position MoveAction::get_destination() {
+        return destination;
+}
 } // namespace GameEngine
