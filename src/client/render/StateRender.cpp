@@ -26,4 +26,5 @@ void StateRender::render() {
     for (const std::shared_ptr<Layer>& layer : layers){
         layer->render(window, currentState);
     }
+    uiLayer.render(window, uiState);
 }

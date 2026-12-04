@@ -34,6 +34,7 @@ Client::Client() :
             render::ACTOR_BUTTON_WIDTH,
             render::BUTTON_HEIGHT);
     }
+    ui.end_turn_button = sf::FloatRect(render::ACTOR_BUTTON_X, render::END_TURN_Y, render::ACTOR_BUTTON_WIDTH, render::BUTTON_HEIGHT);
 
     input.refresh();
 }
@@ -53,7 +54,7 @@ void Client::process_events() {
     while (window.pollEvent(event)) {
         if (event.type == sf::Event::Closed) window.close();
         else if (!engine.is_game_over()) {}
-            //input.handle_event(event);
+            input.handle_event(event);
     }
 }
 
