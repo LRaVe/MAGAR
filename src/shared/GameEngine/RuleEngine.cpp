@@ -17,6 +17,7 @@
 #include "Spell.h"
 #include "EndTurnAction.h"
 
+#include "GameOverManager.h"
 #include <memory>
 
 
@@ -80,12 +81,33 @@ RuleEngine::~RuleEngine() = default;
         return std::nullopt;
     }
 
+    std::optional<state::Position> RuleEngine::camp_position_for(state::Color color)
+    {
+        switch (color) {
+        case state::Color::Red:
+            return state::Position(-6, 0); // Juste derrière les entrées rouges
+        case state::Color::Blue:
+            return state::Position(6, -6); // Juste derrière les entrées bleues
+        case state::Color::Green:
+            return state::Position(-6, 6); // Juste derrière les entrées vertes
+        case state::Color::Yellow:
+            return state::Position(6, 0);  // Juste derrière les entrées jaunes
+        }
+        return std::nullopt;
+    }
+
 bool RuleEngine::is_valid(state::GameState& game_state, Action& action) {
     // Identifier le type d'action puis appliquer la règle correspondante.
     return action.can_apply(game_state);
 }
 
-std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameState& game_state) {
+std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameState& game_state){
+
+    if (GameOverManager::is_game_over(game_state))
+    {
+        GameOverManager::end_game(game_state); // Affiche le gagnant
+        return {}; // Renvoie une liste vide : le jeu devrait s'arrêter immédiatement
+    }
     std::vector<std::shared_ptr<Action>> actions;
 
     const auto&  draw = game_state.get_draw_dice().get_draw();
@@ -136,11 +158,33 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
         if (pawn->get_place() == state::Place::Cimetery && can_revive(*pawn, game_state)) {
             actions.push_back(std::make_shared<ReviveAction>(pawn, draw));
         }
+
+        // Si le pion est au Camp, on propose les 4 entrées
+        if (pawn->get_place() == state::Place::Camp) {
+            const auto entries = camp_entries_for(pawn->get_color());
+            if (entries) {
+                for (const auto& entry : *entries) {
+                    // can_move vérifie si la case est libre et si le dé est disponible
+                    if (can_move(*pawn, entry, game_state)) {
+                        actions.push_back(std::make_shared<MoveAction>(pawn, entry));
+                    }
+                }
+            }
+            continue; // Un pion au camp ne peut pas encore faire de mouvements normaux ni attaquer
+        }
+
+        const auto camp_pos = camp_position_for(pawn->get_color());
+        if (camp_pos && can_move(*pawn, *camp_pos, game_state)) {
+            // On propose l'action de rentrer au Camp
+            actions.push_back(std::make_shared<MoveAction>(pawn, *camp_pos));
+        }
+
         // combat et déplacement
         if (pawn->get_place() != state::Place::Arena) {
             continue; // si pawn n'est pas dans Arena, il ne peut ni bouger ni attaquer
         }
 
+        //déplacements normaux
         const state::Position origin = pawn->get_position();
         for (const state::Position& destination : origin.neighbors()) {
             if (can_move(*pawn, destination, game_state)) {

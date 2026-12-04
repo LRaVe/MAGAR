@@ -47,6 +47,12 @@ void Board::set_tile_at(const Position& pos, shared_ptr<Tile> tile) {
 }
 
 shared_ptr<Tile> Board::get_tile_from(const Position& pos) {
+    // Sécurité : Si la position est hors du plateau (pour les Camp)
+    // on renvoie nullptr directement au lieu de faire planter le tableau
+    if (!pos.is_in_radius(BOARD_RADIUS)) {
+        return nullptr;
+    }
+
     return board[pos.r+BOARD_RADIUS][pos.q+BOARD_RADIUS];
 }
 

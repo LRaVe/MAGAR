@@ -66,11 +66,11 @@ bool MoveAction::is_pawn_eligible() const
     }
 
     auto* playable = pawn->as_playable();
-    if (playable
-        && playable->get_place() != Place::Arena
-        && playable->get_place() != Place::Camp) {
-        return false;
-    }
+        if (playable)
+        {
+            // Le pion est éligible s'il est dans l'Arène ou dans son Camp
+            return (playable->get_place() == Place::Arena || playable->get_place() == Place::Camp);
+        }
 
     return true;
 }
@@ -86,16 +86,35 @@ bool MoveAction::is_destination_valid(GameState& state) const
         if (playable->get_place() == Place::Camp) {
             const auto entries =
                 RuleEngine::camp_entries_for(playable->get_color());
-            const bool is_entry = entries && std::any_of(
+            const auto camp_pos =
+                RuleEngine::camp_position_for(playable->get_color());
+
+            // cas 1 sortir du camp (camp -> arène)
+            if (playable->get_place() == Place::Camp)
+            {
+                const bool is_entry = entries && std::any_of(
                 entries->begin(),
                 entries->end(),
                 [this](const Position& entry) {
                     return same_position(destination, entry);
                 });
-            return is_entry
+                return is_entry
                 && destination.is_in_radius(5)
                 && state.get_board().get_tile_from(destination) != nullptr
                 && !occupied_by_other_pawn(pawn, destination, state);
+            }
+
+            if (playable->get_place() == Place::Arena && camp_pos && same_position(destination, *camp_pos))
+            {
+                // Le pion ne peut rentrer que s'il est actuellement posé sur une de ses 4 entrées
+                const bool is_currently_on_entry = entries && std::any_of(
+                    entries->begin(), entries->end(),
+                    [playable](const Position& entry) {
+                        return same_position(playable->get_position(), entry);
+                    });
+
+                return is_currently_on_entry; // c'est validé donc pas besoin de vérifier le rayon 5 pour le camp
+            }
         }
         if (playable->get_place() != Place::Arena) {
             return false;
@@ -131,7 +150,7 @@ bool MoveAction::is_destination_valid(GameState& state) const
     return true;
 }
 
-// 3. Vérification de la réserve de dés
+// Vérification de la réserve de dés
 bool MoveAction::has_required_die(GameState& state) const
 {
     Dice required_die = get_required_die_for(pawn);
@@ -151,12 +170,37 @@ void MoveAction::execute(GameState& state)
     // On se déplace si can_apply (les conditions) sont valides
     if (can_apply(state))
     {
-        // 1. Consommation du dé dans la boîte de dés
+        // on vérifie avant de bouger si le pion est sur la Pierre
+
+        bool carrying_stone = same_position(pawn->get_position(),state.get_stone().get_position());
+
+        // Consommation du dé dans la boîte de dés
         Dice required_die = get_required_die_for(pawn);
         state.get_draw_dice().consume_dice(required_die);
 
-        // 2. Déplacement du pion
+        // Si le pion sort du camp, il rentre dans l'arène
+        if (auto* playable = pawn->as_playable())
+        {
+            const auto camp_pos = RuleEngine::camp_position_for(playable->get_color());
+
+            if (playable->get_place() == Place::Camp)
+            {
+                playable->set_place(Place::Arena);
+            }
+            else if (camp_pos && same_position(destination, *camp_pos))
+            {
+                playable->set_place(Place::Camp);
+            }
+        }
+
+        // Déplacement du pion
         pawn->set_position(destination);
+
+        //déplacement de la pierre si elle est avec le pion
+        if (carrying_stone)
+        {
+            state.get_stone().set_position(destination);
+        }
     }
 }
 
