@@ -4368,7 +4368,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-14.9536,-33.2545"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-15.0036,-34.1364;-7.96971,-32.4045"/>
+        <dia:rectangle val="-15.0036,-34.1045;-7.96971,-32.3764"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -4468,7 +4468,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-37.9872,8.65387"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-38.0372,-8.5656;14.3133,9.33387"/>
+        <dia:rectangle val="-38.0372,-8.5656;14.3133,9.49387"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -6727,7 +6727,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-22.6296,2.75657"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-28.4458,2.09855;-21.1833,3.73054"/>
+        <dia:rectangle val="-28.4458,2.25855;-21.1833,3.85855"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -6780,7 +6780,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-40.594,33.921"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-49.0443,33.871;-39.744,37.644"/>
+        <dia:rectangle val="-49.0443,33.871;-39.744,37.804"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -6829,7 +6829,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-40.594,33.921"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-41.444,33.871;-31.4699,37.8068"/>
+        <dia:rectangle val="-41.444,33.871;-31.4699,37.9668"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -6878,7 +6878,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-40.594,33.921"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-48.0313,33.871;-39.744,44.3568"/>
+        <dia:rectangle val="-48.0313,33.871;-39.744,44.5168"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -6927,7 +6927,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-40.594,33.921"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-41.444,33.871;-34.7583,44.2074"/>
+        <dia:rectangle val="-41.444,33.871;-34.7583,44.3674"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -7307,7 +7307,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-12.0081,13.0132"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-47.5422,8.70387;-11.9581,15.5691"/>
+        <dia:rectangle val="-47.5422,8.70387;-11.9581,15.7291"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -7520,7 +7520,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-16.6608,-10.4721"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-16.7108,-12.0639;3.46084,-9.6221"/>
+        <dia:rectangle val="-16.7108,-11.9039;3.46084,-9.6221"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -7679,7 +7679,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-12.0081,13.0132"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-47.5422,8.70387;-11.9581,15.5691"/>
+        <dia:rectangle val="-47.5422,8.70387;-11.9581,15.7291"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>

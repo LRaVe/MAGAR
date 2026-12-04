@@ -7,7 +7,9 @@
 using namespace render;
 #include <state/GameState.h>
 
-StateRender::StateRender (sf::RenderWindow& window, state::GameState& GameState) : window(window), currentState(GameState) {
+StateRender::StateRender (sf::RenderWindow& window, state::GameState& GameState, UIState& uiState) :
+    window(window), currentState(GameState), uiState(uiState)
+{
     layers.push_back(std::make_shared<TurnLayer>());
     layers.push_back(std::make_shared<DiceLayer>());
     layers.push_back(std::make_shared<BoardLayer>());

@@ -21,7 +21,6 @@ void Engine::start_turn() {
     state.get_draw_dice().roll(3);
     state.get_current_player().get_sorcerer().reset_spell_usage();
 
-
     auto_end_if_stuck();
 }
 
@@ -48,6 +47,10 @@ bool Engine::is_game_over() {
 void Engine::auto_end_if_stuck() {
     // Implementation of auto-ending the turn if the player is stuck
     if (rules.possible_actions(state).size() == 1) end_turn();
+}
+
+std::vector<std::shared_ptr<Action>> Engine::possible_actions() {
+    return rules.possible_actions(state);
 }
 
 state::GameState& Engine::get_state() {

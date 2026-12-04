@@ -1,6 +1,7 @@
 #pragma once
 #include <array>
-
+#include <string>
+#include <SFML/System.hpp>
 #include "state/Color.h"
 
 typedef struct  {
@@ -10,6 +11,9 @@ typedef struct  {
 } Placement;
 
 namespace render {
+    // Font path
+    const std::string MAIN_FONT_PATH = "/assets/fonts/PirataOne.ttf";
+
     // Pawn Constant
     constexpr float SIZE_PAWN = 25.f;
     const std::string PAWN_ASSET_PATH = "assets/img/pawn/";
@@ -55,4 +59,25 @@ namespace render {
         CEMETERY_GREEN_PLACEMENT,
         CEMETERY_YELLOW_PLACEMENT
     };
+
+    // UI State - UI Layer Constant
+    constexpr float BUTTON_WIDTH = 125.f;
+    constexpr float ACTOR_BUTTON_WIDTH = 110.f;
+    constexpr float BUTTON_HEIGHT = 36.f;
+    constexpr float BUTTON_GAP = 8.f;
+
+    constexpr float ACTION_BUTTON_X = 482.f;
+    constexpr float ACTION_BUTTON_Y = -120.f;
+
+    constexpr float SPELL_BUTTON_X = -580.f;
+    constexpr float SPELL_BUTTON_Y = -120.f;
+
+    constexpr float ACTOR_BUTTON_X = 619.f;
+    constexpr float ACTOR_BUTTON_Y = -96.f;
+
+    constexpr float END_TURN_Y = 320.f;
+
+    constexpr float STATUS_Y = 220.f;
+
+    constexpr float PAWN_HIT_RADIUS = SIZE_PAWN + 8.f;
 }

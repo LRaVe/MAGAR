@@ -36,7 +36,7 @@ void TurnLayer::current_color_draw(sf::RenderWindow& window, state::Color curren
     // Who's turn
     sf::String player_string = Transformator::to_sf_string(current_player_color);
     sf::Text player_text(player_string,title_font);
-    player_text.setFillColor( sf::Color::Black );
+    player_text.setFillColor( Transformator::to_sf_color(current_player_color) );
     player_text.setCharacterSize( 35 );
     player_text.setPosition({-590,-355});
     window.draw(player_text);
