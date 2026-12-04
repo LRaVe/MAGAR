@@ -90,6 +90,10 @@ namespace GameEngine
     Spell* CastAction::get_spell() {
         return spell;
     }
+
+    PlayablePawn* CastAction::get_caster() const{
+        return caster;
+    }
 }
 
 

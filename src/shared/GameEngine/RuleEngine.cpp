@@ -15,6 +15,7 @@
 #include "Resurrection.h"
 #include "CastAction.h"
 #include "Spell.h"
+#include "EndTurnAction.h"
 
 #include <memory>
 
@@ -164,6 +165,8 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
             }
         }
     }
+
+    actions.push_back(std::make_shared<EndTurnAction>());
 
     return actions; }
 

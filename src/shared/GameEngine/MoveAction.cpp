@@ -171,4 +171,9 @@ void MoveAction::set_place(state::Place place) {
 Position MoveAction::get_destination() {
         return destination;
 }
+
+state::Pawn* MoveAction::get_pawn() const {
+    return pawn;
+}
+
 } // namespace GameEngine
