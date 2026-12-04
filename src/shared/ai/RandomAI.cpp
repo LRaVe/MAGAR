@@ -3,9 +3,7 @@
 #include<random>
 
 namespace ai {
-    RandomAI::RandomAI() = default;
 
-    RandomAI::~RandomAI() = default;
 
     int RandomAI::choose_action_index(int action_count) {
         if (action_count <= 0) {

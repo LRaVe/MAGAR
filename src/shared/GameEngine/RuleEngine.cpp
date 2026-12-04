@@ -5,18 +5,39 @@
 #include "state/Warrior.h"
 #include "state/Player.h"
 #include "state/Board.h"
-#include "GameEngine/Action.h"
-#include "GameEngine/AttackAction.h"
-#include "GameEngine/MoveAction.h"
-#include "GameEngine/HealAction.h"
-#include "GameEngine/ReviveAction.h"
+#include "Action.h"
+#include "AttackAction.h"
+#include "MoveAction.h"
+#include "HealAction.h"
+#include "ReviveAction.h"
+#include "Telekinesis.h"
+#include "Heal.h"
+#include "Resurrection.h"
+#include "CastAction.h"
+#include "Spell.h"
 
 #include <memory>
 
-#include "CastAction.h"
+
+
 
 
 namespace GameEngine {
+namespace {
+
+class OwnedCastAction : public CastAction {
+public:
+    OwnedCastAction(state::Sorcerer* caster, std::shared_ptr<Spell> spell)
+        : CastAction(caster, spell.get()), spell_(std::move(spell))
+    {
+    }
+
+private:
+    std::shared_ptr<Spell> spell_;
+};
+
+}
+
 
 RuleEngine::RuleEngine() = default;
 
@@ -37,6 +58,37 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
         &current_player.get_warrior(),
         &current_player.get_sorcerer()
     };
+
+    state::Sorcerer& sorcerer = current_player.get_sorcerer();
+    if (sorcerer.get_place() == state::Place::Arena && sorcerer.can_spell) {
+        const auto add_cast_action = [&](std::shared_ptr<Spell> spell) {
+            if (can_cast(sorcerer, *spell, game_state)) {
+                actions.push_back(std::make_shared<OwnedCastAction>(
+                    &sorcerer, std::move(spell)));
+            }
+        };
+
+        for (state::Player& player : game_state.get_players()) {
+            state::PlayablePawn* targets[] = {
+                &player.get_warrior(),
+                &player.get_sorcerer()
+            };
+            for (state::PlayablePawn* target : targets) {
+                if (target->get_place() == state::Place::Hospital) {
+                    add_cast_action(std::make_shared<Heal>(target));
+                }
+                if (target->get_place() == state::Place::Cimetery) {
+                    add_cast_action(std::make_shared<Resurrection>(target));
+                }
+            }
+        }
+
+        Telekinesis telekinesis(state::Position(0, 0));
+        for (const state::Position& destination :
+             telekinesis.ListOfMoves(game_state)) {
+            add_cast_action(std::make_shared<Telekinesis>(destination));
+        }
+    }
 
     for (state::PlayablePawn* pawn : pawns) {
         // verification soin (Hospital -> Camp)
