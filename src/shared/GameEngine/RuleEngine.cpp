@@ -43,6 +43,42 @@ RuleEngine::RuleEngine() = default;
 
 RuleEngine::~RuleEngine() = default;
 
+    std::optional<std::array<state::Position, 4>> RuleEngine::camp_entries_for(
+        state::Color color)
+    {
+        switch (color) {
+        case state::Color::Red:
+            return std::array{
+            state::Position(-5, 0),
+            state::Position(-4, -1),
+            state::Position(-3, -2),
+            state::Position(-2, -3)
+        };
+        case state::Color::Blue:
+            return std::array{
+            state::Position(5, -5),
+            state::Position(5, -4),
+            state::Position(5, -3),
+            state::Position(5, -2)
+        };
+        case state::Color::Green:
+            return std::array{
+            state::Position(-5, 5),
+            state::Position(-5, 2),
+            state::Position(-5, 3),
+            state::Position(-5, 4)
+        };
+        case state::Color::Yellow:
+            return std::array{
+            state::Position(5, 0),
+            state::Position(2, 3),
+            state::Position(3, 2),
+            state::Position(4, 1)
+        };
+        }
+        return std::nullopt;
+    }
+
 bool RuleEngine::is_valid(state::GameState& game_state, Action& action) {
     // Identifier le type d'action puis appliquer la règle correspondante.
     return action.can_apply(game_state);

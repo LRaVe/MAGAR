@@ -5,6 +5,7 @@
 #include "state/Board.h"
 #include "state/DrawDice.h"
 #include "GameEngine/RuleEngine.h"
+#include <algorithm>
 
 namespace GameEngine {
 using namespace state;
@@ -15,6 +16,35 @@ MoveAction::MoveAction(Pawn* pawn, Position destination)
 }
 
 MoveAction::~MoveAction() = default;
+
+    bool same_position(const Position& lhs, const Position& rhs)
+    {
+        return lhs.q == rhs.q && lhs.r == rhs.r;
+    }
+
+    bool occupied_by_other_pawn(
+        Pawn* moving_pawn,
+        const Position& destination,
+        GameState& state)
+    {
+        for (Player& player : state.get_players()) {
+            PlayablePawn* pawns[] = {
+                &player.get_warrior(),
+                &player.get_sorcerer()
+            };
+            for (PlayablePawn* other : pawns) {
+                if (other != moving_pawn
+                    && other->get_place() == Place::Arena
+                    && same_position(other->get_position(), destination)) {
+                    return true;
+                    }
+            }
+        }
+
+        Dragon& dragon = state.get_dragon();
+        return &dragon != moving_pawn
+            && same_position(dragon.get_position(), destination);
+    }
 
 // identifier le dé nécessaire
 static Dice get_required_die_for(Pawn* pawn) {
@@ -50,6 +80,26 @@ bool MoveAction::is_destination_valid(GameState& state) const
         return false;
     }
 
+    if (auto* playable = pawn->as_playable()) {
+        if (playable->get_place() == Place::Camp) {
+            const auto entries =
+                RuleEngine::camp_entries_for(playable->get_color());
+            const bool is_entry = entries && std::any_of(
+                entries->begin(),
+                entries->end(),
+                [this](const Position& entry) {
+                    return same_position(destination, entry);
+                });
+            return is_entry
+                && destination.is_in_radius(5)
+                && state.get_board().get_tile_from(destination) != nullptr
+                && !occupied_by_other_pawn(pawn, destination, state);
+        }
+        if (playable->get_place() != Place::Arena) {
+            return false;
+        }
+    }
+
     // Adjacence hexagonale
     if (!pawn->get_position().is_adjacent_to(destination)) {
         return false;
@@ -61,11 +111,18 @@ bool MoveAction::is_destination_valid(GameState& state) const
     }
 
     // La tuile doit réellement exister sur le plateau
-    if (state.get_board().get_tile_from(destination) == nullptr) {
+    const auto tile = state.get_board().get_tile_from(destination);
+    if (!tile) {
         return false;
     }
 
-    if (state.is_someone_at(destination)) {
+    const bool dragon_move = pawn == &state.get_dragon();
+    if (dragon_move && tile->is_star_tile()) {
+        return false;
+    }
+
+    if (pawn->as_playable()
+        && occupied_by_other_pawn(pawn, destination, state)) {
         return false;
     }
 
