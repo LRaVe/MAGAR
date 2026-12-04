@@ -122,3 +122,23 @@ BOOST_AUTO_TEST_CASE(CastAction_resolve_draw_test)
     BOOST_CHECK(!cast_action_null.resolve_draw({true}, state));
 }
     
+BOOST_AUTO_TEST_CASE(CastAction_can_apply_test)
+{
+    state::GameState state;
+    state::PlayablePawn sorcerer=state.get_current_player().get_sorcerer();
+    TestSpell spell;
+    GameEngine::CastAction cast_action(&sorcerer,&spell);
+    BOOST_CHECK(!cast_action.can_apply(state));
+
+    sorcerer.set_position(state::Position(2,-4));
+    BOOST_CHECK(cast_action.can_apply(state));
+}
+
+BOOST_AUTO_TEST_CASE(CastAction_get_spell_test)
+{
+    state::GameState state;
+    state::PlayablePawn sorcerer=state.get_current_player().get_sorcerer();
+    TestSpell spell;
+    GameEngine::CastAction cast_action(&sorcerer,&spell);
+    BOOST_CHECK_EQUAL(cast_action.get_spell(),&spell);
+}

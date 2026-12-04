@@ -66,8 +66,10 @@ bool MoveAction::is_pawn_eligible() const
     }
 
     auto* playable = pawn->as_playable();
-    if (playable && playable->get_place() != Place::Arena) {
-        return false; // pawn doit être dans Arena
+    if (playable
+        && playable->get_place() != Place::Arena
+        && playable->get_place() != Place::Camp) {
+        return false;
     }
 
     return true;

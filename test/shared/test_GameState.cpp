@@ -126,3 +126,39 @@ BOOST_AUTO_TEST_CASE(GameState_next_turn)
     game_state2.get_players().clear();
     BOOST_CHECK_NO_THROW(game_state2.next_turn());
 }
+
+BOOST_AUTO_TEST_CASE(GameState_is_someone_at_test)
+{
+    state::GameState state;
+    state.get_dragon().set_position(state::Position(1,1));
+    BOOST_CHECK(state.is_someone_at(state::Position(1,1)));
+
+    state.get_dragon().set_position(state::Position(0,0));
+    BOOST_CHECK(!state.is_someone_at(state::Position(2,2)));
+
+    auto& warrior = state.get_current_player().get_warrior();
+    warrior.set_place(state::Place::Arena);
+    warrior.set_position(state::Position(1,2));
+    BOOST_CHECK(state.is_someone_at(state::Position(1,2)));
+
+    warrior.set_position(state::Position(3,3));
+    auto& sorcerer = state.get_current_player().get_sorcerer();
+    sorcerer.set_place(state::Place::Arena);
+    sorcerer.set_position(state::Position(2,1));
+    BOOST_CHECK(state.is_someone_at(state::Position(2,1)));
+}
+
+BOOST_AUTO_TEST_CASE(GameState_set_draw_test)
+{
+    state::GameState state;
+    const std::vector<state::Dice> expected{state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::SORCERER
+    };
+
+    state.set_draw(expected);
+
+    const auto actual = state.get_draw_dice().get_draw();
+    BOOST_REQUIRE_EQUAL(actual.size(), expected.size());
+    for (std::size_t i = 0; i < expected.size(); ++i) {
+        BOOST_CHECK_EQUAL(actual[i], expected[i]);
+    }
+}

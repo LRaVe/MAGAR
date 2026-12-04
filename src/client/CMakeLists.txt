@@ -7,7 +7,7 @@ generate_dia_header("${CMAKE_CURRENT_SOURCE_DIR}/../client.dia")
 generate_dia_header("${CMAKE_CURRENT_SOURCE_DIR}/../render.dia")
 
 # Find all source files to include in library
-file(GLOB_RECURSE client_sources *.cpp)
+file(GLOB_RECURSE client_sources CONFIGURE_DEPENDS *.cpp)
 list(REMOVE_ITEM client_sources "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp")
 
 # Build the "client" library, add required include and link against dependencies
@@ -47,4 +47,3 @@ if(BUILD_CODE_COVERAGE)
 endif()
 
 # vim: set sw=2 sts=2 et:
-

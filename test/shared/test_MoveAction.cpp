@@ -3,8 +3,12 @@
 #include "../../src/shared/state/PlayablePawn.h"
 #include "../../src/shared/state/Warrior.h"
 #include "../../src/shared/state/Sorcerer.h"
+#include "../../src/shared/state/Dragon.h"
 #include "../../src/shared/state/GameState.h"
+#include "../../src/shared/state/ClassicTile.h"
 #include "../../src/shared/GameEngine/RuleEngine.h"
+
+#include <memory>
 
 BOOST_AUTO_TEST_CASE(MoveAction_compilation_test)
 {
@@ -23,7 +27,260 @@ BOOST_AUTO_TEST_CASE(MoveAction_can_apply_null_target_test)
     BOOST_CHECK(!action.can_apply(state));
 }
 
-BOOST_AUTO_TEST_CASE(MoveAction_can_apply_not_in_arena_test)
+BOOST_AUTO_TEST_CASE(MoveAction_can_apply_invalid_destination_test)
 {
-    
+    state::PlayablePawn pawn(state::Color::Red,state::Position(0,0));
+    state::Position destination(10,10);
+    GameEngine::MoveAction action(&pawn,destination);
+    state::GameState state;
+    pawn.set_place(state::Place::Arena);
+    BOOST_CHECK(!action.can_apply(state));
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_can_apply_valid_test)
+{
+    state::PlayablePawn pawn(state::Color::Red,state::Position(0,0));
+    state::Position destination(1,0);
+    GameEngine::MoveAction action(&pawn,destination);
+    state::GameState state;
+    pawn.set_place(state::Place::Arena);
+    state.set_draw({state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL});
+    BOOST_CHECK(action.can_apply(state));
+
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_is_pawn_eligible_test)
+{
+    state::GameState state;
+    state::Warrior warrior(state::Color::Red, state::Position(0, 0));
+    state::Dragon dragon(state::Position(0, 0));
+    GameEngine::MoveAction null_action(nullptr, state::Position(1, 0));
+    GameEngine::MoveAction warrior_action(&warrior, state::Position(1, 0));
+    GameEngine::MoveAction dragon_action(&dragon, state::Position(1, 0));
+
+    BOOST_CHECK(!null_action.is_pawn_eligible());
+    BOOST_CHECK(warrior_action.is_pawn_eligible());
+
+    warrior.set_place(state::Place::Arena);
+    BOOST_CHECK(warrior_action.is_pawn_eligible());
+    warrior.set_place(state::Place::Hospital);
+    BOOST_CHECK(!warrior_action.is_pawn_eligible());
+    BOOST_CHECK(dragon_action.is_pawn_eligible());
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_camp_entry_destination_test)
+{
+    state::GameState state;
+    state::Warrior warrior(state::Color::Red, state::Position(0, 0));
+    GameEngine::MoveAction action(&warrior, state::Position(-5, 0));
+
+    warrior.set_place(state::Place::Camp);
+    BOOST_CHECK(action.is_destination_valid(state));
+
+    GameEngine::MoveAction non_entry(&warrior, state::Position(-4, 0));
+    BOOST_CHECK(!non_entry.is_destination_valid(state));
+
+    state.get_board().set_tile_at(state::Position(-5, 0), nullptr);
+    BOOST_CHECK(!action.is_destination_valid(state));
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_camp_entry_occupied_test)
+{
+    state::GameState state;
+    auto& warrior = state.get_current_player().get_warrior();
+    auto& sorcerer = state.get_current_player().get_sorcerer();
+    const state::Position entry(-5, 0);
+    GameEngine::MoveAction action(&warrior, entry);
+
+    warrior.set_place(state::Place::Camp);
+    sorcerer.set_place(state::Place::Arena);
+    sorcerer.set_position(entry);
+    BOOST_CHECK(!action.is_destination_valid(state));
+
+    sorcerer.set_place(state::Place::Camp);
+    state.get_dragon().set_position(entry);
+    BOOST_CHECK(!action.is_destination_valid(state));
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_camp_entry_invalid_color_test)
+{
+    state::GameState state;
+    state::Warrior warrior(static_cast<state::Color>(-1), state::Position(0, 0));
+    warrior.set_place(state::Place::Camp);
+    GameEngine::MoveAction action(&warrior, state::Position(-5, 0));
+
+    BOOST_CHECK(!action.is_destination_valid(state));
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_arena_destination_invalid_cases_test)
+{
+    state::GameState state;
+    state::Warrior warrior(state::Color::Red, state::Position(0, 0));
+    warrior.set_place(state::Place::Arena);
+
+    GameEngine::MoveAction non_adjacent(&warrior, state::Position(2, 0));
+    BOOST_CHECK(!non_adjacent.is_destination_valid(state));
+
+    warrior.set_position(state::Position(5, 0));
+    GameEngine::MoveAction outside_radius(&warrior, state::Position(5, 1));
+    BOOST_CHECK(!outside_radius.is_destination_valid(state));
+
+    warrior.set_position(state::Position(0, 0));
+    state.get_board().set_tile_at(state::Position(1, 0), nullptr);
+    GameEngine::MoveAction missing_tile(&warrior, state::Position(1, 0));
+    BOOST_CHECK(!missing_tile.is_destination_valid(state));
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_destination_null_and_ineligible_test)
+{
+    state::GameState state;
+    GameEngine::MoveAction null_action(nullptr, state::Position(1, 0));
+    BOOST_CHECK(!null_action.is_destination_valid(state));
+
+    state::Warrior warrior(state::Color::Red, state::Position(0, 0));
+    warrior.set_place(state::Place::Hospital);
+    GameEngine::MoveAction hospital_action(&warrior, state::Position(1, 0));
+    BOOST_CHECK(!hospital_action.is_destination_valid(state));
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_arena_occupied_destination_test)
+{
+    state::GameState state;
+    auto& warrior = state.get_current_player().get_warrior();
+    auto& target = state.get_players()[1].get_warrior();
+    const state::Position destination(1, 0);
+    warrior.set_place(state::Place::Arena);
+    warrior.set_position(state::Position(0, 0));
+    target.set_place(state::Place::Arena);
+    target.set_position(destination);
+
+    GameEngine::MoveAction action(&warrior, destination);
+    target.set_position(state::Position(2, 0));
+    BOOST_CHECK(action.is_destination_valid(state));
+
+    target.set_position(destination);
+    BOOST_CHECK(!action.is_destination_valid(state));
+
+    target.set_place(state::Place::Camp);
+    BOOST_CHECK(action.is_destination_valid(state));
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_dragon_destination_test)
+{
+    state::GameState state;
+    auto& dragon = state.get_dragon();
+    dragon.set_position(state::Position(1, -3));
+
+    GameEngine::MoveAction onto_star(&dragon, state::Position(2, -4));
+    BOOST_CHECK(!onto_star.is_destination_valid(state));
+
+    dragon.set_position(state::Position(0, 0));
+    GameEngine::MoveAction onto_regular_tile(&dragon, state::Position(1, 0));
+    BOOST_CHECK(onto_regular_tile.is_destination_valid(state));
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_has_required_die_test)
+{
+    state::PlayablePawn pawn(state::Color::Red,state::Position(0,0));
+    state::Position destination(1,0);
+    GameEngine::MoveAction action(&pawn,destination);
+    state::GameState state;
+    state.set_draw({state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL});
+    BOOST_CHECK(action.has_required_die(state));
+    state.set_draw({state::Dice::WARRIOR});
+    BOOST_CHECK(!action.has_required_die(state));
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_has_required_die_by_pawn_type_test)
+{
+    state::GameState state;
+    state::Warrior warrior(state::Color::Red, state::Position(0, 0));
+    state::Sorcerer sorcerer(state::Color::Red, state::Position(0, 0));
+    state::PlayablePawn generic_pawn(state::Color::Red, state::Position(0, 0));
+    state::Dragon dragon(state::Position(0, 0));
+
+    GameEngine::MoveAction warrior_action(&warrior, state::Position(1, 0));
+    GameEngine::MoveAction sorcerer_action(&sorcerer, state::Position(1, 0));
+    GameEngine::MoveAction generic_action(&generic_pawn, state::Position(1, 0));
+    GameEngine::MoveAction dragon_action(&dragon, state::Position(1, 0));
+
+    state.set_draw({state::Dice::WARRIOR});
+    BOOST_CHECK(warrior_action.has_required_die(state));
+    BOOST_CHECK(!sorcerer_action.has_required_die(state));
+
+    state.set_draw({state::Dice::SORCERER});
+    BOOST_CHECK(sorcerer_action.has_required_die(state));
+    BOOST_CHECK(!generic_action.has_required_die(state));
+
+    state.set_draw({state::Dice::TRISKELL});
+    BOOST_CHECK(generic_action.has_required_die(state));
+    BOOST_CHECK(dragon_action.has_required_die(state));
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_execute_test)
+{
+    state::PlayablePawn pawn(state::Color::Red,state::Position(0,0));
+    state::Position destination(1,0);
+    GameEngine::MoveAction action(&pawn,destination);
+    state::GameState state;
+    state.set_draw({state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL});
+    pawn.set_place(state::Place::Arena);
+    BOOST_CHECK(action.can_apply(state));
+    action.execute(state);
+    BOOST_CHECK(pawn.get_position().q==1 && pawn.get_position().r==0);
+    BOOST_CHECK_EQUAL(state.get_draw_dice().get_draw().size(), 2);
+
+    GameEngine::MoveAction action2(nullptr,destination);
+    action2.execute(state);
+    BOOST_CHECK_EQUAL(pawn.get_position().q, 1);
+    BOOST_CHECK_EQUAL(pawn.get_position().r, 0);
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_execute_invalid_move_test)
+{
+    state::Warrior warrior(state::Color::Red, state::Position(0, 0));
+    warrior.set_place(state::Place::Arena);
+    state::GameState state;
+    state.set_draw({state::Dice::TRISKELL});
+    GameEngine::MoveAction action(&warrior, state::Position(1, 0));
+
+    action.execute(state);
+
+    BOOST_CHECK_EQUAL(warrior.get_position().q, 0);
+    BOOST_CHECK_EQUAL(warrior.get_position().r, 0);
+    BOOST_CHECK_EQUAL(state.get_draw_dice().get_draw().size(), 1);
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_execute_camp_entry_test)
+{
+    state::GameState state;
+    auto& warrior = state.get_current_player().get_warrior();
+    const state::Position entry(-5, 0);
+    warrior.set_place(state::Place::Camp);
+    state.set_draw({state::Dice::WARRIOR, state::Dice::TRISKELL});
+    GameEngine::MoveAction action(&warrior, entry);
+
+    BOOST_REQUIRE(action.can_apply(state));
+    action.execute(state);
+
+    BOOST_CHECK_EQUAL(warrior.get_position().q, entry.q);
+    BOOST_CHECK_EQUAL(warrior.get_position().r, entry.r);
+    BOOST_CHECK_EQUAL(state.get_draw_dice().get_draw().size(), 1);
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_set_place_test)
+{
+    state::PlayablePawn pawn(state::Color::Red,state::Position(0,0));
+    state::Position destination(1,0);
+    GameEngine::MoveAction action(&pawn,destination);
+    action.set_place(state::Place::Camp);
+    BOOST_CHECK(action.get_place() == state::Place::Camp);
+}
+
+BOOST_AUTO_TEST_CASE(MoveAction_get_destination_test)
+{
+    state::PlayablePawn pawn(state::Color::Red,state::Position(0,0));
+    state::Position destination(1,0);
+    GameEngine::MoveAction action(&pawn,destination);
+    BOOST_CHECK(action.get_destination().q == 1 && action.get_destination().r == 0);
 }

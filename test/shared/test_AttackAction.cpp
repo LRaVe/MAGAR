@@ -19,17 +19,61 @@ BOOST_AUTO_TEST_CASE(AttackAction_compilation_test)
     BOOST_CHECK(true);
 }
 
-//BOOST_AUTO_TEST_CASE(AttackAction_areHexAdjacent_test)
-//{
- //   state::Position pos1(0,0);
-   // state::Position pos2(1,0);
-    //state::Position pos3(2,0);
-    //state::PlayablePawn attacker(state::Color::Red,pos1);
-    //state::PlayablePawn target(state::Color::Blue,pos2);
-    //GameEngine::AttackAction attack_action(&attacker,&target);
-    //BOOST_CHECK(attack_action.areHexAdjacent(pos1,pos2));
-    //BOOST_CHECK(!attack_action.areHexAdjacent(pos1,pos3));
-//}
+BOOST_AUTO_TEST_CASE(AttackAction_is_enemy_valid_test)
+{
+    state::PlayablePawn attacker(state::Color::Red,state::Position(0,0));
+    state::PlayablePawn target(state::Color::Blue,state::Position(1,0));
+    GameEngine::AttackAction attack_action(&attacker,&target);
+    BOOST_CHECK(attack_action.is_enemy_valid());
+
+
+    GameEngine::AttackAction attacker_null(nullptr,&target);
+    BOOST_CHECK(!attacker_null.is_enemy_valid());
+
+    GameEngine::AttackAction target_null(&attacker,nullptr);
+    BOOST_CHECK(!target_null.is_enemy_valid());
+
+    GameEngine::AttackAction attacker_is_target(&attacker,&attacker);
+    BOOST_CHECK(!attacker_is_target.is_enemy_valid());
+
+    state::PlayablePawn target_same_color(state::Color::Red,state::Position(1,3));
+    GameEngine::AttackAction target_same_color_action(&attacker,&target_same_color);
+    BOOST_CHECK(!target_same_color_action.is_enemy_valid());
+}
+
+BOOST_AUTO_TEST_CASE(AttackAction_are_pawns_in_arena_test)
+{
+    state::PlayablePawn attacker(state::Color::Red,state::Position(0,0));
+    state::PlayablePawn target(state::Color::Blue,state::Position(1,0));
+    GameEngine::AttackAction attack_action(&attacker,&target);
+    BOOST_CHECK(!attack_action.are_pawns_in_arena());
+
+    GameEngine::AttackAction attacker_null(nullptr,&target);
+    BOOST_CHECK(!attacker_null.are_pawns_in_arena());
+
+    GameEngine::AttackAction target_null(&attacker,nullptr);
+    BOOST_CHECK(!target_null.are_pawns_in_arena());
+
+    attacker.set_place(state::Place::Arena);
+    BOOST_CHECK(!attack_action.are_pawns_in_arena());
+
+    target.set_place(state::Place::Arena);
+    BOOST_CHECK(attack_action.are_pawns_in_arena());
+}
+
+BOOST_AUTO_TEST_CASE(AttackACtion_is_target_adjacent_test)
+{
+    state::PlayablePawn attacker(state::Color::Red,state::Position(0,0));
+    state::PlayablePawn target(state::Color::Blue,state::Position(1,0));
+    GameEngine::AttackAction attack_action(&attacker,&target);
+    BOOST_CHECK(attack_action.is_target_adjacent());
+
+    GameEngine::AttackAction attack_null(nullptr,&target);
+    BOOST_CHECK(!attack_null.is_target_adjacent());
+
+    GameEngine::AttackAction target_null(&attacker,nullptr);
+    BOOST_CHECK(!target_null.is_target_adjacent());
+}
 
 BOOST_AUTO_TEST_CASE(AttackAction_count_successes_test)
 {
@@ -41,76 +85,60 @@ BOOST_AUTO_TEST_CASE(AttackAction_count_successes_test)
     BOOST_CHECK_EQUAL(attack_action.countSuccesses(draw1), 3);
     BOOST_CHECK_EQUAL(attack_action.countSuccesses(draw2), 0);
 }
-/*
-BOOST_AUTO_TEST_CASE(AttackAction_execute_verification_test)
+
+BOOST_AUTO_TEST_CASE(AttackAction_can_apply_test)
 {
-    // test if (!attacker || !target)
-    GameEngine::AttackAction attack_action(nullptr,nullptr);
     state::GameState state;
+    state::PlayablePawn attacker=state.get_current_player().get_warrior();
+    state::PlayablePawn target=state.get_players()[1].get_warrior();
+    GameEngine::AttackAction attack_action(&attacker,&target);
+    BOOST_CHECK(!attack_action.can_apply(state));
+
+    attacker.set_place(state::Place::Arena);
+    target.set_place(state::Place::Arena);
+    BOOST_CHECK(!attack_action.can_apply(state));
+
+    target.set_position(state::Position(1,0));
+    BOOST_CHECK(attack_action.can_apply(state));
+
+    GameEngine::AttackAction attacker_null(nullptr,&target);
+    BOOST_CHECK(!attacker_null.can_apply(state));
+}
+
+BOOST_AUTO_TEST_CASE(Attackaction_execute_test)
+{
+    state::GameState state;
+    state::PlayablePawn attacker=state.get_current_player().get_warrior();
+    state::PlayablePawn target=state.get_players()[1].get_warrior();
+    GameEngine::AttackAction attack_action(&attacker,&target);
     BOOST_CHECK_NO_THROW(attack_action.execute(state));
-    state::PlayablePawn pawn1(state::Color::Red,state::Position(0,0));
-    GameEngine::AttackAction attack_action2(nullptr,&pawn1);
-    BOOST_CHECK_NO_THROW(attack_action2.execute(state));
-    GameEngine::AttackAction attack_action3(&pawn1,nullptr);
-    BOOST_CHECK_NO_THROW(attack_action3.execute(state));
 
-    // test if attacker==target
-    state::PlayablePawn pawn(state::Color::Red,state::Position(0,0));
-    GameEngine::AttackAction attack_action4(&pawn,&pawn);
-    BOOST_CHECK_NO_THROW(attack_action4.execute(state));
-
-    // test if !areHexAdjacent(posAttacker,posTarget)
-    state::PlayablePawn attacker(state::Color::Red,state::Position(0,0));
-    state::PlayablePawn target(state::Color::Blue,state::Position(2,0));
-    state::Position posAttacker = attacker.get_position();
-    state::Position posTarget = target.get_position();
-    GameEngine::AttackAction attack_action5(&attacker,&target);
-    BOOST_CHECK(!attack_action5.areHexAdjacent(posAttacker,posTarget));
-    BOOST_CHECK_NO_THROW(attack_action5.execute(state));
+    attacker.set_place(state::Place::Arena);
+    target.set_place(state::Place::Arena);
+    attacker.set_position(state::Position(1,1));
+    target.set_position(state::Position(1,0));
+    BOOST_CHECK_NO_THROW(attack_action.execute(state));
 }
 
 BOOST_AUTO_TEST_CASE(AttackAction_resolve_combat_test)
 {
-    state::PlayablePawn attacker(state::Color::Red, state::Position(0,0));
-    state::PlayablePawn target(state::Color::Blue, state::Position(1,0));
-    GameEngine::AttackAction attack_action(&attacker, &target);
-
-    attack_action.resolve_combat(2, 1);
-    BOOST_CHECK_EQUAL(target.get_place(), state::Place::Hospital);
-
-    target.set_place(state::Place::Arena);
-    attack_action.resolve_combat(1, 2);
-    BOOST_CHECK_EQUAL(attacker.get_place(), state::Place::Hospital);
-
-    attacker.set_place(state::Place::Arena);
-    target.set_place(state::Place::Arena);
-    attack_action.resolve_combat(1, 1);
-    BOOST_CHECK_EQUAL(attacker.get_place(), state::Place::Arena);
-    BOOST_CHECK_EQUAL(target.get_place(), state::Place::Arena);
-}
-
-BOOST_AUTO_TEST_CASE(AttackAction_execute_combat_test)
-{
-    state::PlayablePawn attacker(state::Color::Red, state::Position(0,0));
-    state::PlayablePawn target(state::Color::Blue, state::Position(1,0));
-    attacker.set_attack(1);
-    target.set_attack(1);
-
-    GameEngine::AttackAction action(&attacker, &target);
     state::GameState state;
+    state::PlayablePawn attacker=state.get_current_player().get_warrior();
+    state::PlayablePawn target=state.get_players()[1].get_warrior();
+    GameEngine::AttackAction attack_action(&attacker,&target);
+    int attacker_successes=3;
+    int target_successes=1;
+    BOOST_CHECK_NO_THROW(attack_action.resolve_combat(attacker_successes,target_successes));
 
-    BOOST_CHECK_NO_THROW(action.execute(state));
+    int attacker_successes2=0;
+    BOOST_CHECK_NO_THROW(attack_action.resolve_combat(attacker_successes2,target_successes));
+
 }
 
-
-BOOST_AUTO_TEST_CASE(AttackAction_validate_test)
+BOOST_AUTO_TEST_CASE(AttackAction_get_target_test)
 {
-    state::PlayablePawn attacker(state::Color::Red, state::Position(0,0));
-    state::PlayablePawn target(state::Color::Blue, state::Position(1,0));
-    GameEngine::AttackAction action(&attacker, &target);
-    state::GameState state;
-    GameEngine::RuleEngine rules;
-
-    BOOST_CHECK(!action.validate(rules, state));
+    state::PlayablePawn attacker(state::Color::Red,state::Position(0,0));
+    state::PlayablePawn target(state::Color::Blue,state::Position(1,0));
+    GameEngine::AttackAction attack_action(&attacker,&target);
+    BOOST_CHECK_EQUAL(attack_action.get_target(),&target);
 }
-*/
