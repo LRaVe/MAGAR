@@ -2,6 +2,9 @@
 
 #include <cmath>
 
+#include "state/Pawn.h"
+#include "state/Place.h"
+#include "state/PlayablePawn.h"
 #include "state/Position.h"
 using namespace render;
 
@@ -81,3 +84,39 @@ sf::Vector2f Transformator::hex_to_pixel(const state::Position& pos) {
     return {x,y};
 }
 
+sf::Vector2f Transformator::pawn_to_pixel(state::Pawn& pawn)
+{
+        if (state::PlayablePawn* playable = pawn.as_playable()) {
+            return Transformator::playable_pawn_to_pixel(*playable);
+        }
+        return hex_to_pixel(pawn.get_position());
+}
+
+sf::Vector2f Transformator::get_position_from(std::array<Placement, 4> ALL_PLACEMENT, state::Color pawn_color) {
+    sf::Vector2f pos;
+    for (auto camp : ALL_PLACEMENT) {
+        if (pawn_color == camp.color) {
+            pos =  camp.position;
+        }
+    }
+    return pos;
+}
+
+sf::Vector2f Transformator::playable_pawn_to_pixel(state::PlayablePawn& playable_pawn) {
+    sf::Vector2f  pawn_positon;
+    switch (playable_pawn.get_place()) {
+    case state::Place::Arena :
+        pawn_positon = hex_to_pixel(playable_pawn.get_position());
+        break;
+    case state::Place::Camp:
+        pawn_positon = get_position_from(ALL_CAMP_PLACEMENT,playable_pawn.get_color()) ;
+        break;
+    case state::Place::Hospital:
+        pawn_positon = get_position_from(ALL_HOSPITAL_PLACEMENT,playable_pawn.get_color());
+        break;
+    case state::Place::Cimetery:
+        pawn_positon = get_position_from(ALL_CEMETERY_PLACEMENT,playable_pawn.get_color());
+        break;
+    }
+    return pawn_positon;
+}

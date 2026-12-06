@@ -40,7 +40,6 @@ private:
 
 }
 
-
 RuleEngine::RuleEngine() = default;
 
 RuleEngine::~RuleEngine() = default;
@@ -51,8 +50,8 @@ RuleEngine::~RuleEngine() = default;
         switch (color) {
         case state::Color::Red:
             return std::array{
-            state::Position(-5, 0),
-            state::Position(-4, -1),
+            state::Position(0, -5),
+            state::Position(-1, -4),
             state::Position(-3, -2),
             state::Position(-2, -3)
         };
@@ -72,10 +71,10 @@ RuleEngine::~RuleEngine() = default;
         };
         case state::Color::Yellow:
             return std::array{
-            state::Position(5, 0),
+            state::Position(0, 5),
             state::Position(2, 3),
             state::Position(3, 2),
-            state::Position(4, 1)
+            state::Position(1, 4)
         };
         }
         return std::nullopt;

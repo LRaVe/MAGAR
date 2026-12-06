@@ -1,9 +1,12 @@
 #pragma once
 #include <array>
 #include <string>
-#include <SFML/System.hpp>
+
+#include "ActionType.h"
 #include "state/Color.h"
-#include "client.h"
+#include <SFML/Graphics.hpp>
+#include <SFML/System/Vector2.hpp>
+#include <SFML/Graphics/Rect.hpp>
 
 typedef struct  {
     sf::Vector2f position;
@@ -13,7 +16,7 @@ typedef struct  {
 
 typedef struct {
     sf::FloatRect bounds;
-    client::ActionType action;
+    render::ActionType action;
     std::string label;
     sf::Color fill_color;
     sf::Color fill_color_available;
@@ -22,7 +25,7 @@ typedef struct {
 
 namespace render {
     // Font path
-    const std::string MAIN_FONT_PATH = "/assets/fonts/PirataOne.ttf";
+    const std::string MAIN_FONT_PATH = "assets/fonts/PirataOne.ttf";
 
     // Pawn Constant
     constexpr float SIZE_PAWN = 25.f;
@@ -33,7 +36,7 @@ namespace render {
 
     // Board Constant
     const std::string BOARD_ASSET_PATH = "assets/img/board/";
-    const float SLOT_OFFSET = 15.f;
+    constexpr float SLOT_OFFSET = 15.f;
     constexpr float CAMP_SIZE = 150;
     const Placement CAMP_RED_PLACEMENT = {{-270,-300},-45, state::Color::Red};
     const Placement CAMP_BLUE_PLACEMENT = {{270,-300},45, state::Color::Blue};
@@ -91,22 +94,17 @@ namespace render {
 
     constexpr float PAWN_HIT_RADIUS = SIZE_PAWN + 8.f;
 
-    constexpr std::array<client::ActionType, 4> ACTION_TYPES = {
-        client::ActionType::Move,
-        client::ActionType::Attack,
-        client::ActionType::Heal,
-        client::ActionType::Revive,
-    };
-    constexpr const char* ACTION_LABELS[] = {
-        "Deplacer",
-        "Avec pierre",
-        "Attaquer",
-        "Soigner",
-        "Ressusciter",
-        "Sort: Soin",
-        "Sort: Resurrection",
-        "Sort: Telekinesie"
-    };
+    struct ActionButtonDef { ActionType type; const char* label; };
+    inline constexpr std::array<ActionButtonDef, 7> ACTION_BUTTON_DEFS = {{
+        {ActionType::Move,             "Deplacer"},
+        {ActionType::Attack,           "Attaquer"},
+        {ActionType::Heal,             "Soigner"},
+        {ActionType::Revive,           "Ressusciter"},
+        {ActionType::CastTelekinesis,  "Telekinesie"},
+        {ActionType::CastHeal,         "Soin"},
+        {ActionType::CastResurrection, "Resurrection"},
+    }};
+
     constexpr const char* ACTOR_LABELS[] = {
         "Guerrier",
         "Mage",

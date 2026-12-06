@@ -16,26 +16,6 @@ Client::Client() :
     view.setCenter({100.f, 0.f});
     window.setView(view);
 
-    for (std::size_t i = 0; i < ui.action_buttons.size(); ++i) {
-        const bool spell_button = i >= 5;
-        const std::size_t row = spell_button ? i - 5 : i;
-        ui.action_buttons[i] = sf::FloatRect(
-            spell_button ? render::SPELL_BUTTON_X : render::ACTION_BUTTON_X,
-            (spell_button ? render::SPELL_BUTTON_Y : render::ACTION_BUTTON_Y)
-                + static_cast<float>(row) * (render::BUTTON_HEIGHT + render::BUTTON_GAP),
-            render::BUTTON_WIDTH,
-            render::BUTTON_HEIGHT);
-    }
-    for (std::size_t i = 0; i < ui.actor_buttons.size(); ++i) {
-        ui.actor_buttons[i] = sf::FloatRect(
-            render::ACTOR_BUTTON_X,
-            render::ACTOR_BUTTON_Y
-                + static_cast<float>(i) * (render::BUTTON_HEIGHT + render::BUTTON_GAP),
-            render::ACTOR_BUTTON_WIDTH,
-            render::BUTTON_HEIGHT);
-    }
-    ui.end_turn_button = sf::FloatRect(render::ACTOR_BUTTON_X, render::END_TURN_Y, render::ACTOR_BUTTON_WIDTH, render::BUTTON_HEIGHT);
-
     input.refresh();
 }
 

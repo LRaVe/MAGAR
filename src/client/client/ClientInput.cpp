@@ -27,15 +27,15 @@ int pawn_slot(state::PlayablePawn& pawn)
     return pawn.class_dice() == state::Dice::WARRIOR ? 0 : 1;
 }
 
-bool is_spell_action(ActionType type) {
-    return type == ActionType::CastHeal
-        || type == ActionType::CastResurrection
-        || type == ActionType::CastTelekinesis;
+bool is_spell_action(render::ActionType type) {
+    return type == render::ActionType::CastHeal
+        || type == render::ActionType::CastResurrection
+        || type == render::ActionType::CastTelekinesis;
 }
 
 
-namespace client{
-    bool ClientInput::has_actions(ActionType action_type){
+
+    bool ClientInput::has_actions(render::ActionType action_type){
         for (const auto& action : possible_actions) {
             if (type_for(action) == action_type) {
                 return true;
@@ -54,7 +54,33 @@ ClientInput::ClientInput(sf::RenderWindow& window, GameEngine::Engine& engine, r
 
 ClientInput::~ClientInput() = default;
 
-void ClientInput::handle_event(const sf::Event& event) {
+void ClientInput::handle_event(const sf::Event& event)
+{
+    process_event(event);
+    update_ui();
+}
+
+void ClientInput::update_ui() {
+    for (std::size_t i = 0; i < ui_state.action_buttons.size(); ++i) {
+        const render::ActionType type = render::ACTION_BUTTON_DEFS[i].type;
+        ui_state.action_buttons[i].available = has_action(type);
+        ui_state.action_buttons[i].selected  = (ui_state.selected_type == type);
+    }
+    for (std::size_t i = 0; i < ui_state.actor_buttons.size(); ++i) {
+        state::Pawn* actor = actor_for_button(i);
+        ui_state.actor_buttons[i].available = has_actor_actions(actor);
+        ui_state.actor_buttons[i].selected  = (actor == ui_state.selected_pawn);
+    }
+
+    ui_state.highlights.clear();
+    ui_state.selected_position.reset();
+    if (ui_state.selected_pawn)
+        ui_state.selected_position = render::Transformator::pawn_to_pixel(*ui_state.selected_pawn);
+    for (const auto& action : selected_actions())
+        add_highlight(action);
+}
+
+void ClientInput::process_event(const sf::Event& event) {
     if (event.type == sf::Event::KeyPressed
         && event.key.code == sf::Keyboard::Escape) {
         ui_state.selected_type.reset();
@@ -71,16 +97,16 @@ void ClientInput::handle_event(const sf::Event& event) {
     const sf::Vector2i pixel(event.mouseButton.x, event.mouseButton.y);
     const sf::Vector2f position = window.mapPixelToCoords(pixel);
 
-    if (ui_state.end_turn_button.contains(position)) {
+    if (ui_state.end_turn_button.bounds.contains(position)) {
         submit_end_turn();
         return;
     }
 
     for (std::size_t i = 0; i < ui_state.action_buttons.size(); ++i) {
-        if (!ui_state.action_buttons[i].contains(position)) {
+        if (!ui_state.action_buttons[i].bounds.contains(position)) {
             continue;
         }
-        const ActionType type = render::ACTION_TYPES[i];
+        const render::ActionType type = render::ACTION_BUTTON_DEFS[i].type;
         if (!has_actions(type)) {
             ui_state.message = "Aucune action de ce type n'est disponible.";
             return;
@@ -97,7 +123,7 @@ void ClientInput::handle_event(const sf::Event& event) {
     }
 
     for (std::size_t i = 0; i < ui_state.actor_buttons.size(); ++i) {
-        if (!ui_state.actor_buttons[i].contains(position)) {
+        if (!ui_state.actor_buttons[i].bounds.contains(position)) {
             continue;
         }
         if (!ui_state.selected_type) {
@@ -152,12 +178,11 @@ void ClientInput::handle_event(const sf::Event& event) {
 
 void ClientInput::refresh() {
     possible_actions = engine.possible_actions();
-    ui_state.selected_type.reset();
-    ui_state.selected_pawn = nullptr;
+    ui_state.clear_selection();
 }
 
 
-bool ClientInput::has_action(ActionType type) const {
+bool ClientInput::has_action(render::ActionType type) const {
     for (const auto& action : possible_actions) {
         if (type_for(action) == type) {
             return true;
@@ -166,30 +191,30 @@ bool ClientInput::has_action(ActionType type) const {
     return false;
 }
 
-std::optional<ActionType> ClientInput::type_for(const std::shared_ptr<GameEngine::Action>& action) const {
+std::optional<render::ActionType> ClientInput::type_for(const std::shared_ptr<GameEngine::Action>& action) const {
     if (const auto move =
             std::dynamic_pointer_cast<GameEngine::MoveAction>(action)) {
-        return ActionType::Move;
+        return render::ActionType::Move;
     }
     if (std::dynamic_pointer_cast<GameEngine::AttackAction>(action)) {
-        return ActionType::Attack;
+        return render::ActionType::Attack;
     }
     if (std::dynamic_pointer_cast<GameEngine::HealAction>(action)) {
-        return ActionType::Heal;
+        return render::ActionType::Heal;
     }
     if (std::dynamic_pointer_cast<GameEngine::ReviveAction>(action)) {
-        return ActionType::Revive;
+        return render::ActionType::Revive;
     }
     if (const auto cast =
             std::dynamic_pointer_cast<GameEngine::CastAction>(action)) {
         if (dynamic_cast<GameEngine::Heal*>(cast->get_spell())) {
-            return ActionType::CastHeal;
+            return render::ActionType::CastHeal;
         }
         if (dynamic_cast<GameEngine::Resurrection*>(cast->get_spell())) {
-            return ActionType::CastResurrection;
+            return render::ActionType::CastResurrection;
         }
         if (dynamic_cast<GameEngine::Telekinesis*>(cast->get_spell())) {
-            return ActionType::CastTelekinesis;
+            return render::ActionType::CastTelekinesis;
         }
     }
     return std::nullopt;
@@ -221,7 +246,7 @@ state::Pawn* ClientInput::actor_for(const std::shared_ptr<GameEngine::Action>& a
 
 std::vector<std::shared_ptr<GameEngine::Action>> ClientInput::selected_actions() const
 {
-    std::optional<ActionType> sel_type = ui_state.selected_type;
+    std::optional<render::ActionType> sel_type = ui_state.selected_type;
     state::Pawn* sel_pawn = ui_state.selected_pawn;
 
     std::vector<std::shared_ptr<GameEngine::Action>> result;
@@ -239,7 +264,7 @@ std::vector<std::shared_ptr<GameEngine::Action>> ClientInput::selected_actions()
 }
 
 void ClientInput::handle_click(sf::Vector2f position) {
-    std::optional<ActionType> sel_type = ui_state.selected_type;
+    std::optional<render::ActionType> sel_type = ui_state.selected_type;
     state::Pawn* sel_pawn = ui_state.selected_pawn;
     if (!sel_type) {
         return;
@@ -257,9 +282,7 @@ void ClientInput::handle_click(sf::Vector2f position) {
     ui_state.message = "Cliquez sur une case ou une cible surlignee.";
 }
 
-void ClientInput::submit_action(
-    const std::shared_ptr<GameEngine::Action>& action)
-{
+void ClientInput::submit_action(const std::shared_ptr<GameEngine::Action>& action) {
     if (!engine.submit_action(*action)) {
         ui_state.message = "Cette action n'est plus valide.";
         refresh();
@@ -269,8 +292,7 @@ void ClientInput::submit_action(
     ui_state.message = "Action effectuee. Choisissez un type d'action.";
 }
 
-void ClientInput::submit_end_turn()
-{
+void ClientInput::submit_end_turn() {
     GameEngine::EndTurnAction action;
     if (!engine.submit_action(action)) {
         ui_state.message = "Impossible de terminer le tour.";
@@ -280,8 +302,7 @@ void ClientInput::submit_end_turn()
     ui_state.message = "Nouveau tour. Choisissez un type d'action.";
 }
 
-state::Pawn* ClientInput::pawn_at(sf::Vector2f position) const
-{
+state::Pawn* ClientInput::pawn_at(sf::Vector2f position) const {
     state::GameState& game_state = engine.get_state();
     state::Pawn* nearest = nullptr;
     float nearest_distance_squared = render::PAWN_HIT_RADIUS * render::PAWN_HIT_RADIUS;
@@ -294,7 +315,7 @@ state::Pawn* ClientInput::pawn_at(sf::Vector2f position) const
         for (std::size_t slot = 0; slot < 2; ++slot) {
             state::PlayablePawn* pawn = pawns[slot];
             const sf::Vector2f pawn_position =
-                render::Transformator::hex_to_pixel(pawn->get_position());
+                render::Transformator::pawn_to_pixel(*pawn);
             const float dx = position.x - pawn_position.x;
             const float dy = position.y - pawn_position.y;
             const float distance_squared = dx * dx + dy * dy;
@@ -306,12 +327,10 @@ state::Pawn* ClientInput::pawn_at(sf::Vector2f position) const
     }
 
     state::Dragon& dragon = game_state.get_dragon();
-    const sf::Vector2f dragon_position =
-        render::Transformator::hex_to_pixel(dragon.get_position());
+    const sf::Vector2f dragon_position = render::Transformator::hex_to_pixel(dragon.get_position());
     const float dragon_dx = position.x - dragon_position.x;
     const float dragon_dy = position.y - dragon_position.y;
-    const float dragon_distance_squared =
-        dragon_dx * dragon_dx + dragon_dy * dragon_dy;
+    const float dragon_distance_squared = dragon_dx * dragon_dx + dragon_dy * dragon_dy;
     if (dragon_distance_squared <= nearest_distance_squared) {
         nearest = &dragon;
     }
@@ -319,9 +338,7 @@ state::Pawn* ClientInput::pawn_at(sf::Vector2f position) const
     return nearest;
 }
 
-std::optional<state::Position> ClientInput::board_position_at(
-    sf::Vector2f position) const
-{
+std::optional<state::Position> ClientInput::board_position_at(sf::Vector2f position) const {
     state::GameState& game_state = engine.get_state();
     std::optional<state::Position> nearest;
     float nearest_distance_squared = render::SIZE_HEXA * render::SIZE_HEXA;
@@ -340,10 +357,7 @@ std::optional<state::Position> ClientInput::board_position_at(
     return nearest;
 }
 
-bool ClientInput::is_action_target(
-    const std::shared_ptr<GameEngine::Action>& action,
-    sf::Vector2f position) const
-{
+bool ClientInput::is_action_target(const std::shared_ptr<GameEngine::Action>& action, sf::Vector2f position) const {
     if (const auto move =
             std::dynamic_pointer_cast<GameEngine::MoveAction>(action)) {
         const auto clicked_position = board_position_at(position);
@@ -388,4 +402,21 @@ bool ClientInput::is_action_target(
     return false;
 }
 
+void ClientInput::add_highlight(std::shared_ptr<GameEngine::Action> action) {
+    if (const auto move = std::dynamic_pointer_cast<GameEngine::MoveAction>(action))
+        ui_state.highlights.emplace_back(render::Transformator::hex_to_pixel(move->get_destination()), true, render::HighlightStyle::MoveHighlight);
+    else if (const auto attack = std::dynamic_pointer_cast<GameEngine::AttackAction>(action))
+        ui_state.highlights.emplace_back(render::Transformator::pawn_to_pixel(*attack->get_target()), false, render::HighlightStyle::AttackHighlight);
+    else if (const auto heal = std::dynamic_pointer_cast<GameEngine::HealAction>(action))
+        ui_state.highlights.emplace_back(render::Transformator::pawn_to_pixel(*heal->target),false, render::HighlightStyle::HealHighlight);
+    else if (const auto revive = std::dynamic_pointer_cast<GameEngine::ReviveAction>(action))
+        ui_state.highlights.emplace_back(render::Transformator::pawn_to_pixel(*revive->target),false, render::HighlightStyle::ReviveHighlight);
+    else if (const auto cast = std::dynamic_pointer_cast<GameEngine::CastAction>(action)) {
+        if (const auto heal_cast = dynamic_cast<GameEngine::Heal*>(cast->get_spell()))
+            ui_state.highlights.emplace_back(render::Transformator::pawn_to_pixel(*heal_cast->target),false, render::HighlightStyle::HealHighlight);
+        else if (const auto resurrection_cast = dynamic_cast<GameEngine::Resurrection*>(cast->get_spell()))
+            ui_state.highlights.emplace_back(render::Transformator::pawn_to_pixel(*resurrection_cast->target),false, render::HighlightStyle::ReviveHighlight);
+        else if (const auto telekinesis = dynamic_cast<GameEngine::Telekinesis*>(cast->get_spell()))
+            ui_state.highlights.emplace_back(render::Transformator::hex_to_pixel(telekinesis->destination),true, render::HighlightStyle::MoveHighlight);
+    }
 }
