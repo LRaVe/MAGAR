@@ -9,8 +9,6 @@ BOOST_AUTO_TEST_CASE(GameState_initial_state)
 
     BOOST_CHECK_EQUAL(game_state.get_turn(), 0);
     BOOST_CHECK_EQUAL(game_state.get_players().size(), 4);
-    BOOST_CHECK(game_state.get_players().front().is_ai_controlled());
-    BOOST_CHECK(!game_state.get_players()[1].is_ai_controlled());
 }
 
 BOOST_AUTO_TEST_CASE(GameState_initial_players)

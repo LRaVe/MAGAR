@@ -1,7 +1,25 @@
 #include "client/Client.h"
 
 #include "render/constant.hpp"
+
+#include <array>
+#include <cstddef>
+
 using namespace client;
+
+namespace {
+
+constexpr std::array<bool, 4> AI_CONTROLLED_PLAYERS{true, true, true, true};
+
+bool is_ai_turn(GameEngine::Engine& engine)
+{
+    const auto player_index =
+        static_cast<std::size_t>(engine.get_state().get_turn())
+        % AI_CONTROLLED_PLAYERS.size();
+    return AI_CONTROLLED_PLAYERS[player_index];
+}
+
+}
 
 const int WINDOW_WIDTH = 1400;
 const int WINDOW_HEIGHT = 800;
@@ -35,7 +53,7 @@ void Client::process_events() {
     while (window.pollEvent(event)) {
         if (event.type == sf::Event::Closed) window.close();
         else if (!engine.is_game_over()
-            && !engine.get_state().get_current_player().is_ai_controlled()) {
+            && !is_ai_turn(engine)) {
             input.handle_event(event);
         }
     }
@@ -46,7 +64,7 @@ void Client::update() {
         return;
     }
 
-    if (!engine.get_state().get_current_player().is_ai_controlled()) {
+    if (!is_ai_turn(engine)) {
         ai_action_clock.restart();
         return;
     }

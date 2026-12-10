@@ -1,6 +1,6 @@
 #include <boost/test/unit_test.hpp>
 
-#include "../../src/shared/ai/RandomAI.h"
+#include "../../src/client/ai/RandomAI.h"
 #include "../../src/shared/GameEngine/Engine.h"
 #include "../../src/shared/state/GameState.h"
 

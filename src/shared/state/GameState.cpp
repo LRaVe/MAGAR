@@ -14,7 +14,6 @@ GameState::GameState() :
     stone(Stone(Position(0,0))),
     dragon(Dragon(Position(0,0))){
     add_player(Color::Red, Position(-6,0), Position(-6,0));
-    players.back().set_ai_controlled(true);
     add_player(Color::Blue, Position(6,-6), Position(6,-6));
     add_player(Color::Yellow, Position(6,0), Position(6,0));
     add_player(Color::Green, Position(-6,6), Position(-6,6));
