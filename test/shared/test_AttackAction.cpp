@@ -101,6 +101,11 @@ BOOST_AUTO_TEST_CASE(AttackAction_can_apply_test)
     target.set_position(state::Position(1,0));
     BOOST_CHECK(attack_action.can_apply(state));
 
+    attacker.activated();
+    BOOST_CHECK(!attack_action.can_apply(state));
+    attacker.reset_can_action();
+    BOOST_CHECK(attack_action.can_apply(state));
+
     GameEngine::AttackAction attacker_null(nullptr,&target);
     BOOST_CHECK(!attacker_null.can_apply(state));
 }

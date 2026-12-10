@@ -80,8 +80,9 @@ bool AttackAction::is_target_adjacent() const
     return count;
 }
 
-bool AttackAction::can_apply(GameState& state) const {
+bool AttackAction::can_apply(GameState&) const {
     return is_enemy_valid()
+        && attacker->get_can_action()
         && are_pawns_in_arena()
         && is_target_adjacent();
 }
