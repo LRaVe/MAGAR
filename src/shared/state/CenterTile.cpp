@@ -12,6 +12,6 @@ CenterTile::CenterTile(Position pos) : Tile(pos) {
 
 CenterTile::~CenterTile() {}
 
-void CenterTile::effect() {
-    cout << "Center tile effect" << endl;
+bool CenterTile::is_nested_tile() const {
+    return true;
 }

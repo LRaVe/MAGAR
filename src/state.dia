@@ -498,13 +498,13 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-48.3515,27.321"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-48.4015,27.271;-32.7865,33.971"/>
+        <dia:rectangle val="-48.4015,27.271;-32.0165,33.971"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
         <dia:point val="-48.3515,27.321"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
-        <dia:real val="15.515000000000001"/>
+        <dia:real val="16.285"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
         <dia:real val="6.5999999999999996"/>
@@ -705,36 +705,6 @@ template &lt;typename TileType&gt;#</dia:string>
         </dia:composite>
         <dia:composite type="umloperation">
           <dia:attribute name="name">
-            <dia:string>#effect#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="stereotype">
-            <dia:string>#virtual#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#void#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="0"/>
-          </dia:attribute>
-          <dia:attribute name="comment">
-            <dia:string>##</dia:string>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="inheritance_type">
-            <dia:enum val="1"/>
-          </dia:attribute>
-          <dia:attribute name="query">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="parameters"/>
-        </dia:composite>
-        <dia:composite type="umloperation">
-          <dia:attribute name="name">
             <dia:string>#is_star_tile#</dia:string>
           </dia:attribute>
           <dia:attribute name="stereotype">
@@ -784,6 +754,36 @@ template &lt;typename TileType&gt;#</dia:string>
           </dia:attribute>
           <dia:attribute name="inheritance_type">
             <dia:enum val="2"/>
+          </dia:attribute>
+          <dia:attribute name="query">
+            <dia:boolean val="true"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="parameters"/>
+        </dia:composite>
+        <dia:composite type="umloperation">
+          <dia:attribute name="name">
+            <dia:string>#is_nested_tile#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="stereotype">
+            <dia:string>#virtual#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#bool#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="0"/>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="inheritance_type">
+            <dia:enum val="1"/>
           </dia:attribute>
           <dia:attribute name="query">
             <dia:boolean val="true"/>
@@ -4427,7 +4427,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-14.9536,-33.2545"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-15.0036,-34.1045;-7.96971,-32.3764"/>
+        <dia:rectangle val="-15.0036,-34.1045;-7.96971,-32.2964"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -4527,7 +4527,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-37.9872,8.65387"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-38.0372,-8.9656;14.3133,9.49387"/>
+        <dia:rectangle val="-38.0372,-8.9656;14.3133,9.57387"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -4578,7 +4578,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-40.4399,23.1997"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-41.044,23.1497;-40.144,27.771"/>
+        <dia:rectangle val="-40.659,23.1497;-39.759,27.771"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -4586,8 +4586,8 @@ template &lt;typename TileType&gt;#</dia:string>
       <dia:attribute name="orth_points">
         <dia:point val="-40.4399,23.1997"/>
         <dia:point val="-40.4399,25.0603"/>
-        <dia:point val="-40.594,25.0603"/>
-        <dia:point val="-40.594,27.321"/>
+        <dia:point val="-40.209,25.0603"/>
+        <dia:point val="-40.209,27.321"/>
       </dia:attribute>
       <dia:attribute name="orth_orient">
         <dia:enum val="1"/>
@@ -5235,16 +5235,16 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-60.2743,36.264"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-60.3243,36.214;-48.9443,40.314"/>
+        <dia:rectangle val="-60.3243,36.214;-49.7143,39.514"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
         <dia:point val="-60.2743,36.264"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
-        <dia:real val="11.279999999999999"/>
+        <dia:real val="10.51"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
-        <dia:real val="4"/>
+        <dia:real val="3.2000000000000002"/>
       </dia:attribute>
       <dia:attribute name="name">
         <dia:string>#ClassicTile#</dia:string>
@@ -5416,36 +5416,6 @@ template &lt;typename TileType&gt;#</dia:string>
           </dia:attribute>
           <dia:attribute name="parameters"/>
         </dia:composite>
-        <dia:composite type="umloperation">
-          <dia:attribute name="name">
-            <dia:string>#effect#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="stereotype">
-            <dia:string>#override#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#void#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="0"/>
-          </dia:attribute>
-          <dia:attribute name="comment">
-            <dia:string>##</dia:string>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="inheritance_type">
-            <dia:enum val="2"/>
-          </dia:attribute>
-          <dia:attribute name="query">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="parameters"/>
-        </dia:composite>
       </dia:attribute>
       <dia:attribute name="template">
         <dia:boolean val="false"/>
@@ -5457,7 +5427,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-34.8083,42.8274"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-34.8583,42.7774;-18.8583,47.6774"/>
+        <dia:rectangle val="-34.8583,42.7774;-18.8583,46.8774"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
         <dia:point val="-34.8083,42.8274"/>
@@ -5466,7 +5436,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:real val="15.9"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
-        <dia:real val="4.8000000000000007"/>
+        <dia:real val="4"/>
       </dia:attribute>
       <dia:attribute name="name">
         <dia:string>#StarTile#</dia:string>
@@ -5640,36 +5610,6 @@ template &lt;typename TileType&gt;#</dia:string>
         </dia:composite>
         <dia:composite type="umloperation">
           <dia:attribute name="name">
-            <dia:string>#effect#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="stereotype">
-            <dia:string>#override#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="type">
-            <dia:string>#void#</dia:string>
-          </dia:attribute>
-          <dia:attribute name="visibility">
-            <dia:enum val="0"/>
-          </dia:attribute>
-          <dia:attribute name="comment">
-            <dia:string>##</dia:string>
-          </dia:attribute>
-          <dia:attribute name="abstract">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="inheritance_type">
-            <dia:enum val="2"/>
-          </dia:attribute>
-          <dia:attribute name="query">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="class_scope">
-            <dia:boolean val="false"/>
-          </dia:attribute>
-          <dia:attribute name="parameters"/>
-        </dia:composite>
-        <dia:composite type="umloperation">
-          <dia:attribute name="name">
             <dia:string>#is_star_tile#</dia:string>
           </dia:attribute>
           <dia:attribute name="stereotype">
@@ -5709,13 +5649,13 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-31.5199,36.4268"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-31.5699,36.3768;-20.1899,40.4768"/>
+        <dia:rectangle val="-31.5699,36.3768;-14.7999,40.4768"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
         <dia:point val="-31.5199,36.4268"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
-        <dia:real val="11.279999999999999"/>
+        <dia:real val="16.669999999999998"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
         <dia:real val="4"/>
@@ -5892,13 +5832,13 @@ template &lt;typename TileType&gt;#</dia:string>
         </dia:composite>
         <dia:composite type="umloperation">
           <dia:attribute name="name">
-            <dia:string>#effect#</dia:string>
+            <dia:string>#is_nested_tile#</dia:string>
           </dia:attribute>
           <dia:attribute name="stereotype">
             <dia:string>#override#</dia:string>
           </dia:attribute>
           <dia:attribute name="type">
-            <dia:string>#void#</dia:string>
+            <dia:string>#bool#</dia:string>
           </dia:attribute>
           <dia:attribute name="visibility">
             <dia:enum val="0"/>
@@ -5913,7 +5853,7 @@ template &lt;typename TileType&gt;#</dia:string>
             <dia:enum val="2"/>
           </dia:attribute>
           <dia:attribute name="query">
-            <dia:boolean val="false"/>
+            <dia:boolean val="true"/>
           </dia:attribute>
           <dia:attribute name="class_scope">
             <dia:boolean val="false"/>
@@ -5931,13 +5871,13 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-59.2613,42.9768"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-59.3113,42.9268;-47.9313,47.0268"/>
+        <dia:rectangle val="-59.3113,42.9268;-42.5413,47.0268"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
         <dia:point val="-59.2613,42.9768"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
-        <dia:real val="11.279999999999999"/>
+        <dia:real val="16.669999999999998"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
         <dia:real val="4"/>
@@ -6114,13 +6054,13 @@ template &lt;typename TileType&gt;#</dia:string>
         </dia:composite>
         <dia:composite type="umloperation">
           <dia:attribute name="name">
-            <dia:string>#effect#</dia:string>
+            <dia:string>#is_nested_tile#</dia:string>
           </dia:attribute>
           <dia:attribute name="stereotype">
             <dia:string>#override#</dia:string>
           </dia:attribute>
           <dia:attribute name="type">
-            <dia:string>#void#</dia:string>
+            <dia:string>#bool#</dia:string>
           </dia:attribute>
           <dia:attribute name="visibility">
             <dia:enum val="0"/>
@@ -6135,7 +6075,7 @@ template &lt;typename TileType&gt;#</dia:string>
             <dia:enum val="2"/>
           </dia:attribute>
           <dia:attribute name="query">
-            <dia:boolean val="false"/>
+            <dia:boolean val="true"/>
           </dia:attribute>
           <dia:attribute name="class_scope">
             <dia:boolean val="false"/>
@@ -6786,7 +6726,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-22.6296,2.75657"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-28.4458,2.25855;-21.1833,3.85855"/>
+        <dia:rectangle val="-28.4458,2.33856;-21.1833,3.93856"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -6836,18 +6776,18 @@ template &lt;typename TileType&gt;#</dia:string>
     </dia:object>
     <dia:object type="UML - Generalization" version="1" id="O26">
       <dia:attribute name="obj_pos">
-        <dia:point val="-40.594,33.921"/>
+        <dia:point val="-40.209,33.921"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-49.0443,33.871;-39.744,37.804"/>
+        <dia:rectangle val="-49.8143,33.871;-39.359,37.884"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="-40.594,33.921"/>
-        <dia:point val="-40.594,36.964"/>
-        <dia:point val="-48.9943,36.964"/>
+        <dia:point val="-40.209,33.921"/>
+        <dia:point val="-40.209,36.964"/>
+        <dia:point val="-49.7643,36.964"/>
       </dia:attribute>
       <dia:attribute name="orth_orient">
         <dia:enum val="1"/>
@@ -6885,17 +6825,17 @@ template &lt;typename TileType&gt;#</dia:string>
     </dia:object>
     <dia:object type="UML - Generalization" version="1" id="O27">
       <dia:attribute name="obj_pos">
-        <dia:point val="-40.594,33.921"/>
+        <dia:point val="-40.209,33.921"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-41.444,33.871;-31.4699,37.9668"/>
+        <dia:rectangle val="-41.059,33.871;-31.4699,38.0468"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="-40.594,33.921"/>
-        <dia:point val="-40.594,37.1268"/>
+        <dia:point val="-40.209,33.921"/>
+        <dia:point val="-40.209,37.1268"/>
         <dia:point val="-31.5199,37.1268"/>
       </dia:attribute>
       <dia:attribute name="orth_orient">
@@ -6934,18 +6874,18 @@ template &lt;typename TileType&gt;#</dia:string>
     </dia:object>
     <dia:object type="UML - Generalization" version="1" id="O28">
       <dia:attribute name="obj_pos">
-        <dia:point val="-40.594,33.921"/>
+        <dia:point val="-40.209,33.921"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-48.0313,33.871;-39.744,44.5168"/>
+        <dia:rectangle val="-42.6413,33.871;-39.359,44.5968"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="-40.594,33.921"/>
-        <dia:point val="-40.594,43.6768"/>
-        <dia:point val="-47.9813,43.6768"/>
+        <dia:point val="-40.209,33.921"/>
+        <dia:point val="-40.209,43.6768"/>
+        <dia:point val="-42.5913,43.6768"/>
       </dia:attribute>
       <dia:attribute name="orth_orient">
         <dia:enum val="1"/>
@@ -6983,17 +6923,17 @@ template &lt;typename TileType&gt;#</dia:string>
     </dia:object>
     <dia:object type="UML - Generalization" version="1" id="O29">
       <dia:attribute name="obj_pos">
-        <dia:point val="-40.594,33.921"/>
+        <dia:point val="-40.209,33.921"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-41.444,33.871;-34.7583,44.3674"/>
+        <dia:rectangle val="-41.059,33.871;-34.7583,44.4474"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="-40.594,33.921"/>
-        <dia:point val="-40.594,43.5274"/>
+        <dia:point val="-40.209,33.921"/>
+        <dia:point val="-40.209,43.5274"/>
         <dia:point val="-34.8083,43.5274"/>
       </dia:attribute>
       <dia:attribute name="orth_orient">
@@ -7366,7 +7306,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-12.0081,13.0132"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-47.5422,8.70387;-11.9581,15.7291"/>
+        <dia:rectangle val="-47.5422,8.70387;-11.9581,15.8091"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -7738,7 +7678,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-12.0081,13.0132"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-47.5422,8.70387;-11.9581,15.7291"/>
+        <dia:rectangle val="-47.5422,8.70387;-11.9581,15.8091"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>

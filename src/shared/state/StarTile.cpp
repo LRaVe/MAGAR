@@ -13,9 +13,6 @@ state::StarTile::StarTile (Position pos) : Tile (pos){
 
 StarTile::~StarTile() {}
 
-void StarTile::effect() {
-    cout << "Star tile effect" << endl;
-}
 
 bool StarTile::is_star_tile() const
 {

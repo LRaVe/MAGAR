@@ -9,7 +9,6 @@ Tile::Tile (Position pos) : position (pos) {
 
 Tile::~Tile() = default;
 
-void Tile::effect() {}
 
 bool Tile::is_star_tile() const
 {
@@ -18,4 +17,8 @@ bool Tile::is_star_tile() const
 
 Position Tile::get_position() const {
     return position;
+}
+
+bool Tile::is_nested_tile() const {
+    return false;
 }
