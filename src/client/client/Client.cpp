@@ -16,6 +16,7 @@ Client::Client() :
     view.setCenter({100.f, 0.f});
     window.setView(view);
 
+    engine.start_turn();
     input.refresh();
 }
 
@@ -33,13 +34,30 @@ void Client::process_events() {
     sf::Event event;
     while (window.pollEvent(event)) {
         if (event.type == sf::Event::Closed) window.close();
-        else if (!engine.is_game_over()) {}
+        else if (!engine.is_game_over()
+            && !engine.get_state().get_current_player().is_ai_controlled()) {
             input.handle_event(event);
+        }
     }
 }
 
 void Client::update() {
-    //TO DO
+    if (engine.is_game_over()) {
+        return;
+    }
+
+    if (!engine.get_state().get_current_player().is_ai_controlled()) {
+        ai_action_clock.restart();
+        return;
+    }
+
+    if (ai_action_clock.getElapsedTime() < sf::milliseconds(400)) {
+        return;
+    }
+
+    ai_action_clock.restart();
+    random_ai.run(engine);
+    input.refresh();
 }
 
 
