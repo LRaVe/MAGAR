@@ -10,8 +10,8 @@
 namespace GameEngine {
 using namespace state;
 
-MoveAction::MoveAction(Pawn* pawn, Position destination)
-    : pawn(pawn), destination(destination)
+MoveAction::MoveAction(Pawn* pawn, Position destination,bool move_stone)
+    : pawn(pawn), destination(destination), move_stone(move_stone)
 {
 }
 
@@ -218,6 +218,11 @@ Position MoveAction::get_destination() {
 
 state::Pawn* MoveAction::get_pawn() const {
     return pawn;
+}
+
+bool MoveAction::moves_stone() const
+{
+return move_stone;
 }
 
 } // namespace GameEngine

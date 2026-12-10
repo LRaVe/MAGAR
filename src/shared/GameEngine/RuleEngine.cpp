@@ -117,6 +117,19 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
         &current_player.get_sorcerer()
     };
 
+    const auto add_move_actions = [&](state::Pawn* pawn,
+        const state::Position& destination) {
+            auto move = std::make_shared<MoveAction>(pawn, destination);
+            if (move->can_apply(game_state)) {
+                actions.push_back(std::move(move));
+            }
+        auto move_with_stone =
+            std::make_shared<MoveAction>(pawn, destination, true);
+        if (move_with_stone->can_apply(game_state)) {
+            actions.push_back(std::move(move_with_stone));
+        }   
+};
+
     state::Sorcerer& sorcerer = current_player.get_sorcerer();
     if (sorcerer.get_place() == state::Place::Arena && sorcerer.can_spell) {
         const auto add_cast_action = [&](std::shared_ptr<Spell> spell) {
@@ -183,13 +196,12 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
             continue; // si pawn n'est pas dans Arena, il ne peut ni bouger ni attaquer
         }
 
-        //déplacements normaux
         const state::Position origin = pawn->get_position();
         for (const state::Position& destination : origin.neighbors()) {
-            if (can_move(*pawn, destination, game_state)) {
-                actions.push_back(std::make_shared<MoveAction>(pawn, destination));
-            }
+            add_move_actions(pawn, destination);
         }
+
+    
         // attaques possibles
         for (state::Player& player : game_state.get_players()) {
             if (player.getColor() == current_player.getColor()) {
@@ -208,6 +220,12 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
             }
         }
     }
+        if (game_state.get_draw_dice().has_dice(state::TRISKELL)) {
+            state::Dragon& dragon = game_state.get_dragon();
+            for (const state::Position& destination : dragon.get_position().neighbors()) {
+                add_move_actions(&dragon, destination);
+            }
+        }
 
     actions.push_back(std::make_shared<EndTurnAction>());
 
