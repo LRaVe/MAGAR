@@ -19,7 +19,8 @@ void Engine::start_game() {
 void Engine::start_turn() {
     // Implementation of starting a turn
     state.get_draw_dice().roll(3);
-    state.get_current_player().get_sorcerer().reset_spell_usage();
+    state.get_current_player().get_sorcerer().reset_can_action();
+    state.get_current_player().get_warrior().reset_can_action();
 
     auto_end_if_stuck();
 }

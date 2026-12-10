@@ -16,6 +16,15 @@ AttackAction::AttackAction(PlayablePawn* attacker, PlayablePawn* target)
 
 AttackAction::~AttackAction() = default;
 
+int AttackAction::bonus_on_starTile(state::GameState& game_state, state::PlayablePawn& pawn) {
+
+    Position pawn_pos = pawn.get_position();
+
+    std::shared_ptr<Tile> current_tile = game_state.get_board().get_tile_from(pawn_pos);
+
+    return current_tile && current_tile->is_star_tile() ? 1 : 0;
+}
+
 // Vérification de la cible
 bool AttackAction::is_enemy_valid() const
 {
@@ -88,11 +97,11 @@ void AttackAction::execute(GameState& state)
     // Gestion du combat
     AttackDice dice;
 
-    int attackerAttackVal = attacker->get_attack();
+    int attackerAttackVal = attacker->get_attack() + bonus_on_starTile(state, *attacker) ;
     dice.roll(attackerAttackVal);
     int attackerSuccesses = countSuccesses(dice.get_draw());
 
-    int targetAttackVal = target->get_attack();
+    int targetAttackVal = target->get_attack() + bonus_on_starTile(state, *target);
     dice.roll(targetAttackVal);
     int targetSuccesses = countSuccesses(dice.get_draw());
 
@@ -101,6 +110,7 @@ void AttackAction::execute(GameState& state)
 
     // Résolution du combat
     resolve_combat(attackerSuccesses, targetSuccesses);
+    attacker->activated();
 }
 
 void AttackAction::resolve_combat(int attacker_successes, int target_successes)

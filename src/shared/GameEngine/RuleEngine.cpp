@@ -4,7 +4,6 @@
 #include "state/Sorcerer.h"
 #include "state/Warrior.h"
 #include "state/Player.h"
-#include "state/Board.h"
 #include "Action.h"
 #include "AttackAction.h"
 #include "MoveAction.h"
@@ -16,13 +15,9 @@
 #include "CastAction.h"
 #include "Spell.h"
 #include "EndTurnAction.h"
-
 #include "GameOverManager.h"
+
 #include <memory>
-
-
-
-
 
 namespace GameEngine {
 namespace {
@@ -131,7 +126,7 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
 };
 
     state::Sorcerer& sorcerer = current_player.get_sorcerer();
-    if (sorcerer.get_place() == state::Place::Arena && sorcerer.can_spell) {
+    if (sorcerer.get_place() == state::Place::Arena && sorcerer.get_can_action()) {
         const auto add_cast_action = [&](std::shared_ptr<Spell> spell) {
             if (can_cast(sorcerer, *spell, game_state)) {
                 actions.push_back(std::make_shared<OwnedCastAction>(

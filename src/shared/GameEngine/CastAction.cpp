@@ -65,6 +65,7 @@ namespace GameEngine
 
         //On ne souhaite obtenir que des succès
         resolve_draw(result, state);
+        caster->activated();
     }
 
     bool CastAction::resolve_draw(const std::vector<bool>& draw, GameState& state)

@@ -43,3 +43,16 @@ std::optional<Dice> PlayablePawn::class_dice() const {
 PlayablePawn* PlayablePawn::as_playable() {
     return this;
 }
+
+bool PlayablePawn::get_can_action() const {
+    return can_action;
+}
+
+void PlayablePawn::reset_can_action() {
+    this->can_action = true;
+}
+
+void PlayablePawn::activated(){
+    this->can_action = false;
+}
+
