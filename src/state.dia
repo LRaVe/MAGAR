@@ -804,7 +804,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-56.1972,0.15387"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-56.2472,0.10387;-37.9372,9.20387"/>
+        <dia:rectangle val="-56.2472,0.10387;-37.9372,11.6039"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
         <dia:point val="-56.1972,0.15387"/>
@@ -813,7 +813,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:real val="18.210000000000001"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
-        <dia:real val="9"/>
+        <dia:real val="11.4"/>
       </dia:attribute>
       <dia:attribute name="name">
         <dia:string>#Player#</dia:string>
@@ -983,7 +983,7 @@ template &lt;typename TileType&gt;#</dia:string>
             <dia:string>#bool#</dia:string>
           </dia:attribute>
           <dia:attribute name="value">
-            <dia:string>false</dia:string>
+            <dia:string>#false#</dia:string>
           </dia:attribute>
           <dia:attribute name="comment">
             <dia:string>##</dia:string>
@@ -7407,7 +7407,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-12.0081,13.0132"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-47.5422,8.70387;-11.9581,15.8091"/>
+        <dia:rectangle val="-47.5422,11.1039;-11.9581,15.8091"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -7416,7 +7416,7 @@ template &lt;typename TileType&gt;#</dia:string>
         <dia:point val="-12.0081,13.0132"/>
         <dia:point val="-12.0081,14.8891"/>
         <dia:point val="-47.0922,14.8891"/>
-        <dia:point val="-47.0922,9.15387"/>
+        <dia:point val="-47.0922,11.5539"/>
       </dia:attribute>
       <dia:attribute name="orth_orient">
         <dia:enum val="1"/>
