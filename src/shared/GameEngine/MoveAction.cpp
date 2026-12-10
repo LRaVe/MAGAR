@@ -161,6 +161,8 @@ bool MoveAction::has_required_die(GameState& state) const
 bool MoveAction::can_apply(GameState& state) const
 {
     return is_pawn_eligible()
+        && (!move_stone || same_position(pawn->get_position(),
+                                         state.get_stone().get_position()))
         && is_destination_valid(state)
         && has_required_die(state);
 }
@@ -197,7 +199,7 @@ void MoveAction::execute(GameState& state)
         pawn->set_position(destination);
 
         //déplacement de la pierre si elle est avec le pion
-        if (carrying_stone)
+        if (carrying_stone && move_stone)
         {
             state.get_stone().set_position(destination);
         }

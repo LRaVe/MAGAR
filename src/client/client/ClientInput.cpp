@@ -194,7 +194,9 @@ bool ClientInput::has_action(render::ActionType type) const {
 std::optional<render::ActionType> ClientInput::type_for(const std::shared_ptr<GameEngine::Action>& action) const {
     if (const auto move =
             std::dynamic_pointer_cast<GameEngine::MoveAction>(action)) {
-        return render::ActionType::Move;
+        return move->moves_stone()
+            ? render::ActionType::MoveWithStone
+            : render::ActionType::Move;
     }
     if (std::dynamic_pointer_cast<GameEngine::AttackAction>(action)) {
         return render::ActionType::Attack;

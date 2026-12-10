@@ -4,13 +4,13 @@ using namespace render;
 #include "render/Button.h"
 #include "constant.hpp"
 
-std::array<render::Button, 7> make_action_buttons() {
-    std::array<render::Button, 7> buttons{};
+std::array<render::Button, 8> make_action_buttons() {
+    std::array<render::Button, 8> buttons{};
     for (std::size_t i = 0; i < buttons.size(); ++i) {
-        const bool spell = i >= 4;
+        const bool spell = i >= 5;
         const float x = spell ? SPELL_BUTTON_X : ACTION_BUTTON_X;
         const float y = (spell ? SPELL_BUTTON_Y : ACTION_BUTTON_Y)
-        + static_cast<float>(spell ? i - 4 : i) * (BUTTON_HEIGHT + BUTTON_GAP);
+        + static_cast<float>(spell ? i - 5 : i) * (BUTTON_HEIGHT + BUTTON_GAP);
         buttons[i] = render::Button({x, y, BUTTON_WIDTH, BUTTON_HEIGHT},ACTION_BUTTON_DEFS[i].label);
     }
     return buttons;

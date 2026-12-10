@@ -95,8 +95,9 @@ namespace render {
     constexpr float PAWN_HIT_RADIUS = SIZE_PAWN + 8.f;
 
     struct ActionButtonDef { ActionType type; const char* label; };
-    inline constexpr std::array<ActionButtonDef, 7> ACTION_BUTTON_DEFS = {{
+    inline constexpr std::array<ActionButtonDef, 8> ACTION_BUTTON_DEFS = {{
         {ActionType::Move,             "Deplacer"},
+        {ActionType::MoveWithStone,      "Avec pierre"},
         {ActionType::Attack,           "Attaquer"},
         {ActionType::Heal,             "Soigner"},
         {ActionType::Revive,           "Ressusciter"},

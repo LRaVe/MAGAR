@@ -48,7 +48,23 @@ BOOST_AUTO_TEST_CASE(MoveAction_can_apply_valid_test)
     BOOST_CHECK(action.can_apply(state));
 
 }
+/*
+BOOST_AUTO_TEST_CASE(MoveAction_with_stone_requires_carrying_pawn_test)
+{
+    state::GameState state;
+    auto& pawn = state.get_current_player().get_warrior();
+    pawn.set_place(state::Place::Arena);
+    state.set_draw({state::Dice::WARRIOR, state::Dice::TRISKELL});
+    state.get_stone().set_position(state::Position(2, 0));
 
+    GameEngine::MoveAction action(&pawn, state::Position(1, 0), true);
+    BOOST_CHECK(!action.can_apply(state));
+
+    state.get_stone().set_position(pawn.get_position());
+    BOOST_CHECK(action.can_apply(state));
+}
+
+*/
 BOOST_AUTO_TEST_CASE(MoveAction_is_pawn_eligible_test)
 {
     state::GameState state;
@@ -235,6 +251,30 @@ BOOST_AUTO_TEST_CASE(MoveAction_execute_test)
     BOOST_CHECK_EQUAL(pawn.get_position().q, 1);
     BOOST_CHECK_EQUAL(pawn.get_position().r, 0);
 }
+/*
+BOOST_AUTO_TEST_CASE(MoveAction_can_choose_whether_to_move_stone_test)
+{
+    state::GameState state;
+    auto& pawn = state.get_current_player().get_warrior();
+    pawn.set_place(state::Place::Arena);
+    state.set_draw({state::Dice::WARRIOR, state::Dice::TRISKELL});
+
+    GameEngine::MoveAction move_without_stone(&pawn, state::Position(1, 0));
+    BOOST_REQUIRE(move_without_stone.can_apply(state));
+    move_without_stone.execute(state);
+    BOOST_CHECK_EQUAL(state.get_stone().get_position().q, 0);
+    BOOST_CHECK_EQUAL(state.get_stone().get_position().r, 0);
+
+    pawn.set_position(state::Position(0, 0));
+    state.get_stone().set_position(pawn.get_position());
+    state.set_draw({state::Dice::WARRIOR, state::Dice::TRISKELL});
+
+    GameEngine::MoveAction move_with_stone(&pawn, state::Position(1, 0), true);
+    BOOST_REQUIRE(move_with_stone.can_apply(state));
+    move_with_stone.execute(state);
+    BOOST_CHECK_EQUAL(state.get_stone().get_position().q, 1);
+    BOOST_CHECK_EQUAL(state.get_stone().get_position().r, 0);
+}*/
 
 BOOST_AUTO_TEST_CASE(MoveAction_execute_invalid_move_test)
 {
