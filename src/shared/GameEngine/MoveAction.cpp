@@ -203,6 +203,25 @@ void MoveAction::execute(GameState& state)
         {
             state.get_stone().set_position(destination);
         }
+        const bool dragon_move = pawn == &state.get_dragon();
+        if (dragon_move) {
+            const auto tile = state.get_board().get_tile_from(destination);
+            const bool in_nest = tile && tile->is_nested_tile();
+            const Place destination_place = in_nest ? Place::Cimetery : Place::Hospital;
+
+            for (Player& player : state.get_players()) {
+                PlayablePawn* pawns[] = {
+                    &player.get_warrior(),
+                    &player.get_sorcerer()
+                };
+                for (PlayablePawn* target : pawns) {
+                    if (target->get_place() == Place::Arena
+                        && same_position(target->get_position(), destination)) {
+                        target->set_place(destination_place);
+                    }
+                }
+            }
+        }
     }
 }
 
