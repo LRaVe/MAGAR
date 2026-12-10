@@ -289,3 +289,14 @@ BOOST_AUTO_TEST_CASE(RuleEngine_possible_actions_game_over_test)
     BOOST_CHECK_EQUAL(rules.possible_actions(state).empty(),true);
 }
 
+BOOST_AUTO_TEST_CASE(RuleEngine_go_back_to_camp_test)
+{
+    GameEngine::RuleEngine rules;
+    state::GameState state;
+    auto& warrior = state.get_current_player().get_warrior();
+    warrior.set_place(state::Place::Arena);
+    warrior.set_position(state::Position(0,-5));
+    state.set_draw({state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL});
+    auto actions=rules.possible_actions(state);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),16);
+}

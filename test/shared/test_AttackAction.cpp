@@ -98,6 +98,7 @@ BOOST_AUTO_TEST_CASE(AttackAction_can_apply_test)
     target.set_place(state::Place::Arena);
     BOOST_CHECK(!attack_action.can_apply(state));
 
+    attacker.set_position(state::Position(1,1));
     target.set_position(state::Position(1,0));
     BOOST_CHECK(attack_action.can_apply(state));
 

@@ -101,7 +101,9 @@ BOOST_AUTO_TEST_CASE(GameEngine_auto_end_if_stuck_test)
     warrior.set_place(state::Place::Hospital);
     state.set_draw({state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL});
     auto actions = rules.possible_actions(state);
-    BOOST_CHECK_EQUAL(actions.size(),2);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::HealAction>(actions),1);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),12);
+    BOOST_CHECK_EQUAL(actions.size(),14);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::EndTurnAction>(actions),1);
     const int initial_turn = state.get_turn();
     engine.auto_end_if_stuck();
@@ -175,12 +177,12 @@ BOOST_AUTO_TEST_CASE(GameEngine_possible_actions_multiple_test)
 
     state.set_draw({state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL});
     actions=engine.possible_actions();
-    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),5);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::AttackAction>(actions),0);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::CastAction>(actions),0);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::EndTurnAction>(actions),1);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::HealAction>(actions),1);
-    BOOST_CHECK_EQUAL(actions.size(),2);
+    BOOST_CHECK_EQUAL(actions.size(),7);
 
     state.set_draw({state::Dice::WARRIOR,state::Dice::WARRIOR,state::Dice::WARRIOR});
     actions=engine.possible_actions();
