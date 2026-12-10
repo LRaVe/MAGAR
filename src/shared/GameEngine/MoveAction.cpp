@@ -83,39 +83,38 @@ bool MoveAction::is_destination_valid(GameState& state) const
     }
 
     if (auto* playable = pawn->as_playable()) {
-        if (playable->get_place() == Place::Camp) {
-            const auto entries =
-                RuleEngine::camp_entries_for(playable->get_color());
-            const auto camp_pos =
-                RuleEngine::camp_position_for(playable->get_color());
+        const auto entries =
+            RuleEngine::camp_entries_for(playable->get_color());
+        const auto camp_pos =
+            RuleEngine::camp_position_for(playable->get_color());
 
-            // cas 1 sortir du camp (camp -> arène)
-            if (playable->get_place() == Place::Camp)
-            {
-                const bool is_entry = entries && std::any_of(
+        // cas 1 sortir du camp (camp -> arène)
+        if (playable->get_place() == Place::Camp) {
+            const bool is_entry = entries && std::any_of(
                 entries->begin(),
                 entries->end(),
                 [this](const Position& entry) {
                     return same_position(destination, entry);
                 });
-                return is_entry
+            return is_entry
                 && destination.is_in_radius(5)
                 && state.get_board().get_tile_from(destination) != nullptr
                 && !occupied_by_other_pawn(pawn, destination, state);
-            }
-
-            if (playable->get_place() == Place::Arena && camp_pos && same_position(destination, *camp_pos))
-            {
-                // Le pion ne peut rentrer que s'il est actuellement posé sur une de ses 4 entrées
-                const bool is_currently_on_entry = entries && std::any_of(
-                    entries->begin(), entries->end(),
-                    [playable](const Position& entry) {
-                        return same_position(playable->get_position(), entry);
-                    });
-
-                return is_currently_on_entry; // c'est validé donc pas besoin de vérifier le rayon 5 pour le camp
-            }
         }
+
+        if (playable->get_place() == Place::Arena
+            && camp_pos
+            && same_position(destination, *camp_pos)) {
+            // Le pion ne peut rentrer que s'il est actuellement posé sur une de ses 4 entrées
+            const bool is_currently_on_entry = entries && std::any_of(
+                entries->begin(), entries->end(),
+                [playable](const Position& entry) {
+                    return same_position(playable->get_position(), entry);
+                });
+
+            return is_currently_on_entry;
+        }
+
         if (playable->get_place() != Place::Arena) {
             return false;
         }

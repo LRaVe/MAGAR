@@ -37,7 +37,8 @@ namespace GameEngine
         const auto own_count 	  = std::count(draw.begin(), draw.end(), *kind);
 
         return (own_count == 1 && triskell_count == 2) ||
-               (own_count == 2 && triskell_count == 1);
+               (own_count == 2 && triskell_count == 1) ||
+               (own_count == 3 && triskell_count==0);
     }
 
 

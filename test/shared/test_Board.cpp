@@ -75,6 +75,13 @@ BOOST_AUTO_TEST_CASE(Board_get_tiles_returns_only_present_tiles)
     }
 }
 
+BOOST_AUTO_TEST_CASE(Board_get_tile_pos_not_in_radius_returns_nullptr)
+{
+    state::Board board;
+    const state::Position out_of_bounds(6,0);
+    BOOST_CHECK(!board.get_tile_from(out_of_bounds));
+}
+
 BOOST_AUTO_TEST_CASE(Board_stores_and_retrieves_tile)
 {
     state::Board board;

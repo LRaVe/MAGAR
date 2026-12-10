@@ -2,6 +2,8 @@
 #include "../../src/shared/GameEngine/Engine.h"
 #include "../../src/shared/GameEngine/AttackAction.h"
 #include "../../src/shared/GameEngine/CastAction.h"
+#include "../../src/shared/GameEngine/HealAction.h"
+#include "../../src/shared/GameEngine/ReviveAction.h"
 #include "../../src/shared/GameEngine/MoveAction.h"
 #include "../../src/shared/state/GameState.h"
 #include "../../src/shared/GameEngine/EndTurnAction.h"
@@ -98,10 +100,29 @@ BOOST_AUTO_TEST_CASE(GameEngine_auto_end_if_stuck_test)
 
     warrior.set_place(state::Place::Hospital);
     state.set_draw({state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL});
-    BOOST_CHECK_EQUAL(rules.possible_actions(state).size(),1);
+    auto actions = rules.possible_actions(state);
+    BOOST_CHECK_EQUAL(actions.size(),2);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::EndTurnAction>(actions),1);
     const int initial_turn = state.get_turn();
     engine.auto_end_if_stuck();
-    BOOST_CHECK_EQUAL(state.get_turn(), initial_turn + 1);
+    BOOST_CHECK_EQUAL(state.get_turn(), initial_turn);
+}
+
+BOOST_AUTO_TEST_CASE(GameEngine_auto_end_when_only_end_turn_available_test)
+{
+    GameEngine::Engine engine;
+    state::GameState& state = engine.get_state();
+    state.get_current_player().get_warrior().set_place(state::Place::Hospital);
+    state.get_current_player().get_sorcerer().set_place(state::Place::Hospital);
+    state.set_draw({});
+
+    auto actions = engine.possible_actions();
+    BOOST_REQUIRE_EQUAL(actions.size(),1);
+    BOOST_CHECK(std::dynamic_pointer_cast<GameEngine::EndTurnAction>(actions[0]));
+
+    const int initial_turn = state.get_turn();
+    engine.auto_end_if_stuck();
+    BOOST_CHECK_GT(state.get_turn(), initial_turn);
 }
 
 BOOST_AUTO_TEST_CASE(GameEngine_possible_actions_multiple_test)
@@ -122,24 +143,64 @@ BOOST_AUTO_TEST_CASE(GameEngine_possible_actions_multiple_test)
     state.set_draw({state::Dice::WARRIOR,state::Dice::WARRIOR,state::Dice::SORCERER});
 
     auto actions = engine.possible_actions();
-    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions), 8);
-    BOOST_CHECK_EQUAL(count_actions<GameEngine::AttackAction>(actions), 1);
-    BOOST_CHECK_EQUAL(count_actions<GameEngine::CastAction>(actions), 6);
-    BOOST_CHECK_EQUAL(actions.size(), 15);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),8);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::AttackAction>(actions),1);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::CastAction>(actions),6);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::EndTurnAction>(actions),1);
+    BOOST_CHECK_EQUAL(actions.size(),16);
 
     state.get_dragon().set_position(state::Position(-4,4));
     actions = engine.possible_actions();
     BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions), 7);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::AttackAction>(actions), 1);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::CastAction>(actions), 6);
-    BOOST_CHECK_EQUAL(actions.size(), 14);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::EndTurnAction>(actions), 1);
+    BOOST_CHECK_EQUAL(actions.size(), 15);
 
     warrior.set_place(state::Place::Hospital);
     actions=engine.possible_actions();
     BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),6);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::AttackAction>(actions),0);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::CastAction>(actions),7);
-    BOOST_CHECK_EQUAL(actions.size(),13);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::EndTurnAction>(actions),1);
+    BOOST_CHECK_EQUAL(actions.size(),14);
+
+    sorcerer.set_position(state::Position(3,-3));
+    actions=engine.possible_actions();
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),6);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::AttackAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::CastAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::EndTurnAction>(actions),1);
+    BOOST_CHECK_EQUAL(actions.size(),7);
+
+    state.set_draw({state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL});
+    actions=engine.possible_actions();
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::AttackAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::CastAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::EndTurnAction>(actions),1);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::HealAction>(actions),1);
+    BOOST_CHECK_EQUAL(actions.size(),2);
+
+    state.set_draw({state::Dice::WARRIOR,state::Dice::WARRIOR,state::Dice::WARRIOR});
+    actions=engine.possible_actions();
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::AttackAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::CastAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::EndTurnAction>(actions),1);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::HealAction>(actions),1);
+    BOOST_CHECK_EQUAL(actions.size(),2);
+
+    state.set_draw({state::Dice::SORCERER,state::Dice::SORCERER,state::Dice::SORCERER});
+    sorcerer.set_place(state::Place::Cimetery);
+    actions=engine.possible_actions();
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::AttackAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::CastAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::EndTurnAction>(actions),1);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::HealAction>(actions),0);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::ReviveAction>(actions),1);
+    BOOST_CHECK_EQUAL(actions.size(),2);
 }
 
 BOOST_AUTO_TEST_CASE(GameEngine_possible_actions_test)

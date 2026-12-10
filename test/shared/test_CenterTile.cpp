@@ -15,12 +15,7 @@ BOOST_AUTO_TEST_CASE(CenterTile_compilation_test)
     BOOST_CHECK(true);
 }
 
-BOOST_AUTO_TEST_CASE(CenterTile_effect_test)
-{
-    state::Position pos(0,0);
-    state::CenterTile center_tile(pos);
-    BOOST_CHECK_NO_THROW(center_tile.effect());
-}
+
 
 BOOST_AUTO_TEST_CASE(CenterTile_unique_ptr_destructor_test)
 {

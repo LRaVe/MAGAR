@@ -7,6 +7,7 @@
 #include "../../src/shared/GameEngine/ReviveAction.h"
 #include "../../src/shared/GameEngine/Spell.h"
 #include "../../src/shared/state/GameState.h"
+#include "../../src/shared/GameEngine/GameOverManager.h"
 
 #include <algorithm>
 #include <array>
@@ -53,20 +54,20 @@ BOOST_AUTO_TEST_CASE(RuleEngine_camp_entries_for_test)
     };
 
     check_entries(state::Color::Red, {
-        state::Position(-5, 0), state::Position(-4, -1),
-        state::Position(-3, -2), state::Position(-2, -3)
+        state::Position(0, -5),state::Position(-1, -4),
+        state::Position(-3, -2),state::Position(-2, -3)
     });
     check_entries(state::Color::Blue, {
-        state::Position(5, -5), state::Position(5, -4),
-        state::Position(5, -3), state::Position(5, -2)
+        state::Position(5, -5),state::Position(5, -4),
+        state::Position(5, -3),state::Position(5, -2)
     });
     check_entries(state::Color::Green, {
-        state::Position(-5, 5), state::Position(-5, 2),
-        state::Position(-5, 3), state::Position(-5, 4)
+        state::Position(-5, 5),state::Position(-5, 2),
+        state::Position(-5, 3),state::Position(-5, 4)
     });
     check_entries(state::Color::Yellow, {
-        state::Position(5, 0), state::Position(2, 3),
-        state::Position(3, 2), state::Position(4, 1)
+        state::Position(0, 5),state::Position(2, 3),
+        state::Position(3, 2),state::Position(1, 4)
     });
     BOOST_CHECK(!rules.camp_entries_for(static_cast<state::Color>(-1)));
 }
@@ -156,18 +157,18 @@ BOOST_AUTO_TEST_CASE(RuleEngine_possible_actions_heal_test)
 {
     GameEngine::RuleEngine rules;
     state::GameState state;
+    state.set_draw({state::Dice::TRISKELL,state::Dice::TRISKELL,state::Dice::TRISKELL});
     BOOST_CHECK_NO_THROW(rules.possible_actions(state));
-    BOOST_CHECK(rules.possible_actions(state).empty());
+    BOOST_CHECK_EQUAL(rules.possible_actions(state).size(),13);
 
     // if pawn->get_place() ==Place::Hospital and can_heal(pawn,state)==true
     state.set_draw({state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL});
     state.get_current_player().get_warrior().set_place(state::Place::Hospital);
     auto actions = rules.possible_actions(state);
-    BOOST_CHECK_EQUAL(actions.size(),1);
+    BOOST_CHECK_EQUAL(actions.size(),14);
+    BOOST_CHECK_EQUAL(state.get_current_player().get_sorcerer().get_position().q,-6);
+    BOOST_CHECK_EQUAL(state.get_current_player().get_sorcerer().get_position().r,0);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::HealAction>(actions),1);
-
-    state.set_draw({state::Dice::TRISKELL,state::Dice::TRISKELL,state::Dice::TRISKELL});
-    BOOST_CHECK(rules.possible_actions(state).empty());
 }
 
 BOOST_AUTO_TEST_CASE(RuleEngine_possible_actions_revive_test)
@@ -179,11 +180,11 @@ BOOST_AUTO_TEST_CASE(RuleEngine_possible_actions_revive_test)
     state.get_current_player().get_warrior().set_place(state::Place::Cimetery);
     state.set_draw({state::Dice::WARRIOR,state::Dice::WARRIOR,state::Dice::WARRIOR});
     auto actions = rules.possible_actions(state);
-    BOOST_CHECK_EQUAL(actions.size(),1);
+    BOOST_CHECK_EQUAL(actions.size(),2);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::ReviveAction>(actions),1);
 
     state.set_draw({state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL});
-    BOOST_CHECK(rules.possible_actions(state).empty());
+    BOOST_CHECK_EQUAL(rules.possible_actions(state).size(),13);
 }
 
 BOOST_AUTO_TEST_CASE(RuleEngine_possible_actions_fight_move_test)
@@ -191,8 +192,8 @@ BOOST_AUTO_TEST_CASE(RuleEngine_possible_actions_fight_move_test)
     GameEngine::RuleEngine rules;
     state::GameState state;
 
-    state.get_current_player().get_warrior().set_place(state::Place::Camp);
-    BOOST_CHECK(rules.possible_actions(state).empty());
+    state.set_draw({state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL});
+    BOOST_CHECK_EQUAL(rules.possible_actions(state).size(),17);
 
     state.get_current_player().get_warrior().set_place(state::Place::Arena);
     state.get_current_player().get_warrior().set_position(state::Position(1,1));
@@ -200,14 +201,15 @@ BOOST_AUTO_TEST_CASE(RuleEngine_possible_actions_fight_move_test)
     state.get_players()[1].get_warrior().set_position(state::Position(3,3));
     state.set_draw({state::Dice::WARRIOR,state::Dice::TRISKELL,state::Dice::TRISKELL});
     auto actions = rules.possible_actions(state);
-    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),6);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),18);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::AttackAction>(actions),0);
+    BOOST_CHECK_EQUAL(actions.size(),19);
 
     state.get_players()[1].get_warrior().set_position(state::Position(1,2));
     actions = rules.possible_actions(state);
-    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),5);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),17);
     BOOST_CHECK_EQUAL(count_actions<GameEngine::AttackAction>(actions),1);
-
+    BOOST_CHECK_EQUAL(actions.size(),19);
 }
 
 BOOST_AUTO_TEST_CASE(RuleEngine_possible_actions_cast_test)
@@ -220,13 +222,16 @@ BOOST_AUTO_TEST_CASE(RuleEngine_possible_actions_cast_test)
     state.set_draw({state::Dice::TRISKELL,state::Dice::TRISKELL,state::Dice::TRISKELL});
 
     auto actions = rules.possible_actions(state);
-    BOOST_CHECK_EQUAL(count_actions<GameEngine::CastAction>(actions), 6);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::CastAction>(actions),6);
+    BOOST_CHECK_EQUAL(count_actions<GameEngine::MoveAction>(actions),12);
+    BOOST_CHECK_EQUAL(actions.size(),19);
 
-    sorcerer.can_spell = false;
-    BOOST_CHECK(rules.possible_actions(state).empty());
-    sorcerer.can_spell = true;
+    sorcerer.activated();
+    BOOST_CHECK_NO_THROW(rules.possible_actions(state));
+    BOOST_CHECK_EQUAL(rules.possible_actions(state).size(),13);
+    sorcerer.reset_can_action();
     sorcerer.set_position(state::Position(1, -1));
-    BOOST_CHECK(rules.possible_actions(state).empty());
+    BOOST_CHECK_EQUAL(rules.possible_actions(state).size(),13);
 
     sorcerer.set_position(state::Position(2, -4));
     state.get_players()[1].get_warrior().set_place(state::Place::Hospital);
@@ -263,5 +268,24 @@ BOOST_AUTO_TEST_CASE(RuleEngine_can_cast_test)
     BOOST_CHECK(!rules.can_cast(state.get_current_player().get_sorcerer(),spell,state));
     state.get_current_player().get_sorcerer().set_position(state::Position(2,-4));
     BOOST_CHECK(rules.can_cast(state.get_current_player().get_sorcerer(),spell,state));
-
 }
+
+BOOST_AUTO_TEST_CASE(RuleEngine_camp_position_for_null_test)
+{
+    GameEngine::RuleEngine rules;
+    BOOST_CHECK(!rules.camp_position_for(static_cast<state::Color>(-1)));
+}
+
+BOOST_AUTO_TEST_CASE(RuleEngine_possible_actions_game_over_test)
+{
+    GameEngine::RuleEngine rules;
+    state::GameState state;
+    GameEngine::GameOverManager game_over_manager;
+    state.get_stone().set_position(state::Position(-6,0));
+    state.get_current_player().get_warrior().set_place(state::Place::Camp);
+    state.get_current_player().get_warrior().set_position(state::Position(-6,0));
+    BOOST_CHECK(game_over_manager.is_game_over(state));
+    BOOST_CHECK_EQUAL(game_over_manager.get_winner(state)->getColor(),state.get_current_player().get_warrior().get_color());
+    BOOST_CHECK_EQUAL(rules.possible_actions(state).empty(),true);
+}
+

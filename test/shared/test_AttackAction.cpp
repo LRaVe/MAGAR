@@ -147,3 +147,11 @@ BOOST_AUTO_TEST_CASE(AttackAction_get_target_test)
     GameEngine::AttackAction attack_action(&attacker,&target);
     BOOST_CHECK_EQUAL(attack_action.get_target(),&target);
 }
+
+BOOST_AUTO_TEST_CASE(AttackAction_get_attacker_test)
+{
+    state::PlayablePawn attacker(state::Color::Red,state::Position(0,0));
+    state::PlayablePawn target(state::Color::Blue,state::Position(1,0));
+    GameEngine::AttackAction attack_action(&attacker,&target);
+    BOOST_CHECK_EQUAL(attack_action.get_attacker(),&attacker);
+}

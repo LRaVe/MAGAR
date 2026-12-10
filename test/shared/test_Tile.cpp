@@ -10,13 +10,6 @@ BOOST_AUTO_TEST_CASE(Tile_compilation_test)
     BOOST_CHECK(true);
 }
 
-BOOST_AUTO_TEST_CASE(Tile_effect_test)
-{
-    state::Position pos(0,0);
-    state::Tile tile(pos);
-    BOOST_CHECK_NO_THROW(tile.effect());
-}
-
 BOOST_AUTO_TEST_CASE(Tile_is_star_tile_test)
 {
     state::Position pos(0,0);

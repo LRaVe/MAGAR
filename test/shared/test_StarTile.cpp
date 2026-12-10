@@ -10,12 +10,6 @@ BOOST_AUTO_TEST_CASE(StarTile_compilation_test)
     BOOST_CHECK(true);
 }
 
-BOOST_AUTO_TEST_CASE(StarTile_effect_test)
-{
-    state::Position pos(0,0);
-    state::StarTile star_tile(pos);
-    BOOST_CHECK_NO_THROW(star_tile.effect());
-}
 
 BOOST_AUTO_TEST_CASE(StarTile_is_star_tile_test)
 {

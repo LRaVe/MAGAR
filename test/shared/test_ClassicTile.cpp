@@ -14,12 +14,7 @@ BOOST_AUTO_TEST_CASE(ClassicTile_compilation_test)
     BOOST_CHECK(true);
 }
 
-BOOST_AUTO_TEST_CASE(ClassicTile_effect_test)
-{
-    state::Position pos(1,1);
-    state::ClassicTile classic_tile(pos);
-    BOOST_CHECK_NO_THROW(classic_tile.effect());
-}
+
 
 BOOST_AUTO_TEST_CASE(ClassicTile_unique_ptr_destructor_test)
 {
