@@ -39,57 +39,6 @@ RuleEngine::RuleEngine() = default;
 
 RuleEngine::~RuleEngine() = default;
 
-    std::optional<std::array<state::Position, 4>> RuleEngine::camp_entries_for(
-        state::Color color)
-    {
-        switch (color) {
-        case state::Color::Red:
-            return std::array{
-            state::Position(0, -5),
-            state::Position(-1, -4),
-            state::Position(-3, -2),
-            state::Position(-2, -3)
-        };
-        case state::Color::Blue:
-            return std::array{
-            state::Position(5, -5),
-            state::Position(5, -4),
-            state::Position(5, -3),
-            state::Position(5, -2)
-        };
-        case state::Color::Green:
-            return std::array{
-            state::Position(-5, 5),
-            state::Position(-5, 2),
-            state::Position(-5, 3),
-            state::Position(-5, 4)
-        };
-        case state::Color::Yellow:
-            return std::array{
-            state::Position(0, 5),
-            state::Position(2, 3),
-            state::Position(3, 2),
-            state::Position(1, 4)
-        };
-        }
-        return std::nullopt;
-    }
-
-    std::optional<state::Position> RuleEngine::camp_position_for(state::Color color)
-    {
-        switch (color) {
-        case state::Color::Red:
-            return state::Position(-6, 0); // Juste derrière les entrées rouges
-        case state::Color::Blue:
-            return state::Position(6, -6); // Juste derrière les entrées bleues
-        case state::Color::Green:
-            return state::Position(-6, 6); // Juste derrière les entrées vertes
-        case state::Color::Yellow:
-            return state::Position(6, 0);  // Juste derrière les entrées jaunes
-        }
-        return std::nullopt;
-    }
-
 bool RuleEngine::is_valid(state::GameState& game_state, Action& action) {
     // Identifier le type d'action puis appliquer la règle correspondante.
     return action.can_apply(game_state);
@@ -123,7 +72,7 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
         if (move_with_stone->can_apply(game_state)) {
             actions.push_back(std::move(move_with_stone));
         }   
-};
+    };
 
     state::Sorcerer& sorcerer = current_player.get_sorcerer();
     if (sorcerer.get_place() == state::Place::Arena && sorcerer.get_can_action()) {
@@ -168,22 +117,21 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
 
         // Si le pion est au Camp, on propose les 4 entrées
         if (pawn->get_place() == state::Place::Camp) {
-            const auto entries = camp_entries_for(pawn->get_color());
-            if (entries) {
-                for (const auto& entry : *entries) {
-                    // can_move vérifie si la case est libre et si le dé est disponible
-                    if (can_move(*pawn, entry, game_state)) {
-                        actions.push_back(std::make_shared<MoveAction>(pawn, entry));
-                    }
+            const auto entries = state::Board::camp_info_for(pawn->get_color()).entries;
+            for (const auto& entry : entries) {
+                // can_move vérifie si la case est libre et si le dé est disponible
+                if (can_move(*pawn, entry, game_state)) {
+                    actions.push_back(std::make_shared<MoveAction>(pawn, entry));
                 }
             }
+
             continue; // Un pion au camp ne peut pas encore faire de mouvements normaux ni attaquer
         }
 
-        const auto camp_pos = camp_position_for(pawn->get_color());
-        if (camp_pos && can_move(*pawn, *camp_pos, game_state)) {
+        const auto camp_pos = state::Board::camp_info_for(pawn->get_color()).cell;
+        if (can_move(*pawn, camp_pos, game_state)) {
             // On propose l'action de rentrer au Camp
-            actions.push_back(std::make_shared<MoveAction>(pawn, *camp_pos));
+            add_move_actions(pawn, camp_pos);
         }
 
         // combat et déplacement
@@ -209,7 +157,7 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
             };
             for (state::PlayablePawn* target : targets) {
                 if (target->get_place() == state::Place::Arena
-                    && can_attack(*pawn, *target, game_state)) {
+                    && can_attack(*pawn, *target, game_state) ) {
                     actions.push_back(std::make_shared<AttackAction>(pawn, target));
                 }
             }
@@ -224,7 +172,8 @@ std::vector<std::shared_ptr<Action>> RuleEngine::possible_actions(state::GameSta
 
     actions.push_back(std::make_shared<EndTurnAction>());
 
-    return actions; }
+    return actions;
+}
 
 bool RuleEngine::can_move(state::PlayablePawn& pawn,
                               const state::Position& destination,

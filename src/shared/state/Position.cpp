@@ -7,7 +7,11 @@ Position::Position(int q, int r) : q(q), r(r) {
     
 }
 
-Position::~Position() {}
+Position::~Position() = default;
+
+bool Position::operator==(const Position& other) const {
+    return q == other.q && r == other.r;
+}
 
 int Position::s() const {
     return - q -r;

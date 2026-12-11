@@ -17,13 +17,7 @@ using namespace client;
 
 #include "SFML/Graphics.hpp"
 
-bool same_position(const state::Position& lhs, const state::Position& rhs)
-{
-    return lhs.q == rhs.q && lhs.r == rhs.r;
-}
-
-int pawn_slot(state::PlayablePawn& pawn)
-{
+int pawn_slot(state::PlayablePawn& pawn) {
     return pawn.class_dice() == state::Dice::WARRIOR ? 0 : 1;
 }
 
@@ -33,18 +27,14 @@ bool is_spell_action(render::ActionType type) {
         || type == render::ActionType::CastTelekinesis;
 }
 
-
-
-    bool ClientInput::has_actions(render::ActionType action_type){
-        for (const auto& action : possible_actions) {
-            if (type_for(action) == action_type) {
-                return true;
-            }
+bool ClientInput::has_actions(render::ActionType action_type){
+    for (const auto& action : possible_actions) {
+        if (type_for(action) == action_type) {
+            return true;
         }
-        return false;
     }
-
-
+    return false;
+}
 
 ClientInput::ClientInput(sf::RenderWindow& window, GameEngine::Engine& engine, render::UIState& ui_state) :
     window(window), engine(engine), ui_state(ui_state)
@@ -360,12 +350,9 @@ std::optional<state::Position> ClientInput::board_position_at(sf::Vector2f posit
 }
 
 bool ClientInput::is_action_target(const std::shared_ptr<GameEngine::Action>& action, sf::Vector2f position) const {
-    if (const auto move =
-            std::dynamic_pointer_cast<GameEngine::MoveAction>(action)) {
-        const auto clicked_position = board_position_at(position);
-        return clicked_position
-            && same_position(*clicked_position, move->get_destination());
-    }
+    if (const auto move = std::dynamic_pointer_cast<GameEngine::MoveAction>(action))
+        return cell_hit(position, move->get_destination());
+
 
     if (const auto attack =
             std::dynamic_pointer_cast<GameEngine::AttackAction>(action)) {
@@ -392,12 +379,8 @@ bool ClientInput::is_action_target(const std::shared_ptr<GameEngine::Action>& ac
                 dynamic_cast<GameEngine::Resurrection*>(cast->get_spell())) {
             return pawn_at(position) == resurrection->target;
         }
-        if (const auto telekinesis =
-                dynamic_cast<GameEngine::Telekinesis*>(cast->get_spell())) {
-            const auto clicked_position = board_position_at(position);
-            return clicked_position
-                && same_position(*clicked_position,
-                                 telekinesis->destination);
+        if (const auto telekinesis = dynamic_cast<GameEngine::Telekinesis*>(cast->get_spell())) {
+            return cell_hit(position, telekinesis->destination);
         }
     }
 
@@ -406,7 +389,7 @@ bool ClientInput::is_action_target(const std::shared_ptr<GameEngine::Action>& ac
 
 void ClientInput::add_highlight(std::shared_ptr<GameEngine::Action> action) {
     if (const auto move = std::dynamic_pointer_cast<GameEngine::MoveAction>(action))
-        ui_state.highlights.emplace_back(render::Transformator::hex_to_pixel(move->get_destination()), true, render::HighlightStyle::MoveHighlight);
+        ui_state.highlights.emplace_back(render::Transformator::cell_to_pixel(move->get_destination()), true, render::HighlightStyle::MoveHighlight);
     else if (const auto attack = std::dynamic_pointer_cast<GameEngine::AttackAction>(action))
         ui_state.highlights.emplace_back(render::Transformator::pawn_to_pixel(*attack->get_target()), false, render::HighlightStyle::AttackHighlight);
     else if (const auto heal = std::dynamic_pointer_cast<GameEngine::HealAction>(action))
@@ -419,6 +402,15 @@ void ClientInput::add_highlight(std::shared_ptr<GameEngine::Action> action) {
         else if (const auto resurrection_cast = dynamic_cast<GameEngine::Resurrection*>(cast->get_spell()))
             ui_state.highlights.emplace_back(render::Transformator::pawn_to_pixel(*resurrection_cast->target),false, render::HighlightStyle::ReviveHighlight);
         else if (const auto telekinesis = dynamic_cast<GameEngine::Telekinesis*>(cast->get_spell()))
-            ui_state.highlights.emplace_back(render::Transformator::hex_to_pixel(telekinesis->destination),true, render::HighlightStyle::MoveHighlight);
+            ui_state.highlights.emplace_back(render::Transformator::cell_to_pixel(telekinesis->destination),true, render::HighlightStyle::MoveHighlight);
     }
+}
+
+bool ClientInput::cell_hit(sf::Vector2f click, const state::Position& cell) const{
+    const sf::Vector2f center = render::Transformator::cell_to_pixel(cell);
+    const float radius = state::Board::camp_color_at(cell)
+        ? render::CAMP_SIZE / 2.f
+        : render::SIZE_HEXA * 0.866f;
+    const float dx = click.x - center.x, dy = click.y - center.y;
+    return dx * dx + dy * dy <= radius * radius;
 }

@@ -16,38 +16,21 @@ namespace GameEngine
 {
     using namespace state;
 
-    static bool same_position(const Position& lhs, const Position& rhs) {
-        return lhs.q == rhs.q && lhs.r == rhs.r;
-    }
-
     Player* GameOverManager::get_winner(GameState& state)
     {
         const Position stone_pos = state.get_stone().get_position();
-
-        // On parcourt chaque joueur
-        for (Player& player : state.get_players())
-        {
-            const auto camp_pos = RuleEngine::camp_position_for(player.getColor());
-
-            // Est-ce que la Pierre est sur la position de Camp de ce joueur ?
-            if (camp_pos && same_position(stone_pos, *camp_pos))
-            {
-                // Est-ce que l'un des pions de ce joueur est bien présent au Camp avec elle ?
-                PlayablePawn* pawns[] = { &player.get_warrior(), &player.get_sorcerer() };
-
-                for (PlayablePawn* pawn : pawns) {
-                    if (pawn->get_place() == Place::Camp && same_position(pawn->get_position(), *camp_pos)) {
-                        return &player; // Victoire de ce joueur (gg à lui)
-                    }
-                }
+        auto color_winner = state::Board::camp_color_at(stone_pos);
+        if (color_winner){
+            for (Player& player : state.get_players()) {
+                if (player.getColor() == color_winner) {
+                    return &player;
+                };
             }
         }
-
-        return nullptr; // Pas de gagnant pour l'instant
+        return nullptr;
     }
 
-    bool GameOverManager::is_game_over(GameState& state)
-    {
+    bool GameOverManager::is_game_over(GameState& state) {
         return get_winner(state) != nullptr;
     }
 

@@ -1,7 +1,9 @@
 #include "state/Board.h"
 
+#include <algorithm>
 #include <memory>
 #include <iostream>
+#include <optional>
 using namespace std;
 
 #include "state/ClassicTile.h"
@@ -102,4 +104,37 @@ std::vector<std::shared_ptr<Tile>> Board::get_tiles() const {
     for (const auto& row : board)
         for (const auto& tile : row)
             if (tile) result.push_back(tile);
-    return result; }
+    return result;
+}
+
+const CampInfo& Board::camp_info_for(Color color) {
+    static const CampInfo RED    { Position(-6, 0),  {{ Position(0,-5), Position(-1,-4), Position(-3,-2), Position(-2,-3) }} };
+    static const CampInfo BLUE   { Position(6, -6),  {{ Position(5,-5), Position(5,-4),  Position(5,-3),  Position(5,-2)  }} };
+    static const CampInfo GREEN  { Position(-6, 6),  {{ Position(-5,5), Position(-5,2),  Position(-5,3),  Position(-5,4)  }} };
+    static const CampInfo YELLOW { Position(6, 0),   {{ Position(0,5),  Position(2,3),   Position(3,2),   Position(1,4)   }} };
+    switch (color) {
+        case Color::Red:    return RED;
+        case Color::Blue:   return BLUE;
+        case Color::Green:  return GREEN;
+        case Color::Yellow: return YELLOW;
+    }
+    throw std::invalid_argument("Invalid color");
+}
+
+std::optional<Color> Board::camp_color_at(const Position& pos) {
+    for (Color c : {Color::Red, Color::Blue, Color::Green, Color::Yellow})
+        if (camp_info_for(c).cell == pos) return c;
+    return std::nullopt;
+}
+
+bool Board::is_camp_entry(Color c, const Position& pos) {
+    const auto& entries = camp_info_for(c).entries;
+    for (const auto& entry : entries) {
+        if (entry == pos) return true;
+    }
+    return false;
+}
+
+bool Board::is_on_board(Position& pos) {
+    return pos.distance_to(Position(0,0)) <= BOARD_RADIUS;
+}

@@ -13,10 +13,10 @@ Highlight::~Highlight() = default;
 void Highlight::draw(sf::RenderWindow& window) {
     const sf::Color color = style_color(style);
     if (is_cell) {
-        sf::CircleShape destination(render::SIZE_HEXA, 6);
-        destination.setOrigin({render::SIZE_HEXA, render::SIZE_HEXA});
+        sf::CircleShape destination(SIZE_HEXA, 6);
+        destination.setOrigin({SIZE_HEXA, SIZE_HEXA});
         destination.setPosition(center);
-        destination.setFillColor(sf::Color(255, 215, 0, 70));
+        destination.setFillColor(color);
         destination.setOutlineThickness(4.f);
         destination.setOutlineColor(sf::Color(235, 165, 0));
         window.draw(destination);
@@ -27,7 +27,7 @@ void Highlight::draw(sf::RenderWindow& window) {
         selected_ring.setPosition(center);
         selected_ring.setFillColor(sf::Color::Transparent);
         selected_ring.setOutlineThickness(3.f);
-        selected_ring.setOutlineColor(sf::Color(80, 0, 170));
+        selected_ring.setOutlineColor(color);
         window.draw(selected_ring);
     }
 }

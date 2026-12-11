@@ -47,8 +47,8 @@ void PawnLayer::draw_stone (sf::RenderWindow& window, state::Stone& stone, bool 
 
     sf::CircleShape stone_shape(stone_size);
 
-    sf::Vector2f stone_position = is_on ? Transformator::hex_to_pixel(stone.get_position()) + sf::Vector2f({stone_size/2,stone_size/2})
-                                        : Transformator::hex_to_pixel(stone.get_position());
+    sf::Vector2f stone_position = is_on ? Transformator::cell_to_pixel(stone.get_position()) + sf::Vector2f({stone_size/2,stone_size/2})
+                                        : Transformator::cell_to_pixel(stone.get_position());
 
     stone_shape.setPosition(stone_position);
     stone_shape.setOrigin({stone_size, stone_size}); // center

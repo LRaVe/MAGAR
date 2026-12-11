@@ -149,7 +149,7 @@ BOOST_AUTO_TEST_CASE(MoveAction_camp_entry_invalid_color_test)
     warrior.set_place(state::Place::Camp);
     GameEngine::MoveAction action(&warrior, state::Position(-5, 0));
 
-    BOOST_CHECK(!action.is_destination_valid(state));
+    BOOST_CHECK_THROW(action.is_destination_valid(state),std::invalid_argument);
 }
 
 BOOST_AUTO_TEST_CASE(MoveAction_arena_destination_invalid_cases_test)
@@ -330,23 +330,6 @@ BOOST_AUTO_TEST_CASE(MoveAction_execute_camp_entry_test)
     BOOST_CHECK_EQUAL(warrior.get_position().q, entry.q);
     BOOST_CHECK_EQUAL(warrior.get_position().r, entry.r);
     BOOST_CHECK_EQUAL(state.get_draw_dice().get_draw().size(), 1);
-}
-
-BOOST_AUTO_TEST_CASE(MoveAction_set_place_test)
-{
-    state::PlayablePawn pawn(state::Color::Red,state::Position(0,0));
-    state::Position destination(1,0);
-    GameEngine::MoveAction action(&pawn,destination);
-    action.set_place(state::Place::Camp);
-    BOOST_CHECK(action.get_place() == state::Place::Camp);
-}
-
-BOOST_AUTO_TEST_CASE(MoveAction_get_destination_test)
-{
-    state::PlayablePawn pawn(state::Color::Red,state::Position(0,0));
-    state::Position destination(1,0);
-    GameEngine::MoveAction action(&pawn,destination);
-    BOOST_CHECK(action.get_destination().q == 1 && action.get_destination().r == 0);
 }
 
 BOOST_AUTO_TEST_CASE(MoveAction_get_pawn_test)

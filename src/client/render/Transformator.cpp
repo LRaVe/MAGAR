@@ -2,6 +2,7 @@
 
 #include <cmath>
 
+#include "state/Board.h"
 #include "state/Pawn.h"
 #include "state/Place.h"
 #include "state/PlayablePawn.h"
@@ -84,8 +85,7 @@ sf::Vector2f Transformator::hex_to_pixel(const state::Position& pos) {
     return {x,y};
 }
 
-sf::Vector2f Transformator::pawn_to_pixel(state::Pawn& pawn)
-{
+sf::Vector2f Transformator::pawn_to_pixel(state::Pawn& pawn) {
         if (state::PlayablePawn* playable = pawn.as_playable()) {
             return Transformator::playable_pawn_to_pixel(*playable);
         }
@@ -119,4 +119,23 @@ sf::Vector2f Transformator::playable_pawn_to_pixel(state::PlayablePawn& playable
         break;
     }
     return pawn_positon;
+}
+
+sf::Vector2f Transformator::zone_center(state::Color color, state::Place place) {
+    const std::array<Placement, 4>* all = nullptr;
+    switch (place) {
+    case state::Place::Camp:     all = &ALL_CAMP_PLACEMENT; break;
+    case state::Place::Hospital: all = &ALL_HOSPITAL_PLACEMENT; break;
+    case state::Place::Cimetery: all = &ALL_CEMETERY_PLACEMENT; break;
+    default: return {0.f, 0.f};
+    }
+    for (const auto& p : *all)
+        if (p.color == color) return p.position;
+    return {0.f, 0.f};
+}
+
+sf::Vector2f Transformator::cell_to_pixel(const state::Position& pos) {
+    if (auto camp = state::Board::camp_color_at(pos))
+        return zone_center(*camp, state::Place::Camp);
+    return hex_to_pixel(pos);
 }

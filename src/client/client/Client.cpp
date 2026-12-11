@@ -9,10 +9,9 @@ using namespace client;
 
 namespace {
 
-constexpr std::array<bool, 4> AI_CONTROLLED_PLAYERS{true, true, true, true};
+constexpr std::array<bool, 4> AI_CONTROLLED_PLAYERS{false, true, true, true};
 
-bool is_ai_turn(GameEngine::Engine& engine)
-{
+bool is_ai_turn(GameEngine::Engine& engine) {
     const auto player_index =
         static_cast<std::size_t>(engine.get_state().get_turn())
         % AI_CONTROLLED_PLAYERS.size();

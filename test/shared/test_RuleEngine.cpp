@@ -38,40 +38,6 @@ BOOST_AUTO_TEST_CASE(RuleEngine_compilation_test)
     BOOST_CHECK(true);
 }
 
-
-BOOST_AUTO_TEST_CASE(RuleEngine_camp_entries_for_test)
-{
-    GameEngine::RuleEngine rules;
-    const auto check_entries = [&rules](
-        state::Color color,
-        const std::array<state::Position, 4>& expected) {
-        const auto entries = rules.camp_entries_for(color);
-        BOOST_REQUIRE(entries.has_value());
-        for (std::size_t i = 0; i < expected.size(); ++i) {
-            BOOST_CHECK_EQUAL((*entries)[i].q, expected[i].q);
-            BOOST_CHECK_EQUAL((*entries)[i].r, expected[i].r);
-        }
-    };
-
-    check_entries(state::Color::Red, {
-        state::Position(0, -5),state::Position(-1, -4),
-        state::Position(-3, -2),state::Position(-2, -3)
-    });
-    check_entries(state::Color::Blue, {
-        state::Position(5, -5),state::Position(5, -4),
-        state::Position(5, -3),state::Position(5, -2)
-    });
-    check_entries(state::Color::Green, {
-        state::Position(-5, 5),state::Position(-5, 2),
-        state::Position(-5, 3),state::Position(-5, 4)
-    });
-    check_entries(state::Color::Yellow, {
-        state::Position(0, 5),state::Position(2, 3),
-        state::Position(3, 2),state::Position(1, 4)
-    });
-    BOOST_CHECK(!rules.camp_entries_for(static_cast<state::Color>(-1)));
-}
-
 class DummyAction : public GameEngine::Action {
     public:
     bool valid = true;
@@ -270,11 +236,6 @@ BOOST_AUTO_TEST_CASE(RuleEngine_can_cast_test)
     BOOST_CHECK(rules.can_cast(state.get_current_player().get_sorcerer(),spell,state));
 }
 
-BOOST_AUTO_TEST_CASE(RuleEngine_camp_position_for_null_test)
-{
-    GameEngine::RuleEngine rules;
-    BOOST_CHECK(!rules.camp_position_for(static_cast<state::Color>(-1)));
-}
 
 BOOST_AUTO_TEST_CASE(RuleEngine_possible_actions_game_over_test)
 {
