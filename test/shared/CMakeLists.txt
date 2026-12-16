@@ -25,4 +25,5 @@ add_custom_test(Engine)
 add_custom_test(TurnManager)
 add_custom_test(RuleEngine)
 add_custom_test(RandomAI)
+add_custom_test(HeuristicAI)
 # vim: set sw=2 sts=2 et:
