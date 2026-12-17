@@ -104,8 +104,7 @@ std::vector<std::shared_ptr<Tile>> Board::get_tiles() const {
     for (const auto& row : board)
         for (const auto& tile : row)
             if (tile) result.push_back(tile);
-    return result;
-}
+    return result; }
 
 const CampInfo& Board::camp_info_for(Color color) {
     static const CampInfo RED    { Position(-6, 0),  {{ Position(0,-5), Position(-1,-4), Position(-3,-2), Position(-2,-3) }} };

@@ -33,3 +33,16 @@ BOOST_AUTO_TEST_CASE(RandomAI_run_submits_a_legal_action_test)
 
     BOOST_CHECK_GT(game_state.get_turn(), initial_turn);
 }
+
+BOOST_AUTO_TEST_CASE(RandomAI_returns_when_the_game_is_over)
+{
+    GameEngine::Engine engine;
+    state::GameState& game_state = engine.get_state();
+    game_state.get_stone().set_position(
+        state::Board::camp_info_for(state::Color::Red).cell);
+
+    const int initial_turn = game_state.get_turn();
+    ai::RandomAI random_ai;
+    BOOST_CHECK_NO_THROW(random_ai.run(engine));
+    BOOST_CHECK_EQUAL(game_state.get_turn(), initial_turn);
+}

@@ -97,7 +97,11 @@ double score_telekinesis(Telekinesis& tk, GameState& s) {
     dist_to_entries(stone, me) - dist_to_entries(tk.destination, me));
 }
 
-double score_action(GameEngine::Action& action, state::GameState& game_state) {
+namespace ai::detail {
+
+double score_action(
+    GameEngine::Action& action,
+    state::GameState& game_state) {
     if (dynamic_cast<GameEngine::EndTurnAction*>(&action))  return heuristic_weights.end_turn;
     if (dynamic_cast<GameEngine::HealAction*>(&action))     return heuristic_weights.heal;
     if (dynamic_cast<GameEngine::ReviveAction*>(&action))   return heuristic_weights.revive;
@@ -114,6 +118,8 @@ double score_action(GameEngine::Action& action, state::GameState& game_state) {
     return 0;
 }
 
+}
+
 void HeuristicAI::run(GameEngine::Engine& engine) {
     const auto actions = engine.possible_actions();
     if (actions.empty()) {
@@ -125,7 +131,7 @@ void HeuristicAI::run(GameEngine::Engine& engine) {
     state::GameState& game_state = engine.get_state();
 
     for (const auto& action : actions) {
-        const double score = score_action(*action, game_state);
+        const double score = detail::score_action(*action, game_state);
         if (score > best_score) {
             best_score = score;
             best_action = action;

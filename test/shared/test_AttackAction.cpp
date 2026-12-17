@@ -139,6 +139,9 @@ BOOST_AUTO_TEST_CASE(AttackAction_resolve_combat_test)
     int attacker_successes2=0;
     BOOST_CHECK_NO_THROW(attack_action.resolve_combat(attacker_successes2,target_successes));
 
+    int target_successes2=0;
+    BOOST_CHECK_NO_THROW(attack_action.resolve_combat(attacker_successes2,target_successes2));
+
 }
 
 BOOST_AUTO_TEST_CASE(AttackAction_get_target_test)
@@ -156,3 +159,4 @@ BOOST_AUTO_TEST_CASE(AttackAction_get_attacker_test)
     GameEngine::AttackAction attack_action(&attacker,&target);
     BOOST_CHECK_EQUAL(attack_action.get_attacker(),&attacker);
 }
+

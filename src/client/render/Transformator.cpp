@@ -53,8 +53,7 @@ sf::String Transformator::to_sf_string(state::Color color)
         result = sf::String("Yellow");
         break;
     }
-    return result;
-}
+    return result; }
 
 std::string Transformator::to_string(state::Color color)
 {
@@ -74,8 +73,7 @@ std::string Transformator::to_string(state::Color color)
         result = sf::String("yellow");
         break;
     }
-    return result;
-}
+    return result; }
 
 sf::Vector2f Transformator::hex_to_pixel(const state::Position& pos) {
     auto x = static_cast<float>(sqrt(3) * pos.q + std::sqrt(3) / 2 * pos.r);

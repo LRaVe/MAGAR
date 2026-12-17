@@ -52,6 +52,19 @@ class InvalidAction : public GameEngine::Action {
     bool can_apply(state::GameState& state) const override {return false;}
 };
 
+class WinningAction : public GameEngine::Action {
+public:
+    void execute(state::GameState& state) override
+    {
+        state.get_stone().set_position(state::Position(6, 0));
+    }
+
+    bool can_apply(state::GameState&) const override
+    {
+        return true;
+    }
+};
+
 BOOST_AUTO_TEST_CASE(GameEngine_start_game_test)
 {
     state::GameState state;
@@ -62,6 +75,14 @@ BOOST_AUTO_TEST_CASE(GameEngine_start_game_test)
 BOOST_AUTO_TEST_CASE(GameEngine_start_turn_test)
 {
     GameEngine::Engine engine;
+    BOOST_CHECK_NO_THROW(engine.start_turn());
+}
+
+BOOST_AUTO_TEST_CASE(GameEngine_start_turn_game_over_test)
+{
+    GameEngine::Engine engine;
+    state::GameState& state=engine.get_state();
+    state.get_stone().set_position(state::Position(6,0));
     BOOST_CHECK_NO_THROW(engine.start_turn());
 }
 
@@ -79,9 +100,36 @@ BOOST_AUTO_TEST_CASE(GameEngine_submit_action_test)
     BOOST_CHECK_NO_THROW(engine.submit_action(action2));
 }
 
+BOOST_AUTO_TEST_CASE(GameEngine_submit_action_game_over_test)
+{
+    GameEngine::Engine engine;
+    state::GameState& state=engine.get_state();
+    GameEngine::EndTurnAction action;
+    state.get_stone().set_position(state::Position(6,0));
+    BOOST_CHECK_NO_THROW(engine.submit_action(action));
+}
+
+BOOST_AUTO_TEST_CASE(GameEngine_submit_action_to_end_game_test)
+{
+    GameEngine::Engine engine;
+    state::GameState& state=engine.get_state();
+    state.get_stone().set_position(state::Position(5, 0));
+    WinningAction action;
+    BOOST_CHECK(engine.submit_action(action));
+    BOOST_CHECK(engine.is_game_over());
+}
+
 BOOST_AUTO_TEST_CASE(GameEngine_end_turn_test)
 {
     GameEngine::Engine engine;
+    BOOST_CHECK_NO_THROW(engine.end_turn());
+}
+
+BOOST_AUTO_TEST_CASE(GameEngine_end_turn_game_over_test)
+{
+    GameEngine::Engine engine;
+    state::GameState& state=engine.get_state();
+    state.get_stone().set_position(state::Position(6,0));
     BOOST_CHECK_NO_THROW(engine.end_turn());
 }
 
@@ -125,6 +173,14 @@ BOOST_AUTO_TEST_CASE(GameEngine_auto_end_when_only_end_turn_available_test)
     const int initial_turn = state.get_turn();
     engine.auto_end_if_stuck();
     BOOST_CHECK_GT(state.get_turn(), initial_turn);
+}
+
+BOOST_AUTO_TEST_CASE(GameEngine_auto_end_game_over_test)
+{
+    GameEngine::Engine engine;
+    state::GameState& state=engine.get_state();
+    state.get_stone().set_position(state::Position(6,0));
+    BOOST_CHECK_NO_THROW(engine.auto_end_if_stuck());
 }
 
 BOOST_AUTO_TEST_CASE(GameEngine_possible_actions_multiple_test)
@@ -209,5 +265,13 @@ BOOST_AUTO_TEST_CASE(GameEngine_possible_actions_test)
 {
     GameEngine::Engine engine;
     GameEngine::RuleEngine rules;
+    BOOST_CHECK_NO_THROW(engine.possible_actions());
+}
+
+BOOST_AUTO_TEST_CASE(GameEngine_possible_actions_game_over_test)
+{
+    GameEngine::Engine engine;
+    state::GameState& state=engine.get_state();
+    state.get_stone().set_position(state::Position(6,0));
     BOOST_CHECK_NO_THROW(engine.possible_actions());
 }

@@ -13,6 +13,6 @@ void Layer::load_texture(sf::Texture& texture, const std::string& path) {
 }
 
 void Layer::load_font(sf::Font& font, const std::string& path) {
-    if (font.loadFromFile(path))
+    if (!font.loadFromFile(path))
         throw std::runtime_error("Font unfound : " + path);
 }
