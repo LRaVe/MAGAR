@@ -12,5 +12,6 @@ add_custom_test(Transformator)
 add_custom_test(TurnLayer)
 add_custom_test(UILayer)
 add_custom_test(UIState)
+add_custom_test(Client)
+add_custom_test(ClientInput)
 # vim: set sw=2 sts=2 et:
-

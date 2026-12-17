@@ -17,10 +17,6 @@ using namespace client;
 
 #include "SFML/Graphics.hpp"
 
-int pawn_slot(state::PlayablePawn& pawn) {
-    return pawn.class_dice() == state::Dice::WARRIOR ? 0 : 1;
-}
-
 bool is_spell_action(render::ActionType type) {
     return type == render::ActionType::CastHeal
         || type == render::ActionType::CastResurrection
@@ -327,25 +323,6 @@ state::Pawn* ClientInput::pawn_at(sf::Vector2f position) const {
         nearest = &dragon;
     }
 
-    return nearest;
-}
-
-std::optional<state::Position> ClientInput::board_position_at(sf::Vector2f position) const {
-    state::GameState& game_state = engine.get_state();
-    std::optional<state::Position> nearest;
-    float nearest_distance_squared = render::SIZE_HEXA * render::SIZE_HEXA;
-
-    for (const auto& tile : game_state.get_board().get_tiles()) {
-        const sf::Vector2f tile_position =
-            render::Transformator::hex_to_pixel(tile->get_position());
-        const float dx = position.x - tile_position.x;
-        const float dy = position.y - tile_position.y;
-        const float distance_squared = dx * dx + dy * dy;
-        if (distance_squared <= nearest_distance_squared) {
-            nearest = tile->get_position();
-            nearest_distance_squared = distance_squared;
-        }
-    }
     return nearest;
 }
 

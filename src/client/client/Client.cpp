@@ -46,10 +46,14 @@ Client::~Client() = default;
 
 void Client::run() {
     while (window.isOpen()) {
-        process_events();
-        update();
-        draw();
+        run_frame();
     }
+}
+
+void Client::run_frame() {
+    process_events();
+    update();
+    draw();
 }
 
 void Client::process_events() {
