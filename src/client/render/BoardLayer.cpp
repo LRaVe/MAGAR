@@ -37,6 +37,20 @@ void BoardLayer::render(sf::RenderWindow& window, state::GameState& state) {
     }
 }
 
+void draw_entry_marker(sf::RenderWindow& window, state::Tile& tile) {
+    for (state::Color c : {state::Color::Red, state::Color::Blue, state::Color::Green, state::Color::Yellow})
+        if (state::Board::is_camp_entry(c, tile.get_position()) ) {
+            sf::CircleShape marker(SIZE_HEXA - 7 ,8);
+            marker.setPosition(Transformator::hex_to_pixel(tile.get_position()));
+            marker.setOrigin({SIZE_HEXA - 7, SIZE_HEXA - 7}); // center
+
+            marker.setOutlineThickness(2.f);
+            marker.setOutlineColor(Transformator::to_sf_color(c));
+            marker.setFillColor(sf::Color::Transparent);
+            window.draw(marker);
+        }
+}
+
 void BoardLayer::draw_tile(sf::RenderWindow& window, const std::shared_ptr<state::Tile>& tile) {
     sf::CircleShape hexagon(SIZE_HEXA, 6);
 
@@ -44,11 +58,11 @@ void BoardLayer::draw_tile(sf::RenderWindow& window, const std::shared_ptr<state
     hexagon.setOrigin({SIZE_HEXA, SIZE_HEXA}); // center
 
     hexagon.setOutlineThickness(2.f);
-    hexagon.setOutlineColor(sf::Color(20, 20, 20));
+    hexagon.setOutlineColor({20, 20, 20});
 
     hexagon.setTexture(&get_texture_from_tile(tile));
-
     window.draw(hexagon);
+    draw_entry_marker(window, *tile);
 }
 
 const sf::Texture& BoardLayer::get_texture_from_tile(const std::shared_ptr<state::Tile>& tile) const {
