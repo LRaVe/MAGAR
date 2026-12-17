@@ -23,10 +23,7 @@ void RandomAI::run(GameEngine::Engine& engine) {
     if (action_index < 0) {
         return;
     }
-
-    if (!engine.submit_action(*actions.at(static_cast<std::size_t>(action_index)))) {
-        throw std::logic_error("RandomAI selected an action rejected by the engine");
-    }
+    engine.submit_action(*actions[action_index]);
 }
 
 }

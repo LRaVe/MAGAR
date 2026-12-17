@@ -9,13 +9,18 @@ using namespace client;
 
 namespace {
 
-constexpr std::array<bool, 4> AI_CONTROLLED_PLAYERS{false, true, true, true};
+enum class PlayerType {
+    RandomAI,
+    HeuristicAI,
+    Human
+};
+constexpr std::array<PlayerType, 4> AI_CONTROLLED_PLAYERS{PlayerType::RandomAI, PlayerType::RandomAI, PlayerType::HeuristicAI, PlayerType::Human};
 
 bool is_ai_turn(GameEngine::Engine& engine) {
     const auto player_index =
         static_cast<std::size_t>(engine.get_state().get_turn())
         % AI_CONTROLLED_PLAYERS.size();
-    return AI_CONTROLLED_PLAYERS[player_index];
+    return AI_CONTROLLED_PLAYERS[player_index] == PlayerType::RandomAI || AI_CONTROLLED_PLAYERS[player_index] == PlayerType::HeuristicAI;
 }
 
 }
@@ -73,7 +78,10 @@ void Client::update() {
     }
 
     ai_action_clock.restart();
-    heuristic_ai.run(engine);
+    if (AI_CONTROLLED_PLAYERS[static_cast<std::size_t>(engine.get_state().get_turn()) % AI_CONTROLLED_PLAYERS.size()] == PlayerType::RandomAI)
+        random_ai.run(engine);
+    else
+        heuristic_ai.run(engine);
     input.refresh();
 }
 
